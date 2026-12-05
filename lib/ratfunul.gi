@@ -1002,9 +1002,9 @@ local gcd,val,brci,fam,fc,gc;
 
   # special case zero polynomial
   if IsEmpty(fc[1]) then
-    return g;
+    return StandardAssociate(g);
   elif IsEmpty(gc[1]) then
-    return f;
+    return StandardAssociate(f);
   fi;
 
   # remove common x^i term

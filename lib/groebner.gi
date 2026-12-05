@@ -1173,6 +1173,8 @@ InstallOtherMethod(GcdOp,"multivariate Gcd based on Groebner bases",
 # Output: a gcd of f,g in R
 function(R,f,g)
 local basis_elt,t,F,vars,vars2,GB,coeff_t;
+  if IsZero(f) then return StandardAssociate(R,g); fi;
+  if IsZero(g) then return StandardAssociate(R,f); fi;
   F:=CoefficientsRing(R);
   vars:=IndeterminatesOfPolynomialRing(R);
   t:=Indeterminate(F,vars);

@@ -749,9 +749,9 @@ local brci,gcd,fam,fc,gc;
   if brci=fail then TryNextMethod();fi;
   # check trivial cases
   if -infinity = DegreeOfLaurentPolynomial(f)  then
-    return g;
+    return StandardAssociate(g);
   elif -infinity = DegreeOfLaurentPolynomial(g)  then
-    return f;
+    return StandardAssociate(f);
   elif 0 = DegreeOfLaurentPolynomial(f)
        or 0 = DegreeOfLaurentPolynomial(g)
   then
