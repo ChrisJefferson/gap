@@ -338,5 +338,9 @@ gap> f:= FreeGroup(infinity, "x");;
 gap> (f.1^20*f.2)^3;
 (x1^20*x2)^3
 
+# Cancellation followed by an append must preserve the input word.
+gap> WordProductLetterRep([1], [-1], Immutable([2]), [3]);
+[ 2, 3 ]
+
 #
 gap> STOP_TEST("wordrep.tst");

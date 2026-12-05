@@ -1645,7 +1645,9 @@ local l,r,i,j,b,p,lc;
   for p in [2..Length(arg)] do
     r:=arg[p];
     b:=Length(r);
-    if Length(l)=0 then l:=r;
+    if Length(l)=0 then
+      l:=r;
+      lc:=false; # l now aliases an input word
     elif b>0 then
       # find cancellation
       i:=Length(l);
