@@ -2883,8 +2883,8 @@ InstallGlobalFunction(EnumeratorOfPartitionsSet , function(s, arg...)
         return fail;
       fi;
       t := NumberElement(enu, p, Length(p));
-      if t = fail then
-        return fail;
+      if t = fail or IsEmpty(p) then
+        return t;
       fi;
       return cumulative_stirling[Length(p)] + t;
     end;

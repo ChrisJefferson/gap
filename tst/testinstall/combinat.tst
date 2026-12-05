@@ -710,6 +710,9 @@ gap> for s in [
 >        od;
 >      od;
 >    od;
+gap> List([EnumeratorOfPartitionsSet([]), EnumeratorOfPartitionsSet([],1,true)],
+>         e -> Position(e, e[1]));
+[ 1, 1 ]
 gap> pn2 := EnumeratorOfPartitionsSet(["a", "ab", "c", "cd"]);;
 gap> Position(pn2, [["a", "ab", "c"], ["cd"]]);
 2
