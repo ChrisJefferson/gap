@@ -2325,14 +2325,10 @@ end );
 
 # reduce presentation in generators (for MTC)
 InstallGlobalFunction(TzGoElim,function(T,downto,wordefs)
-local tietze,oll,num,gens,gensn,rev,w,i,r,a;
+local tietze,oll,num,gens,gensn,remaining,w,i,r,a;
   gens:=ShallowCopy(T!.generators);
   gensn:=List(gens,x->LetterRepAssocWord(x)[1]);
   num:=Length(gens);
-  rev:=ListWithIdenticalEntries(num,fail);
-  for i in [1..Length(gens)] do
-    rev[gensn[i]]:=gens[i];
-  od;
   TzTestInitialSetup(T); # run `1Or2Relators' if not yet done
   tietze := T!.tietze;
 
@@ -2361,20 +2357,22 @@ local tietze,oll,num,gens,gensn,rev,w,i,r,a;
         Info(InfoFpGroup,1,"increase length limit");
         TzOptions(T).lengthLimit:=TzOptions(T)!.lengthLimit*100;
 
-        # and re-add the defining relator
+        # Definitions use the original generator numbers. Expand eliminated
+        # generators in terms of their predecessors, including those removed
+        # before TzGoElim was called.
+        remaining:=Set(T!.generators,g->LetterRepAssocWord(g)[1]);
         w:=ShallowCopy(wordefs[gensn[num]]);
         i:=1;
         while i<=Length(w) do
           a:=AbsInt(w[i]);
-          if not rev[a] in T!.generators then
+          if not a in remaining then
             r:=wordefs[a];
-            # remove letter itself, regardless how written
-            r:=Filtered(r,x->AbsInt(x)<a);
-            if w[i]<0 then r:=-Reversed(r);fi; # inverse
+            r:=r{[1..Length(r)-1]};
+            if w[i]<0 then r:=-Reversed(r);fi;
             w:=Concatenation(w{[1..i-1]},r,w{[i+1..Length(w)]});
-            i:=i-1; # test first letter replaced
+          else
+            i:=i+1;
           fi;
-          i:=i+1;
         od;
         AddRelator(T,AssocWordByLetterRep(FamilyObj(T!.1),w));
         TzEliminate(T,gens[num]);
