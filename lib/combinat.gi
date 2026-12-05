@@ -2806,7 +2806,7 @@ InstallGlobalFunction(EnumeratorOfPartitionsSet , function(s, arg...)
     ks := [];
     sp := [];
     for kp in [1 .. k] do
-      if not IsSet(p[kp]) then
+      if not IsSet(p[kp]) or IsEmpty(p[kp]) then
         return fail;
       fi;
       if kp = 1 then
