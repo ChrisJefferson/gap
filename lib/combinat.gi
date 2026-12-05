@@ -2854,6 +2854,7 @@ InstallGlobalFunction(EnumeratorOfPartitionsSet , function(s, arg...)
       k := l;
     else
       k := Minimum(k, l);
+      if k < 0 then return Immutable([]); fi;
     fi;
 
     cumulative_stirling := [Stirling2(l, 0)];
