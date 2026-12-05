@@ -20,5 +20,10 @@ gap> for x in [CyclicGroup(4).1,(1,2,3,4)] do
 >      Assert(0, RelativeOrders(p)=[4] and ExponentsOfPcElement(p,x^3)=[3]);
 >    od;
 
+gap> x:=CyclicGroup(IsFpGroup,4).1;;
+gap> p:=PcgsByPcSequence(FamilyObj(x),[x]);;
+gap> IsPcgsElementaryAbelianSeries(p);
+false
+
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");

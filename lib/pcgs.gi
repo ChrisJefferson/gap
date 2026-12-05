@@ -1587,6 +1587,7 @@ InstallMethod(IsPcgsElementaryAbelianSeries,"test if elm. abelian",true,
   [IsPcgs],0,
 function(p)
 local n, o, j, i, d, ro, n2, ea, ran;
+  if not IsFiniteOrdersPcgs(p) or not IsPrimeOrdersPcgs(p) then return false; fi;
   if HasIndicesEANormalSteps(p) then
     n:=IndicesEANormalSteps(p); # get the indices stored already
   else
