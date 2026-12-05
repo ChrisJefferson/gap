@@ -477,15 +477,18 @@ over a finite set; the function is called
 <Example><![CDATA[
 gap> Print( EnumeratorOfTuples, "\n" );
 function ( set, k )
-    local  enum;
+    local  enum, fam;
     if k = 0  then
         return Immutable( [ [  ] ] );
     elif IsEmpty( set )  then
         return Immutable( [  ] );
     fi;
-    enum
-     := EnumeratorByFunctions( CollectionsFamily( FamilyObj( set ) ),
-       rec(
+    set := Set( set );
+    fam := ListsFamily;
+    if IsHomogeneousList( set ) then
+        fam := CollectionsFamily( FamilyObj( set ) );
+    fi;
+    enum := EnumeratorByFunctions( fam, rec(
           ElementNumber := function ( enum, n )
                 local  nn, t, i;
                 nn := n - 1;
@@ -526,7 +529,7 @@ function ( set, k )
                  enum!.k, " )" );
                 return;
             end,
-          set := Set( set ),
+          set := set,
           k := k ) );
     SetIsSSortedList( enum, true );
     if IsRange( enum!.set ) or ForAll( enum!.set, IsSmallIntRep )  then
@@ -536,7 +539,7 @@ function ( set, k )
 end
 ]]></Example>
 <P/>
-We see that the enumerator is a homogeneous list that stores individual
+The enumerator stores individual
 functions <C>ElementNumber</C>, <C>NumberElement</C>,
 <C>Length</C>, and <C>PrintObj</C>;
 besides that, the data components <C>set</C> and <C>k</C> are contained.
