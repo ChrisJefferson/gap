@@ -34,5 +34,10 @@ Z(2^2)
 gap> Resultant(x^2 + y, x + y^2, 1);
 x_2^4+x_2
 
+# The univariate resultant belongs to the coefficient field for any variable number.
+gap> x := X(Rationals,3);;
+gap> [Resultant(x^2,x,3), Discriminant(x^2)] = [0,0];
+true
+
 #
 gap> STOP_TEST("polyfinf_resultant.tst");

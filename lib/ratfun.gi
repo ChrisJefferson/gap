@@ -1711,9 +1711,15 @@ InstallMethod(Resultant,"pol,pol,inum",IsFamFamX,
   [IsPolynomialFunction and IsPolynomial,IsPolynomialFunction and IsPolynomial,
   IsPosInt],0,
 function(f,g,ind)
-local fam,tw,res,m,n,mn,r,e,s,d,dr,px,x,y,onepol,stop;
+local fam,tw,res,m,n,mn,r,e,s,d,dr,px,x,y,onepol,stop,inBaseRing;
 
   fam:=FamilyObj(f);
+  # Constant polynomials can carry an arbitrary cached indeterminate number.
+  if CIUnivPols(f,g)=ind then
+    inBaseRing:=p->Value(p,fam!.zeroCoefficient);
+  else
+    inBaseRing:=p->ConstantInBaseRingPol(p,ind);
+  fi;
   onepol:=One(f);
   res:=onepol;
   onepol:=-onepol;
@@ -1735,9 +1741,9 @@ local fam,tw,res,m,n,mn,r,e,s,d,dr,px,x,y,onepol,stop;
 
   # trivial cases
   if m=0 then
-    return ConstantInBaseRingPol(res*f^n,ind);
+    return inBaseRing(res*f^n);
   elif n=0 then
-    return ConstantInBaseRingPol(res*g^m,ind);
+    return inBaseRing(res*g^m);
   fi;
 
   # and now we may start really, subresultant algorithm: S_j+1=g, S_j+2=f
@@ -1786,7 +1792,7 @@ local fam,tw,res,m,n,mn,r,e,s,d,dr,px,x,y,onepol,stop;
     res:=res*(g/y)^(m-1);
   fi;
 
-  return ConstantInBaseRingPol(res,ind);
+  return inBaseRing(res);
 end);
 
 
