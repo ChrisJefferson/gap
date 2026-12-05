@@ -1148,15 +1148,10 @@ end);
 ##
 InstallMethod( Discriminant, "univariate", true, [IsUnivariatePolynomial], 0,
 function(f)
-local d;
   if IsZero(f) then return ZeroCoefficientRatFun(f); fi;
-  # the discriminant is \prod_i\prod_{j\not= i}(\alpha_i-\alpha_j), but
-  # to avoid chaos with symmetric polynomials, we better compute it as
-  # the resultant of f and f'
-  d:=DegreeOfLaurentPolynomial(f);
-  d:=(-1)^(d*(d-1)/2)*Resultant(f,Derivative(f),
-    IndeterminateNumberOfLaurentPolynomial(f))/LeadingCoefficient(f);
-  return ConstantInBaseRingPol(d,IndeterminateNumberOfLaurentPolynomial(f));
+  return DiscriminantFromDerivative(f,Derivative(f),
+    IndeterminateNumberOfLaurentPolynomial(f),DegreeOfLaurentPolynomial(f),
+    LeadingCoefficient(f));
 end);
 
 RedispatchOnCondition(Discriminant,true,

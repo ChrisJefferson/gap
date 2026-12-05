@@ -37,5 +37,12 @@ gap> x:=Indeterminate(Rationals,1);; List([Zero(x),3*x],BombieriNorm);
 gap> Discriminant(Zero(x)) = 0;
 true
 
+# In characteristic two the discriminant of a quadratic is its linear coefficient squared.
+gap> x:=Indeterminate(GF(4),1);; y:=Indeterminate(GF(4),2);;
+gap> Discriminant(Z(4)*x*(x+1)) = Z(4)^2;
+true
+gap> IsOne(Discriminant(y*x^2+x,x));
+true
+
 #
 gap> STOP_TEST("polyrat.tst");

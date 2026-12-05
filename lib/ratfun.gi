@@ -1608,6 +1608,21 @@ end);
 ##
 #M  Discriminant(<pol>,<ind>)
 ##
+BindGlobal("DiscriminantFromDerivative",function(f,df,ind,d,lc)
+local res,exp;
+  if IsZero(df) then return ConstantInBaseRingPol(Zero(lc),ind); fi;
+  res:=(-1)^QuoInt(d*(d-1),2)*Resultant(f,df,ind);
+  # The resultant contains lc^Degree(df), even when differentiation
+  # annihilates leading terms in positive characteristic.
+  exp:=d-2-DegreeIndeterminate(df,ind);
+  if exp=-1 then
+    res:=res/lc;
+  else
+    res:=res*lc^exp;
+  fi;
+  return ConstantInBaseRingPol(res,ind);
+end);
+
 InstallMethod(Discriminant,"poly,inum",true,
   [IsPolynomialFunction and IsPolynomial,IsPosInt],0,
 function(f,ind)
@@ -1617,8 +1632,7 @@ local d,l;
   if IsZero(l) or d=0 then # degree 0
     return Zero(l);
   fi;
-  d:=(-1)^(d*(d-1)/2)*Resultant(f,Derivative(f,ind),ind)/l;
-  return ConstantInBaseRingPol(d,ind);
+  return DiscriminantFromDerivative(f,Derivative(f,ind),ind,d,l);
 end);
 
 InstallOtherMethod(Discriminant,"poly,ind",true,
