@@ -204,5 +204,11 @@ gap> H := AsSubgroupOfWholeGroupByQuotient(TrivialSubgroup(G));;
 gap> Index(G, H);
 1
 
+# A dependent presentation generator does not contribute a cyclic factor.
+gap> F := FreeGroup("a","b");; a := F.1;; b := F.2;;
+gap> G := F/[a^2/b,b^2];;
+gap> Size(AutomorphismGroup(G));
+2
+
 #
 gap> STOP_TEST( "grpfp.tst" );
