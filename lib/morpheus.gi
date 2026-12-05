@@ -1583,7 +1583,8 @@ local id,result,rig,dom,tall,tsur,tinj,thom,gens,free,rels,len,ind,cla,m,
         Info(InfoMorph,3,"loop");
       fi;
 
-      while i<len do
+      # At level one the candidate tuple is complete, even for a single class.
+      while i=1 do
         if rels=false or TestRels(1) then
           if rels=false then
             # otherwise the images are set by `TestRels' as a side effect.

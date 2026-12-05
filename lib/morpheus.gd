@@ -309,22 +309,8 @@ DeclareGlobalFunction("MorMaxFusClasses");
 ##  running through all of them usually would take too long.
 ##  <P/>
 ##  <A>range</A> is a group from which these elements are taken.
-##  The classes are given in a list <A>classes</A> which  is a list of records
-##  with the following components.
-##  <List>
-##  <Mark><C>classes</C></Mark>
-##  <Item>
-##   list of conjugacy classes
-##  </Item>
-##  <Mark><C>representative</C></Mark>
-##  <Item>
-##   One element in the union of these classes
-##  </Item>
-##  <Mark><C>size</C></Mark>
-##  <Item>
-##   The sum of the sizes of these classes
-##  </Item>
-##  </List>
+##  For each tuple position, <A>classes</A> contains a list of allowed
+##  conjugacy classes of <A>range</A>.
 ##  <P/>
 ##  <A>params</A> is a record containing the following optional components.
 ##  <List>
@@ -392,6 +378,13 @@ DeclareGlobalFunction("MorMaxFusClasses");
 ##  If the search is for homomorphisms, the function returns homomorphisms
 ##  obtained by mapping the given generators <C>gens</C>
 ##  instead of element tuples.
+##  <Example><![CDATA[
+##  gap> G := CyclicGroup(2);; H := SymmetricGroup(3);;
+##  gap> maps := MorClassLoop(H, [ConjugacyClasses(H)],
+##  >       rec(from := G, gens := GeneratorsOfGroup(G)), 9);;
+##  gap> SortedList(List(maps, f -> Size(Image(f))));
+##  [ 1, 2 ]
+##  ]]></Example>
 ##  <P/>
 ##  The <Q>Morpheus</Q> algorithm used to find homomorphisms is described in
 ##  <Cite Key="Hulpke96" Where="Section V.5"/>.

@@ -60,5 +60,12 @@ S (1 gens, size 3)
  | C3
 1 (0 gens, size 1)
 
+# A single class position still has one candidate per target class.
+gap> g := CyclicGroup(2);; s4 := SymmetricGroup(4);;
+gap> a := MorClassLoop(s4,[ConjugacyClasses(s4)],
+>                      rec(gens:=GeneratorsOfGroup(g),from:=g),9);;
+gap> SortedList(List(a,f->Size(Image(f))));
+[ 1, 2, 2 ]
+
 # that's all, folks
 gap> STOP_TEST("morpheus.tst");
