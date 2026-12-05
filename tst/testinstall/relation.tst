@@ -196,4 +196,9 @@ gap> r:=BinaryRelationByElements(d,List([[1,2],[2,1]],DirectProductElement));;
 gap> [IsTransitiveBinaryRelation(r),IsTransitiveBinaryRelation(ReflexiveClosureBinaryRelation(r))];
 [ false, true ]
 
+gap> d:=Domain([1..3]);;
+gap> List([[],[[1,1]],[[1,1],[2,3]]], pairs ->
+>      EquivalenceRelationPartition(EquivalenceRelationByPairsNC(d,pairs)));
+[ [  ], [  ], [ [ 2, 3 ] ] ]
+
 gap> STOP_TEST("relation.tst");
