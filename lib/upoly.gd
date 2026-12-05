@@ -170,6 +170,9 @@ DeclareGlobalFunction( "CyclotomicPolynomial" );
 ##  <Ref Oper="IsPrimitivePolynomial"/> returns <K>true</K> if
 ##  <Enum>
 ##  <Item>
+##      <A>pol</A> is monic,
+##  </Item>
+##  <Item>
 ##      <A>pol</A> divides <M>X^{{q^d-1}} - 1</M>, and
 ##  </Item>
 ##  <Item>
@@ -180,6 +183,11 @@ DeclareGlobalFunction( "CyclotomicPolynomial" );
 ##  and <K>false</K> otherwise.
 ##  In particular, <K>false</K> is returned if <A>pol</A> is constant
 ##  or not all its coefficients lie in <A>F</A>.
+##  <Example><![CDATA[
+##  gap> x3 := Indeterminate(GF(3));;
+##  gap> List([x3+1, 2*(x3+1)], f -> IsPrimitivePolynomial(GF(3),f));
+##  [ true, false ]
+##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
