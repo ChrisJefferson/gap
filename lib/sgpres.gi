@@ -2521,6 +2521,9 @@ local MRep,MMerge,ct,offset,l,q,i,c,x,d,p,pp,mu,nu,aug,v,Sekundant;
           while p<>fail do
             w:=WordProductLetterRep(w{[1..p-1]},
               [i],w{[p+Length(DATA.secondary[i])..Length(w)]});
+            if Length(w)<=1 then
+              return w;
+            fi;
             ws:=Set(w);
             c:=true;
             p:=PositionSublist(w,DATA.secondary[i],Maximum(0,p-Length(DATA.secondary[i])));

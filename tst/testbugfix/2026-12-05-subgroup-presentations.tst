@@ -1,4 +1,4 @@
-#@local F,G,a,b,c,f,h,gens
+#@local F,G,a,b,c,f,h,gens,table
 gap> START_TEST("2026-12-05-subgroup-presentations.tst");
 
 # Rebuilding this automorphism of S4 used a false relator in its inverse.
@@ -11,6 +11,13 @@ gap> gens := GeneratorsOfGroup(G);;
 gap> h := GroupHomomorphismByImages(G, G, gens, List(gens, g -> Image(f,g)));;
 gap> Size(Image(h)) = 24 and IsInjective(h);
 true
+
+# Rewriting a coincidence to the empty word used to loop.
+gap> F := FreeGroup(2);; a := F.1;; b := F.2;;
+gap> table := NEWTC_CosetEnumerator([a,b], [a^2,b^5,a^-1*b*a*b^-4],
+>     [a^-1,a^-1*b^-5*a^-1*b^-1], true, []);;
+gap> table.index;
+1
 
 #
 gap> STOP_TEST("2026-12-05-subgroup-presentations.tst");
