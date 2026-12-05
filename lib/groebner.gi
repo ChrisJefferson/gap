@@ -1190,7 +1190,8 @@ end);
 InstallOtherMethod(LcmOp,"multivariate Lcm based on Groebner bases",
   IsCollsElmsElms,[IsPolynomialRing,IsPolynomial,IsPolynomial],0,
 function(R,f,g)
-  return f*g/GcdOp(R,f,g);
+  if IsZero(f) or IsZero(g) then return Zero(R); fi;
+  return StandardAssociate(R,(f/GcdOp(R,f,g))*g);
 end);
 
 BindGlobal("NaiveBuchberger",function(elms,order)

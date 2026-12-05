@@ -44,5 +44,12 @@ true
 gap> IsOne(Discriminant(y*x^2+x,x));
 true
 
+# The polynomial lcm uses the standard associate in either argument order.
+gap> x:=X(Rationals,1);; y:=X(Rationals,2);; R:=PolynomialRing(Rationals,[x,y]);;
+gap> Lcm(R,2*(x+y),-3*(x+y)*y) = (x+y)*y;
+true
+gap> Lcm(R,Zero(x),Zero(x)) = Zero(x);
+true
+
 #
 gap> STOP_TEST("polyrat.tst");
