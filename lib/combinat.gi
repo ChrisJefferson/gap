@@ -1387,14 +1387,11 @@ InstallGlobalFunction( "IteratorOfTuples",
         Error( "The second argument <n> must be a non-negative integer" );
     fi;
 
-    if not ( IsCollection( s ) and IsFinite( s ) or IsEmpty( s ) and n=0 ) then
-        if s = [] then
-            return IteratorList([]);
-        else
-            Error( "The first argument <s> must be a finite collection or empty" );
-        fi;
+    if not ((IsCollection(s) or IsDenseList(s)) and IsFinite(s)) then
+        Error( "The first argument <s> must be a finite collection or dense list" );
     fi;
     s := Set(s);
+    if IsEmpty(s) and n > 0 then return IteratorList([]); fi;
     # from now on s is a finite set and n is its Cartesian power to be enumerated
     return IteratorByFunctions(
       rec( IsDoneIterator := IsDoneIterator_Tuples,

@@ -797,6 +797,8 @@ gap> List([0,1], k -> List(ShallowCopy(IteratorOfTuples([],k))));
 # Tuple enumeration agrees with the materialized list for mixed element families.
 gap> s := Set([1,()]);; ForAll([1,2], k -> EnumeratorOfTuples(s,k) = Tuples(s,k));
 true
+gap> List(IteratorOfTuples(s,2)) = Tuples(s,2);
+true
 
 #F  Lucas(<P>,<Q>,<k>)  . . . . . . . . . . . . . . value of a lucas sequence
 gap> Print(List( [0..10], i->Lucas(1,-2,i)[1] ),"\n");
