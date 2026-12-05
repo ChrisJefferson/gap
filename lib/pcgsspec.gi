@@ -628,7 +628,6 @@ function( pcgs )
         SetLGLayers( newpcgs, pcgssys.layers );
         SetLGFirst( newpcgs, pcgssys.first );
         SetIndicesEANormalSteps( newpcgs, pcgssys.first );
-        SetIndicesChiefNormalSteps( newpcgs, pcgssys.first );
         SetIsFiniteOrdersPcgs( newpcgs, true );
         SetIsPrimeOrdersPcgs( newpcgs, true );
     fi;
@@ -733,7 +732,6 @@ local s,H,iso,pc,w;
         SetIsPcgsCentralSeries(pc,true);
   fi;
   SetIndicesEANormalSteps( pc, LGFirst(pc) );
-  SetIndicesChiefNormalSteps( pc, LGFirst(pc) );
   w:=LGWeights(pc);
   if Length(w) > 0 and Last(w)[1]=1 then
     SetIndicesCentralNormalSteps( pc, LGFirst(pc));

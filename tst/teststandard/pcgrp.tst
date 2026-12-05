@@ -32,5 +32,13 @@ gap> p:=Pcgs(CyclicGroup(6));;
 gap> [IsPcgsCentralSeries(p),IsPcgsPCentralSeriesPGroup(p)];
 [ true, false ]
 
+gap> p:=SpecialPcgs(ElementaryAbelianGroup(4));;
+gap> List(ChiefNormalSeriesByPcgs(p),Size);
+[ 4, 2, 1 ]
+gap> p:=SpecialPcgs(ElementaryAbelianGroup(8));;
+gap> p:=BoundedRefinementEANormalSeries(p,LGFirst(p),4)[1];;
+gap> List(ChiefNormalSeriesByPcgs(p),Size);
+[ 8, 4, 2, 1 ]
+
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");

@@ -523,6 +523,11 @@ InstallGlobalFunction(PcClassFactorCentralityTest,
             return true;
           end);
 
+BindGlobal("PcClassSeriesByIndices", function(home, indices)
+  return List(indices, i -> SubgroupByPcgs(GroupOfPcgs(home),
+    InducedPcgsByPcSequence(home,home{[i..Length(home)]})));
+end);
+
 #############################################################################
 ##
 #F  ClassesSolvableGroup(<G>, <mode> [,<opt>])  . . . . .
@@ -663,8 +668,7 @@ local  G,  home,  # the group and the home pcgs
   step:=IndicesEANormalStepsBounded(home,2^15);
   if indstep<>step then
     indstep:=step;
-    eas:=List(indstep,x->SubgroupByPcgs(GroupOfPcgs(home),
-      InducedPcgsByPcSequence(home,home{[x..Length(home)]})));
+    eas:=PcClassSeriesByIndices(home,indstep);
   fi;
 
   # is the series still large (and merits changing the pcgs)?
@@ -677,7 +681,7 @@ local  G,  home,  # the group and the home pcgs
     fi;
     home:=step[1];
     indstep:=step[2];
-    eas:=ChiefNormalSeriesByPcgs(home);
+    eas:=PcClassSeriesByIndices(home,indstep);
   fi;
 
   # check to which factors we want to lift
@@ -1041,8 +1045,7 @@ local  G,home,  # the group and the home pcgs
     step:=IndicesEANormalStepsBounded(home,2^15);
     if indstep<>step then
       indstep:=step;
-      eas:=List(indstep,x->SubgroupByPcgs(GroupOfPcgs(home),
-        InducedPcgsByPcSequence(home,home{[x..Length(home)]})));
+      eas:=PcClassSeriesByIndices(home,indstep);
     fi;
 
     # is the series still large (and merits changing the pcgs)?
@@ -1050,7 +1053,7 @@ local  G,home,  # the group and the home pcgs
       step:=BoundedRefinementEANormalSeries(home,indstep,2^15);
       home:=step[1];
       indstep:=step[2];
-      eas:=ChiefNormalSeriesByPcgs(home);
+      eas:=PcClassSeriesByIndices(home,indstep);
     fi;
 
     # make steps larger if possible; `cent=ReturnTrue' requires the merged
