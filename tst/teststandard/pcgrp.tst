@@ -51,5 +51,12 @@ gap> p:=SpecialPcgs(Image(IsomorphismSpecialPcGroup(g)));;
 gap> List(PCentralNormalSeriesByPcgsPGroup(p),Size);
 [ 1 ]
 
+# The central elementary abelian series refines the lower central series.
+gap> g:=CyclicGroup(IsPermGroup,4);;
+gap> List(LowerCentralSeriesOfGroup(g),Size);
+[ 4, 1 ]
+gap> List(CentralNormalSeriesByPcgs(PcgsCentralSeries(g)),Size);
+[ 4, 2, 1 ]
+
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");

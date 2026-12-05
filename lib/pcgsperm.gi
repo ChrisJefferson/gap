@@ -287,7 +287,8 @@ end );
 ##
 InstallGlobalFunction(TryPcgsPermGroup,function(arg)
     local   grp,  pcgs,  U,  oldlen,  series,  y,  w,  whole,
-            bound,  deg,  step,  i,  S,  filter,A,G,cent,desc,elab;
+            bound,  deg,  step,  i,  S,  filter,A,G,cent,desc,elab,
+            indices, first, next, prime, block;
 
     A:=arg[1];
     cent:=arg[Length(arg)-2];
@@ -420,8 +421,27 @@ InstallGlobalFunction(TryPcgsPermGroup,function(arg)
       filter:=filter and IsPcgsCentralSeries;
     fi;
 
-    pcgs := PcgsStabChainSeries( filter, grp, series, oldlen,
-      (elab=true) or cent);
+    pcgs := PcgsStabChainSeries( filter, grp, series, oldlen, elab <> false );
+    if cent and whole and elab <> false then
+        SetIndicesCentralNormalSteps(pcgs,pcgs!.permpcgsNormalSteps);
+    elif cent and whole then
+        # A central factor can have composite exponent. Its prime-order
+        # cyclic steps are still central.
+        indices := [1];
+        for next in pcgs!.permpcgsNormalSteps{[2..Length(pcgs!.permpcgsNormalSteps)]} do
+            first := Last(indices);
+            prime := RelativeOrders(pcgs)[first];
+            block := [first..next-1];
+            if next-first>1 and ForAny(block, j -> RelativeOrders(pcgs)[j] <> prime
+                         or DepthOfPcElement(pcgs,pcgs[j]^prime) < next) then
+                Append(indices,[first+1..next]);
+            else
+                Add(indices,next);
+            fi;
+        od;
+        SetIndicesCentralNormalSteps(pcgs,indices);
+        SetIndicesEANormalSteps(pcgs,indices);
+    fi;
 
     if whole  then
         SetIsSolvableGroup( grp, true );
@@ -749,7 +769,12 @@ end);
 
 InstallMethod(EANormalSeriesByPcgs,"perm group rep",true,
    [IsPcgs and IsPcgsElementaryAbelianSeries and IsPcgsPermGroupRep],0,
-   NorSerPermPcgs);
+   function(pcgs)
+     if HasIndicesEANormalSteps(pcgs) and IndicesEANormalSteps(pcgs) <> pcgs!.permpcgsNormalSteps then
+       return PcSeries(pcgs){IndicesEANormalSteps(pcgs)};
+     fi;
+     return NorSerPermPcgs(pcgs);
+   end);
 
 InstallOtherMethod(EANormalSeriesByPcgs,"perm group modulo rep",true,
   [IsModuloPcgsPermGroupRep and IsPcgsElementaryAbelianSeries],0,
@@ -1085,6 +1110,12 @@ local   tail,  i,ins,pins,ran,filt,attr;
 
   i := 1;
   pins:=pcgs!.permpcgsNormalSteps;
+  # The stored stabilizer chains can be coarser than the elementary abelian
+  # layers. In that case their positions cannot index the elementary series.
+  if HasIndicesEANormalSteps(pcgs) and IndicesEANormalSteps(pcgs) <> pins then
+    ran := [from..Length(pcgs)];
+    return InducedPcgsByPcSequenceNC(pcgs,pcgs{ran},ran);
+  fi;
   while pins[ i ] < from  do
       i := i + 1;
   od;

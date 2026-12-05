@@ -666,7 +666,7 @@ DeclareAttribute( "IndicesChiefNormalSteps", IsPcgs );
 ##  Pcgs([ (1,5)(2,6)(3,7)(4,8), (5,6,7,8), (5,7)(6,8),
 ##    (1,4,3,2)(5,6,7,8), (1,3)(2,4)(5,7)(6,8) ])
 ##  gap> IndicesCentralNormalSteps(p);
-##  [ 1, 2, 4, 5, 6 ]
+##  [ 1, 2, 3, 4, 5, 6 ]
 ##  gap> q:=PcgsPCentralSeriesPGroup(g);
 ##  Pcgs([ (1,5)(2,6)(3,7)(4,8), (5,6,7,8), (5,7)(6,8),
 ##    (1,4,3,2)(5,6,7,8), (1,3)(2,4)(5,7)(6,8) ])

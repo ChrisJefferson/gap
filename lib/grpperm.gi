@@ -1387,7 +1387,6 @@ function(G)
 local pcgs;
   pcgs:=TryPcgsPermGroup( G, true, false, false );
   if IsPcgs(pcgs) then
-    SetIndicesCentralNormalSteps(pcgs,pcgs!.permpcgsNormalSteps);
     SetIsPcgsCentralSeries(pcgs,true);
     if not HasPcgs(G) then
       SetPcgs(G,pcgs);
@@ -1466,8 +1465,7 @@ InstallMethod( LowerCentralSeriesOfGroup,"for permgrp", true, [ IsPermGroup ], 0
     if not IsPcgs( pcgs )  then
         TryNextMethod();
     fi;
-    SetIndicesCentralNormalSteps(pcgs,pcgs!.permpcgsNormalSteps);
-    series := CentralNormalSeriesByPcgs( pcgs );
+    series := NorSerPermPcgs( pcgs );
     if not HasDerivedSubgroup( G )  then
         if Length( series ) > 1  then  SetDerivedSubgroup( G, series[ 2 ] );
                                  else  SetDerivedSubgroup( G, G );  fi;
