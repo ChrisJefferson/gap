@@ -124,7 +124,7 @@ DeclareProperty( "RespectsInverses", IsGeneralMapping );
 #M  RespectsOne( <mapp> )
 ##
 InstallTrueMethod( RespectsOne,
-    RespectsMultiplication and RespectsInverses );
+    IsTotal and RespectsMultiplication and RespectsInverses );
 
 
 #############################################################################
@@ -306,7 +306,7 @@ DeclareProperty( "RespectsAdditiveInverses", IsGeneralMapping );
 #M  RespectsZero( <mapp> )
 ##
 InstallTrueMethod( RespectsZero,
-    RespectsAddition and RespectsAdditiveInverses );
+    IsTotal and RespectsAddition and RespectsAdditiveInverses );
 
 
 #############################################################################
