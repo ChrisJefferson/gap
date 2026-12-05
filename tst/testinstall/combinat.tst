@@ -569,6 +569,10 @@ gap> Print(RestrictedPartitions( 100, [2,3,5,7,11,13,17], 10 )[75],"\n");
 #F  NrRestrictedPartitions(<n>,<set>) . . . . number of restricted partitions
 gap> NrRestrictedPartitions( 0, [1..10] );
 1
+gap> List([0..2], n -> NrRestrictedPartitions(n, []));
+[ 1, 0, 0 ]
+gap> List([0..2], n -> RestrictedPartitions(n, []));
+[ [ [  ] ], [  ], [  ] ]
 gap> List( [0..1], k -> NrRestrictedPartitions( 0, [1..10], k ) );
 [ 1, 0 ]
 gap> NrRestrictedPartitions( 50, [1,2,5,10] );

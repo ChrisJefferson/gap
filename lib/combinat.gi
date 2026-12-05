@@ -2514,6 +2514,8 @@ BindGlobal( "RestrictedPartitionsA", function ( n, set, m, part, i )
     if n = 0  then
         part := ShallowCopy(part);
         parts := [ part ];
+    elif m = 0 then
+        parts := [];
     else
         part := ShallowCopy(part);
         if n mod set[1] = 0  then
@@ -2620,15 +2622,12 @@ InstallGlobalFunction(NrRestrictedPartitions,function ( n, set, arg... )
     local  s, m, p, l, k;
 
     if Length(arg) = 0  then
-        p := [];
-        for m  in [1..n+1]  do
-            if (m-1) mod set[1] = 0  then
-                p[m] := 1;
-            else
-                p[m] := 0;
+        p := ListWithIdenticalEntries(n+1, 0);
+        p[1] := 1;
+        for l in set do
+            if not IsPosInt(l) then
+                Error("NrRestrictedPartitions: Set entries must be positive integers");
             fi;
-        od;
-        for l  in set{ [2..Length(set)] }  do
             for m  in [l+1..n+1]  do
                 p[m] := p[m] + p[m-l];
             od;
