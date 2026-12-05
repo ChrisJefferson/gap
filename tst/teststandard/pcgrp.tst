@@ -1,4 +1,4 @@
-#@local g,p,hom,q,tail
+#@local g,p,hom,q,tail,x
 gap> START_TEST("pcgrp.tst");
 
 # big abelian groups
@@ -13,6 +13,11 @@ gap> for q in [3,257,65537] do
 >      p:=Pcgs(AbelianGroup([q,2]));;
 >      tail:=InducedPcgsByPcSequence(p,[p[2]]);;
 >      if CanonicalPcElement(tail,p[1]*p[2]) <> p[1] then Error(q); fi;
+>    od;
+
+gap> for x in [CyclicGroup(4).1,(1,2,3,4)] do
+>      p:=PcgsByPcSequence(FamilyObj(x),[x]);;
+>      Assert(0, RelativeOrders(p)=[4] and ExponentsOfPcElement(p,x^3)=[3]);
 >    od;
 
 #############################################################################

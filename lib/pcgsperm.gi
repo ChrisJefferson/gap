@@ -629,8 +629,9 @@ function( efam, pcs )
           ord[i]  := RelativeOrderOfPcElement( pfa, g );
         fi;
       od;
-      if not IsHomogeneousList(ord) then
-        Error("not all relative orders given");
+      if Length(ord) <> Length(pcs) or not IsDenseList(ord) or
+         Product(ord) <> Product(RelativeOrders(pfa)) then
+        return PcgsByFinitePcSeries(efam,pcs);
       fi;
 
       filter:=IsPcgs;

@@ -72,6 +72,10 @@ function( efam, pcs )
 
     # make an unsorted pcgs
     else
+        if not IsFiniteOrdersPcgs(pfa) then TryNextMethod(); fi;
+        if not IsPrimeOrdersPcgs(pfa) then
+          return PcgsByFinitePcSeries(efam,pcs);
+        fi;
 
         # sort the elements according to the depth wrt pfa
         pag := [];
@@ -91,8 +95,10 @@ function( efam, pcs )
                 ord[i]  := RelativeOrderOfPcElement( pfa, g );
             fi;
         od;
-        if not IsHomogeneousList(ord) then
-          Error("not all relative orders given");
+        # A shorter sequence can combine several defining factors into one.
+        if Length(ord) <> Length(pcs) or not IsDenseList(ord) or
+           (Length(pcs) < Length(pfa) and Product(ord) <> Size(Group(pcs))) then
+          return PcgsByFinitePcSeries(efam,pcs);
         fi;
 
         if IsSSortedList(new) and Length(new)=Length(pfa) then

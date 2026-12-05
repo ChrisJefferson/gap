@@ -342,6 +342,20 @@ function( pcgs )
     return ForAll( RelativeOrders(pcgs), x -> x <> 0 and x <> infinity );
 end );
 
+# A sequence with composite factors need not have one pivot in a refining
+# pcgs per relative order. Compute its own tail indices before installing it.
+BindGlobal("PcgsByFinitePcSeries", function(fam, pcs)
+    local tails, i, orders;
+    tails := [Group(One(pcs[1]))];
+    for i in Reversed([1..Length(pcs)]) do
+        Add(tails, ClosureGroup(Last(tails), pcs[i]));
+    od;
+    tails := Reversed(tails);
+    orders := List([1..Length(pcs)], i -> Size(tails[i])/Size(tails[i+1]));
+    return PcgsByPcSequenceCons(IsPcgsDefaultRep, IsPcgs, fam, pcs,
+        [GroupOfPcgs,tails[1], PcSeries,tails, RelativeOrders,orders]);
+end);
+
 
 #############################################################################
 ##
