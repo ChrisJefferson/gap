@@ -606,7 +606,7 @@ DeclareSynonymAttr( "IsAlgebraWithOneHomomorphism",
 ##
 DeclareProperty( "IsFieldHomomorphism", IsGeneralMapping );
 
-InstallTrueMethod( IsAlgebraHomomorphism, IsFieldHomomorphism );
+InstallTrueMethod( IsRingHomomorphism, IsFieldHomomorphism );
 
 
 #############################################################################

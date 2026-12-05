@@ -652,7 +652,7 @@ DeclareRepresentation( "IsFrobeniusAutomorphism",
 ##
 BindGlobal( "FrobeniusAutomorphismI", function ( F, i )
 
-    local Fam, frob;
+    local frob;
 
     # Catch the bad case.
     if Size( F ) = 2 then
@@ -665,8 +665,6 @@ BindGlobal( "FrobeniusAutomorphismI", function ( F, i )
       return IdentityMapping( F );
     fi;
 
-    Fam:= ElementsFamily( FamilyObj( F ) );
-
     # make the mapping object
     frob:= Objectify( TypeOfDefaultGeneralMapping( F, F,
                               IsFrobeniusAutomorphism
@@ -676,6 +674,8 @@ BindGlobal( "FrobeniusAutomorphismI", function ( F, i )
                       rec() );
 
     frob!.power := i;
+    # The power map is linear precisely when it fixes all base field scalars.
+    SetRespectsScalarMultiplication( frob, (i-1) mod (Size(LeftActingDomain(F))-1) = 0 );
 
     return frob;
 end );

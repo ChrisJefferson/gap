@@ -1,4 +1,4 @@
-#@local G,G0,H,H0,a,b,hom,gens,imgs,F
+#@local G,G0,H,H0,a,b,hom,gens,imgs,F,V
 gap> START_TEST("mapphomo.tst");
 gap> G:=SymmetricGroup(4);; gens:=[(1,2,3), (2,3,4)];; G0 := Subgroup(G, gens);;
 gap> H:=AbelianGroup(IsPcGroup, [3,3,4]);; imgs:=[H.1, H.2];; H0 := Subgroup(H, imgs);;
@@ -125,6 +125,14 @@ gap> [RespectsMultiplication(hom),RespectsInverses(hom),RespectsOne(hom)];
 gap> F:=GF(3);; hom:=GeneralMappingByElements(F,F,[]);;
 gap> [RespectsAddition(hom),RespectsAdditiveInverses(hom),RespectsZero(hom)];
 [ true, true, false ]
+
+# The fourth-power field automorphism is linear over GF(4) and semilinear over GF(16).
+gap> F:=GF(16);; V:=AsField(F,F);; hom:=MappingByFunction(V,V,x->x^4);;
+gap> [IsFieldHomomorphism(hom),RespectsScalarMultiplication(hom)];
+[ true, false ]
+gap> hom:=FrobeniusAutomorphism(AsField(GF(4),F));;
+gap> List([hom,hom^2],RespectsScalarMultiplication);
+[ false, true ]
 
 #
 gap> STOP_TEST( "mapphomo.tst" );

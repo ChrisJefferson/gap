@@ -806,6 +806,20 @@ InstallMethod( PreImagesSet,
 #M  RespectsScalarMultiplication( <mapp> )  . .  for a finite general mapping
 ##
 InstallMethod( RespectsScalarMultiplication,
+    "for a field homomorphism over its prime field",
+    [ IsFieldHomomorphism ],
+    function( map )
+    local S, R, D;
+    S := Source(map);
+    R := Range(map);
+    if not IsLeftModule(S) or not IsLeftModule(R) then return false; fi;
+    D := LeftActingDomain(S);
+    if not IsSubset(LeftActingDomain(R), D) then return false; fi;
+    if IsField(D) and IsPrimeField(D) then return true; fi;
+    TryNextMethod();
+    end );
+
+InstallMethod( RespectsScalarMultiplication,
     "method for a general mapping",
     [ IsGeneralMapping ],
     function( map )
