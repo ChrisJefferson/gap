@@ -445,9 +445,8 @@ InstallMethod( ReflexiveClosureBinaryRelation,
             SetIsReflexiveBinaryRelation(newrel, true);
 
         # ReflexiveClosure preserves Transitivity.
-        if HasIsTransitiveBinaryRelation(r) then
-            SetIsTransitiveBinaryRelation(newrel,
-                IsTransitiveBinaryRelation(r));
+        if HasIsTransitiveBinaryRelation(r) and IsTransitiveBinaryRelation(r) then
+            SetIsTransitiveBinaryRelation(newrel, true);
         fi;
 
         # ReflexiveClosure preserves Symmetry.
@@ -564,13 +563,13 @@ InstallMethod( TransitiveClosureBinaryRelation,
         SetIsTransitiveBinaryRelation(newrel, true);
 
         # TransitiveClosure preserves Reflexivity.
-        if HasIsReflexiveBinaryRelation(r) then
-            SetIsReflexiveBinaryRelation(newrel, IsReflexiveBinaryRelation(r));
+        if HasIsReflexiveBinaryRelation(r) and IsReflexiveBinaryRelation(r) then
+            SetIsReflexiveBinaryRelation(newrel, true);
         fi;
 
         # TransitiveClosure preserves Symmetry.
-        if HasIsSymmetricBinaryRelation(r) then
-            SetIsSymmetricBinaryRelation(newrel, IsSymmetricBinaryRelation(r));
+        if HasIsSymmetricBinaryRelation(r) and IsSymmetricBinaryRelation(r) then
+            SetIsSymmetricBinaryRelation(newrel, true);
         fi;
 
         return newrel;

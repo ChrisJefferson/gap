@@ -183,4 +183,17 @@ gap> Size(UnderlyingRelation(rel));
 45
 gap> Size(GeneratorsOfEquivalenceRelationPartition(EquivalenceRelationByPairs(dom,el)));
 9
+
+# Closure can acquire a property that was known to be false on the input.
+gap> d:=Domain([1..3]);;
+gap> r:=BinaryRelationByElements(d,List([[1,2],[2,3],[3,1]],DirectProductElement));;
+gap> [IsReflexiveBinaryRelation(r),IsSymmetricBinaryRelation(r)];
+[ false, false ]
+gap> tc:=TransitiveClosureBinaryRelation(r);;
+gap> [IsReflexiveBinaryRelation(tc),IsSymmetricBinaryRelation(tc)];
+[ true, true ]
+gap> r:=BinaryRelationByElements(d,List([[1,2],[2,1]],DirectProductElement));;
+gap> [IsTransitiveBinaryRelation(r),IsTransitiveBinaryRelation(ReflexiveClosureBinaryRelation(r))];
+[ false, true ]
+
 gap> STOP_TEST("relation.tst");
