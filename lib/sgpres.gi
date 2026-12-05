@@ -2810,24 +2810,17 @@ local c,offset,f,b,r,i,j,fp,bp,t;
 end );
 
 BindGlobal( "NEWTC_ScanAndFill", function(DATA,alpha,w)
-local c,offset,f,b,r,i,j;
+local c,offset,f,b,i,j;
   c:=DATA.ct;
   offset:=DATA.offset;
-  r:=Length(w);
   f:=alpha;i:=1;
-  b:=alpha;j:=r;
+  b:=alpha;j:=Length(w);
   while i<=j do
-    # forward scan
-    while i<=r and c[w[i]+offset][f]<>0 do
+    # A previous backward scan may already have consumed the suffix.
+    while i<=j and c[w[i]+offset][f]<>0 do
       f:=c[w[i]+offset][f];
       i:=i+1;
     od;
-    if i>r then
-      if f<>alpha then
-        NEWTC_Coincidence(DATA,f,alpha);
-      fi;
-      return true;
-    fi;
 
     #backward scan
     while j>=i and c[-w[j]+offset][b]<>0 do
@@ -2835,8 +2828,7 @@ local c,offset,f,b,r,i,j;
       j:=j-1;
     od;
     if j<i then
-
-      NEWTC_Coincidence(DATA,f,b);
+      if f<>b then NEWTC_Coincidence(DATA,f,b); fi;
     elif j=i then
       # deduction
       c[w[i]+offset][f]:=b;
@@ -2853,17 +2845,16 @@ local c,offset,f,b,r,i,j;
 end );
 
 BindGlobal( "NEWTC_ModifiedScanAndFill", function(DATA,alpha,w,y)
-local c,offset,f,b,r,i,j,fp,bp;
+local c,offset,f,b,i,j,fp,bp;
   c:=DATA.ct;
   offset:=DATA.offset;
   f:=alpha;i:=1;
   fp:=DATA.one;
-  r:=Length(w);
-  b:=alpha;j:=r;
+  b:=alpha;j:=Length(w);
   bp:=y;
-  while i<=j do #N
-    # forward scan
-    while i<=r and c[w[i]+offset][f]<>0 do
+  while i<=j do
+    # A previous backward scan may already have consumed the suffix.
+    while i<=j and c[w[i]+offset][f]<>0 do
       if DATA.useAddition then
         fp:=fp+DATA.aug[w[i]+offset][f];
       else
@@ -2872,17 +2863,6 @@ local c,offset,f,b,r,i,j,fp,bp;
       f:=c[w[i]+offset][f];
       i:=i+1;
     od;
-    if i>r then
-      if f<>alpha then
-        if DATA.useAddition then
-          NEWTC_ModifiedCoincidence(DATA,f,alpha,-fp+y);
-        else
-          NEWTC_ModifiedCoincidence(DATA,f,alpha,
-            WordProductLetterRep(-Reversed(fp),y));
-        fi;
-      fi;
-      return true;
-    fi;
 
     #backward scan
     while j>=i and c[-w[j]+offset][b]<>0 do
@@ -2895,6 +2875,7 @@ local c,offset,f,b,r,i,j,fp,bp;
       j:=j-1;
     od;
     if j<i then
+      if f=b then return true; fi;
       if DATA.useAddition then
         NEWTC_ModifiedCoincidence(DATA,f,b,-fp+bp);
       else
