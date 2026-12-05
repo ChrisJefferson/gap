@@ -134,5 +134,11 @@ gap> hom:=FrobeniusAutomorphism(AsField(GF(4),F));;
 gap> List([hom,hom^2],RespectsScalarMultiplication);
 [ false, true ]
 
+gap> F:=GF(16);; V:=AsField(F,F);; hom:=MappingByFunction(V,V,x->x^4);;
+gap> List([GF(2),GF(4),F],k->IsLinearMapping(k,hom));
+[ true, true, false ]
+gap> IsLinearMapping(F,IdentityMapping(V));
+true
+
 #
 gap> STOP_TEST( "mapphomo.tst" );

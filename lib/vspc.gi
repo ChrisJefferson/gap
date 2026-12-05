@@ -628,6 +628,31 @@ end );
 
 #############################################################################
 ##
+#M  IsLinearMapping( <F>, <map> )
+##
+InstallMethod( IsLinearMapping, [ IsDomain, IsGeneralMapping ],
+    function( F, map )
+    local S, R;
+    S := Source(map);
+    R := Range(map);
+    if not IsDivisionRing(F) or not IsVectorSpace(S) or not IsVectorSpace(R)
+       or not IsSubset(LeftActingDomain(S), F)
+       or not IsSubset(LeftActingDomain(R), F)
+       or not IsMapping(map) or not RespectsAddition(map) then
+        return false;
+    fi;
+    # Additivity already gives linearity over the prime field.
+    if IsPrimeField(F) then return true; fi;
+    if F = LeftActingDomain(S) then return RespectsScalarMultiplication(map); fi;
+    if HasRespectsScalarMultiplication(map) and RespectsScalarMultiplication(map) then
+        return true;
+    fi;
+    if not IsFinite(F) or not IsFinite(S) then TryNextMethod(); fi;
+    return ForAll(S, x -> ForAll(F, c -> Image(map,c*x) = c*Image(map,x)));
+    end );
+
+#############################################################################
+##
 #M  IsVectorSpaceHomomorphism( <map> )
 ##
 InstallMethod( IsVectorSpaceHomomorphism,
