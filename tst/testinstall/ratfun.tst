@@ -282,5 +282,12 @@ gap> TryGcdCancelExtRepPolynomials(fam, ExtRepPolynomialRatFun(t*u), ExtRepPolyn
 gap> TryGcdCancelExtRepPolynomials(fam, ExtRepPolynomialRatFun(t), ExtRepPolynomialRatFun(u*t));
 [ [ [  ], 1 ], [ [ 101, 1 ], 1 ] ]
 
+# Taylor coefficients at and above the characteristic.
+gap> t:=Indeterminate(GF(2),1);;
+gap> TaylorSeriesRationalFunction(t^2,Zero(GF(2)),2)=t^2;
+true
+gap> TaylorSeriesRationalFunction(1/t,One(GF(2)),3)=Sum([0..3],i->(t-1)^i);
+true
+
 #
 gap> STOP_TEST("ratfun.tst");

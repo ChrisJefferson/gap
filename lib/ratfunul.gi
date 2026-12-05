@@ -1120,17 +1120,24 @@ RedispatchOnCondition(Derivative,true,
 
 
 InstallGlobalFunction(TaylorSeriesRationalFunction,function(f,at,deg)
-local t,i,x;
+local t,i,x,step,power,c;
   if not (IsUnivariateRationalFunction(f) and deg>=0) then
     Error("function is not univariate pol, or degree negative");
   fi;
   x:=IndeterminateOfUnivariateRationalFunction(f);
+  step:=x-at;
+  if IsZero(step) then return f; fi;
+  power:=One(x);
   t:=Zero(f);
   for i in [0..deg] do
-    if i>0 then
-      f:=Derivative(f);
+    c:=Value(f,[x],[at]);
+    t:=t+c*power;
+    if i<deg then
+      # Remove the constant term before extracting the next coefficient.
+      f:=(f-c)/step;
+      if IsZero(f) then break; fi;
+      power:=power*step;
     fi;
-    t:=t+Value(f,at)*(x-at)^i/Factorial(i);
   od;
   return t;
 end);
