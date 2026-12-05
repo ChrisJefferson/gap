@@ -784,6 +784,10 @@ fail
 gap> Position(pn2, 1);
 fail
 
+# Copying tuple iterators over an empty alphabet preserves the remaining tuples.
+gap> List([0,1], k -> List(ShallowCopy(IteratorOfTuples([],k))));
+[ [ [  ] ], [  ] ]
+
 #F  Lucas(<P>,<Q>,<k>)  . . . . . . . . . . . . . . value of a lucas sequence
 gap> Print(List( [0..10], i->Lucas(1,-2,i)[1] ),"\n");
 [ 0, 1, 1, 3, 5, 11, 21, 43, 85, 171, 341 ]

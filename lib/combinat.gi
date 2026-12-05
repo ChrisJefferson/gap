@@ -1385,11 +1385,7 @@ InstallGlobalFunction( "IteratorOfTuples",
 
     if not ( IsCollection( s ) and IsFinite( s ) or IsEmpty( s ) and n=0 ) then
         if s = [] then
-            return IteratorByFunctions(
-              rec( IsDoneIterator := ReturnTrue,
-                   NextIterator   := NextIterator_Tuples,
-                   ShallowCopy    := ShallowCopy_Tuples,
-                             next := false) );
+            return IteratorList([]);
         else
             Error( "The first argument <s> must be a finite collection or empty" );
         fi;
