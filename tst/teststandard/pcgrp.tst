@@ -1,3 +1,4 @@
+#@local g,p,hom,q,tail
 gap> START_TEST("pcgrp.tst");
 
 # big abelian groups
@@ -6,6 +7,13 @@ gap> p:=Pcgs(g);;
 gap> hom:=GroupHomomorphismByImages(g,g,p,Reversed(p));;
 gap> Inverse(hom);;
 gap> p mod InducedPcgsByPcSequence(p,p{[1..100]});;
+
+# Keep the generator immediately before the tail in each packed word size.
+gap> for q in [3,257,65537] do
+>      p:=Pcgs(AbelianGroup([q,2]));;
+>      tail:=InducedPcgsByPcSequence(p,[p[2]]);;
+>      if CanonicalPcElement(tail,p[1]*p[2]) <> p[1] then Error(q); fi;
+>    od;
 
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");

@@ -733,7 +733,7 @@ InstallMethod( CanonicalPcElement,
     0,
 
 function( pcgs, elm )
-    return 32Bits_HeadByNumber( elm, pcgs!.tailStart-1 );
+    return 32Bits_HeadByNumber( elm, pcgs!.tailStart );
 end );
 
 
