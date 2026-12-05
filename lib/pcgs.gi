@@ -1411,6 +1411,39 @@ function(pcgs)
   return PcSeries(pcgs){IndicesNormalSteps(pcgs)};
 end);
 
+InstallMethod(IsPcgsChiefSeries, [IsPcgs], function(pcgs)
+  if not IsFiniteOrdersPcgs(pcgs) then TryNextMethod(); fi;
+  # A chain of normal tails extends to a chief series; all chief series
+  # of the group have the same length.
+  return Length(IndicesNormalSteps(pcgs)) = Length(ChiefSeries(GroupOfPcgs(pcgs)));
+end);
+
+InstallMethod(IndicesChiefNormalSteps, [IsPcgs], function(pcgs)
+  if not IsPcgsChiefSeries(pcgs) then
+    Error("the pcgs does not refine a chief series");
+  fi;
+  return IndicesNormalSteps(pcgs);
+end);
+
+InstallMethod(IsPcgsCentralSeries, [IsPcgs], function(pcgs)
+  local i;
+  if not IsFiniteOrdersPcgs(pcgs) or not IsPrimeOrdersPcgs(pcgs) then return false; fi;
+  for i in [1..Length(pcgs)] do
+    if ForAny(pcgs, g -> DepthOfPcElement(pcgs, Comm(pcgs[i],g)) <= i) then
+      return false;
+    fi;
+  od;
+  SetIndicesCentralNormalSteps(pcgs,[1..Length(pcgs)+1]);
+  return true;
+end);
+
+InstallMethod(IsPcgsPCentralSeriesPGroup, [IsPcgs], function(pcgs)
+  if Length(Set(RelativeOrders(pcgs))) > 1 or not IsPcgsCentralSeries(pcgs) then
+    return false;
+  fi;
+  SetIndicesPCentralNormalStepsPGroup(pcgs,IndicesCentralNormalSteps(pcgs));
+  return true;
+end);
 
 BindGlobal( "InstallPcgsSeriesFromIndices", function(series,indices)
   InstallMethod(series,"from indices",true,[Tester(indices) and IsPcgs],0,
@@ -1499,6 +1532,10 @@ InstallPcgsSeriesFromIndices(CentralNormalSeriesByPcgs,
   IndicesCentralNormalSteps);
 InstallPcgsSeriesFromIndices(PCentralNormalSeriesByPcgsPGroup,
   IndicesPCentralNormalStepsPGroup);
+
+InstallMethod(ChiefNormalSeriesByPcgs, [IsPcgs], function(pcgs)
+  return PcSeries(pcgs){IndicesChiefNormalSteps(pcgs)};
+end);
 
 #############################################################################
 ##

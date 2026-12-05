@@ -25,5 +25,12 @@ gap> p:=PcgsByPcSequence(FamilyObj(x),[x]);;
 gap> IsPcgsElementaryAbelianSeries(p);
 false
 
+gap> p:=Pcgs(CyclicGroup(4));;
+gap> [IsPcgsChiefSeries(p),IsPcgsCentralSeries(p),IsPcgsPCentralSeriesPGroup(p)];
+[ true, true, true ]
+gap> p:=Pcgs(CyclicGroup(6));;
+gap> [IsPcgsCentralSeries(p),IsPcgsPCentralSeriesPGroup(p)];
+[ true, false ]
+
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");

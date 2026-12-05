@@ -328,6 +328,7 @@ local p,cs,csi,l,i,pcs,ins,j,u;
   SetGroupOfPcgs (pcs, G);
   # store the indices
   SetIndicesChiefNormalSteps(pcs,Reversed(List(ins,i->l-i)));
+  SetIsPcgsChiefSeries(pcs,true);
   return pcs;
 end);
 
