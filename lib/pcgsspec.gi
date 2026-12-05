@@ -586,6 +586,8 @@ function( pcgs )
         SetLGWeights( pcgs, [ ] );
         SetLGLayers( pcgs, [ ] );
         SetLGFirst( pcgs, [1] );
+        SetIndicesCentralNormalSteps( pcgs, [1] );
+        SetIndicesPCentralNormalStepsPGroup( pcgs, [1] );
 
     else
         # compute Leedham-Green series
@@ -733,9 +735,9 @@ local s,H,iso,pc,w;
   fi;
   SetIndicesEANormalSteps( pc, LGFirst(pc) );
   w:=LGWeights(pc);
-  if Length(w) > 0 and Last(w)[1]=1 then
+  if IsEmpty(w) or Last(w)[1]=1 then
     SetIndicesCentralNormalSteps( pc, LGFirst(pc));
-    if Length(Set(RelativeOrders(pc)))=1 then
+    if Length(Set(RelativeOrders(pc)))<=1 then
       SetIndicesPCentralNormalStepsPGroup( pc, LGFirst(pc) );
     fi;
   fi;
@@ -964,7 +966,7 @@ InstallMethod( IndicesEANormalSteps, "special pcgs: LGFirst", true,
 BindGlobal( "DoCentralSeriesPcgsIfNilpot", function(G)
 local w;
   w:=LGWeights(SpecialPcgs(G));
-  if Last(w)[1]<>1 then
+  if not IsEmpty(w) and Last(w)[1]<>1 then
     Error("The group is not nilpotent");
   fi;
   return SpecialPcgs(G);

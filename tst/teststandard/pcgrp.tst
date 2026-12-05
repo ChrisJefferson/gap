@@ -44,5 +44,12 @@ gap> g:=CyclicGroup(1);;
 gap> List(ChiefNormalSeriesByPcgs(PcgsChiefSeries(g)),Size);
 [ 1 ]
 
+gap> g:=CyclicGroup(1);;
+gap> List(CentralNormalSeriesByPcgs(PcgsCentralSeries(g)),Size);
+[ 1 ]
+gap> p:=SpecialPcgs(Image(IsomorphismSpecialPcGroup(g)));;
+gap> List(PCentralNormalSeriesByPcgsPGroup(p),Size);
+[ 1 ]
+
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");
