@@ -1269,7 +1269,7 @@ end);
 #F  EnumeratorOfTuples( <set>, <k> )
 ##
 InstallGlobalFunction( EnumeratorOfTuples, function( set, k )
-    local enum;
+    local enum, fam;
 
     # Handle some trivial cases first.
     if k = 0 then
@@ -1279,7 +1279,11 @@ InstallGlobalFunction( EnumeratorOfTuples, function( set, k )
     fi;
 
     # Construct the object.
-    enum:= EnumeratorByFunctions( CollectionsFamily( FamilyObj( set ) ), rec(
+    set := Set(set);
+    # Constant tuples from two different element families have different families.
+    fam := ListsFamily;
+    if IsHomogeneousList(set) then fam := CollectionsFamily(FamilyObj(set)); fi;
+    enum:= EnumeratorByFunctions( fam, rec(
         # Add the functions.
         ElementNumber:= function( enum, n )
           local nn, t, i;
@@ -1320,7 +1324,7 @@ InstallGlobalFunction( EnumeratorOfTuples, function( set, k )
         end,
 
         # Add the data.
-        set:= Set( set ),
+        set:= set,
         k:= k ) );
 
     # We know that this enumerator is strictly sorted.
