@@ -198,5 +198,11 @@ true
 gap> LowerCentralSeriesOfGroup( G ) = [ G ];
 true
 
+# The coset table of a presentation on no generators is empty.
+gap> G := FreeGroup(0) / [];;
+gap> H := AsSubgroupOfWholeGroupByQuotient(TrivialSubgroup(G));;
+gap> Index(G, H);
+1
+
 #
 gap> STOP_TEST( "grpfp.tst" );

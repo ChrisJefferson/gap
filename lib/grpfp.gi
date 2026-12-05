@@ -1819,7 +1819,7 @@ InstallMethod(AsSubgroupOfWholeGroupByQuotient,"create",true,
 function(U)
 local tab,Q,A;
   tab:=CosetTableInWholeGroup(U);
-  Q:=GroupWithGenerators(List(tab{[1,3..Length(tab)-1]},PermList));
+  Q:=GroupWithGenerators(List(tab{[1,3..Length(tab)-1]},PermList), ());
   #T: try to improve via blocks
 
   A:=Stabilizer(Q,1);
