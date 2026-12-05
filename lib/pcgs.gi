@@ -1460,7 +1460,7 @@ BindGlobal( "InstallPcgsSeriesFromIndices", function(series,indices)
       SetInducedPcgs(home,h,ipcgs);
       Add(g,h);
     od;
-    Add(g,TrivialSubgroup(p));
+    if Length(l)>1 then Add(g,TrivialSubgroup(p)); fi;
     return g;
   end);
 
@@ -1480,7 +1480,7 @@ BindGlobal( "InstallPcgsSeriesFromIndices", function(series,indices)
       SetGroupOfPcgs (ipcgs, h);
       Add(g,h);
     od;
-    Add(g,TrivialSubgroup(p));
+    if Length(l)>1 then Add(g,TrivialSubgroup(p)); fi;
     return g;
   end);
 
@@ -1509,7 +1509,7 @@ BindGlobal( "InstallPcgsSeriesFromIndices", function(series,indices)
       SetInducedPcgs(home,p,ipcgs);
       Add(g,h);
     od;
-    Add(g,TrivialSubgroup(p));
+    if Length(l)>1 then Add(g,TrivialSubgroup(p)); fi;
     return g;
   end);
 

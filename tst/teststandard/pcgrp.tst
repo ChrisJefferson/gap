@@ -40,5 +40,9 @@ gap> p:=BoundedRefinementEANormalSeries(p,LGFirst(p),4)[1];;
 gap> List(ChiefNormalSeriesByPcgs(p),Size);
 [ 8, 4, 2, 1 ]
 
+gap> g:=CyclicGroup(1);;
+gap> List(ChiefNormalSeriesByPcgs(PcgsChiefSeries(g)),Size);
+[ 1 ]
+
 #############################################################################
 gap> STOP_TEST("pcgrp.tst");
