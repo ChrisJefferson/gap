@@ -29,5 +29,9 @@ gap> x:=Indeterminate(GF(1009),1);; y:=Indeterminate(GF(1009),2);;
 gap> Discriminant(x*y+1, 3);
 0*Z(1009)
 
+# The weighted norm includes the zero polynomial.
+gap> x:=Indeterminate(Rationals,1);; List([Zero(x),3*x],BombieriNorm);
+[ 0, 3 ]
+
 #
 gap> STOP_TEST("polyrat.tst");

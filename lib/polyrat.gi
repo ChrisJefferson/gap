@@ -134,6 +134,7 @@ BindGlobal("ApproximateRoot",function(arg)
 local r,e,f,store,maker;
   r:=arg[1];
   e:=arg[2];
+  if r=0 then return 0; fi;
   if Length(arg)>2 then
     f:=arg[3];
   else
