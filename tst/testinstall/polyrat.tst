@@ -33,5 +33,9 @@ gap> Discriminant(x*y+1, 3);
 gap> x:=Indeterminate(Rationals,1);; List([Zero(x),3*x],BombieriNorm);
 [ 0, 3 ]
 
+# The one-argument discriminant returns a scalar at zero.
+gap> Discriminant(Zero(x)) = 0;
+true
+
 #
 gap> STOP_TEST("polyrat.tst");

@@ -1149,6 +1149,7 @@ end);
 InstallMethod( Discriminant, "univariate", true, [IsUnivariatePolynomial], 0,
 function(f)
 local d;
+  if IsZero(f) then return ZeroCoefficientRatFun(f); fi;
   # the discriminant is \prod_i\prod_{j\not= i}(\alpha_i-\alpha_j), but
   # to avoid chaos with symmetric polynomials, we better compute it as
   # the resultant of f and f'
