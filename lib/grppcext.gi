@@ -696,7 +696,11 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
         D := DirectProduct( A, B );
     else
         D := arg[3];
-        A := DirectProductInfo(D).groups[1];
+        if HasDirectProductInfo(D) then
+          A := DirectProductInfo(D).groups[1];
+        else
+          A := Group(List(GeneratorsOfGroup(D), x -> x[1]), One(D)[1]);
+        fi;
     fi;
 
     # the trivial case
@@ -964,8 +968,8 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
           else
             gens:=SmallGeneratingSet(tmp);
           fi;
-          genimgs:=List(gens,i->ImageElm(triso,i));
           if translate<>false then
+            genimgs:=List(gens,i->ImageElm(triso,i));
             translate:=rec(pairgens:=genimgs,
                             permgens:=gens,
                             isomorphism:=triso,
@@ -975,6 +979,8 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
             genimgs:=translate.pairgens;
             triso:=translate.isomorphism;
             D:=translate.permgroup;
+          else
+            genimgs:=gens;
           fi;
         fi;
       until l=1;
