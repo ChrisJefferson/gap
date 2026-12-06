@@ -1399,7 +1399,7 @@ InstallMethod( Coefficients,
     IsCollsElms,
     [ IsBasis and IsEmpty, IsVector ], SUM_FLAGS,
     function( B, v )
-    if IsZero( v ) then
+    if v = Zero(UnderlyingLeftModule(B)) then
       return [];
     else
       return fail;
