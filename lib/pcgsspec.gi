@@ -933,6 +933,9 @@ InstallMethod( RankPGroup,
     true, [ IsPGroup and HasSpecialPcgs ], 1,
     function( G )
 
+    if IsEmpty( SpecialPcgs(G) ) then
+        return 0;
+    fi;
     return LGFirst( SpecialPcgs( G ) )[ 2 ] - 1;
     end );
 
