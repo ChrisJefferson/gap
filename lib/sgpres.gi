@@ -864,7 +864,7 @@ InstallGlobalFunction( CheckCosetTableFpGroup, function ( G, table )
     fi;
     perms := [ ];
     for i in [ 1 .. ngens ] do
-        if Length( table[2*i-1] ) <> index then
+        if Length( table[2*i-1] ) <> index or Length( table[2*i] ) <> index then
             Error( "table has columns of different length" );
         fi;
         perms[i] := PermList( table[2*i-1] );
