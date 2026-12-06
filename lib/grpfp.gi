@@ -527,14 +527,18 @@ function(elm,U)
                             UnderlyingElement(elm),1)=1;
 end);
 
+BindGlobal("ImageOfWordInDefiningQuotient",function(U,elm)
+  local word;
+  word := UnderlyingElement(elm);
+  if IsOne(word) then return One(U!.quot); fi;
+  return MappedWord(word,FreeGeneratorsOfWholeGroup(U),GeneratorsOfGroup(U!.quot));
+end);
+
 InstallMethod( \in, "subgroup of fp group by quotient rep", IsElmsColls,
   [ IsMultiplicativeElementWithInverse,
     IsSubgroupFpGroup and IsSubgroupOfWholeGroupByQuotientRep], 0,
 function(elm,U)
-  # transfer elm in factor
-  elm:=UnderlyingElement(elm);
-  elm:=MappedWord(elm,FreeGeneratorsOfWholeGroup(U),
-                  GeneratorsOfGroup(U!.quot));
+  elm:=ImageOfWordInDefiningQuotient(U,elm);
 
   return elm in U!.sub;
 end);
@@ -1805,10 +1809,7 @@ InstallMethod(ConjugateGroup,"subgroups of fp group by quotient",
   IsCollsElms, [ IsSubgroupFpGroup and IsSubgroupOfWholeGroupByQuotientRep,
                IsMultiplicativeElementWithInverse],0,
 function(U,elm)
-  # transfer elm in factor
-  elm:=UnderlyingElement(elm);
-  elm:=MappedWord(elm,FreeGeneratorsOfWholeGroup(U),
-                  GeneratorsOfGroup(U!.quot));
+  elm:=ImageOfWordInDefiningQuotient(U,elm);
 
   return SubgroupOfWholeGroupByQuotientSubgroup(FamilyObj(U),U!.quot,
     ConjugateGroup(U!.sub,elm));
