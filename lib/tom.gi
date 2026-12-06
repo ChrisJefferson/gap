@@ -3110,11 +3110,10 @@ InstallMethod( PossibleFusionsCharTableTom,
       approxfus:= [];
     fi;
 
-    # If `tbl' stores a group whose table of marks is `tom'
-    # then use the conjugacy classes of the group.
+    # Use the actual subgroup representatives in the order of this table.
     if HasUnderlyingGroup( tbl ) and HasUnderlyingGroup( tom )
        and UnderlyingGroup( tbl ) = UnderlyingGroup( tom )
-       and TableOfMarks( UnderlyingGroup( tom ) ) = tom then
+       and IsTableOfMarksWithGens( tom ) then
 
       Info( InfoTom, 1,
             "computing fusion <tbl> -> <tom> using the stored group" );
@@ -3136,9 +3135,6 @@ InstallMethod( PossibleFusionsCharTableTom,
           return [];
         fi;
       od;
-      if HasPermutationTom( tom ) then
-        fus:= OnTuples( fus, PermutationTom( tom ) );
-      fi;
       return [ fus ];
 
     fi;
