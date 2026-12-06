@@ -217,7 +217,7 @@ InstallGlobalFunction(OCAddGenerators,function(ocr,G)
   if IsBound(ocr.inPcComplement) # the pc complement routines interface
                                  # directly,giving generators that form a
                                  # pcgs
-     or ((IsPcGroup(G) or
+     or (((IsPcGroup(G) and not IsBound(ocr.generators)) or
        (IsBound(ocr.generators) and IsGeneralPcgs(ocr.generators)))
        and not IsBound(ocr.factorpres)) then
     OCAddGeneratorsPcgs(ocr,G);
@@ -1116,6 +1116,7 @@ end);
 InstallMethod(OCAddComplement,"pc group",true,
   [IsRecord,IsPcGroup,IsListOrCollection],0,
 function(ocr,G,K)
+    if not IsModuloPcgs(ocr.generators) then TryNextMethod(); fi;
     ocr.complementGens:=K;
     Assert(1,ForAll([1..Length(ocr.complementGens)],i->
              ExponentsOfPcElement(ocr.generators,ocr.complementGens[i])
