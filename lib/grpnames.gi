@@ -1131,10 +1131,7 @@ end);
 ##
 #M  IsQuasiDihedralGroup( <G> ) . . . . . . . . . . . . . . .  generic method
 ##
-InstallMethod( IsQuasiDihedralGroup,
-               "generic method", true, [ IsGroup ], 0,
-
-  function ( G )
+BindGlobal( "DoComputeQuasiDihedralGenerators", function ( G )
 
     local  N,    # size of G
            k,    # ld(N)
@@ -1145,18 +1142,16 @@ InstallMethod( IsQuasiDihedralGroup,
            t, s, # canonical generators of the quasidihedral group
            i;    # counter
 
-    if not IsFinite(G) then TryNextMethod(); fi;
-
     N := Size(G);
     k := LogInt(N, 2);
-    if not( 2^k = N and k >= 4 ) then return false; fi;
+    if not( 2^k = N and k >= 4 ) then return fail; fi;
     n := N/2;
 
     # G = <t, s | s^(2^n) = t^2 = 1, s^t = s^(-1 + 2^(n-1))>.
     # ==> Comm(s, t) = s^-1 t s t = s^(-2+2^(n-1))
     # ==> G' = < s^(-2+2^(n-1)) >, |G'| = n/2.
     G1 := DerivedSubgroup(G);
-    if not ( IsCyclic(G1) and Size(G1) = n/2 ) then return false; fi;
+    if not ( IsCyclic(G1) and Size(G1) = n/2 ) then return fail; fi;
 
     # find a normal subgroup of G of type Zn
     # G/G1 = {1*G1, t*G1, s*G1, t*s*G1}
@@ -1166,7 +1161,7 @@ InstallMethod( IsQuasiDihedralGroup,
       Zn := ClosureGroup(G1,T[i]);
       i  := i + 1;
     until i > 4 or ( IsCyclic(Zn) and Size(Zn) = n );
-    if not ( IsCyclic(Zn) and Size(Zn) = n ) then return false; fi;
+    if not ( IsCyclic(Zn) and Size(Zn) = n ) then return fail; fi;
 
     # now Zn is normal in G and Zn = < s | s^n = 1 >
     # now remain only the possibilities for the structure:
@@ -1175,15 +1170,31 @@ InstallMethod( IsQuasiDihedralGroup,
 
     # detect cases: dihedral, quaternion
     if   ForAll(GeneratorsOfGroup(Zn), s -> s^t*s = s^0)
-    then return false; fi;
+    then return fail; fi;
 
     repeat s := Random(Zn); until Order(s) = n;
     # Outside Zn the squares of t and t*s differ by the central involution.
     if Order(t) <> 2 then t := t*s; fi;
 
-    SetQuasiDihedralGenerators(G,[t,s]);
-    return true;
+    return [t,s];
   end );
+InstallMethod( IsQuasiDihedralGroup, [ IsGroup ], function(G)
+    local gens;
+    if not IsFinite(G) then TryNextMethod(); fi;
+    gens := DoComputeQuasiDihedralGenerators(G);
+    if gens = fail then return false; fi;
+    SetQuasiDihedralGenerators(G, gens);
+    return true;
+end );
+
+InstallMethod( QuasiDihedralGenerators, [ IsGroup ], function(G)
+    local gens;
+    if not IsFinite(G) then TryNextMethod(); fi;
+    gens := DoComputeQuasiDihedralGenerators(G);
+    if gens = fail then ErrorNoReturn("G is not a quasidihedral group"); fi;
+    SetIsQuasiDihedralGroup(G, true);
+    return gens;
+end );
 
 #############################################################################
 ##
