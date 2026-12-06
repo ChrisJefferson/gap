@@ -1144,9 +1144,7 @@ local a,b,      # lines of slp
     if IsBound(a.lmp) and IsBound(b.lmp) then
       seed.lmp:=Maximum(a.lmp,b.lmp);
     fi;
-    if IsBound(a.base) and IsBound(b.base) then
-      seed.base:=Union(a.base,b.base);
-    fi;
+    # Bases for the two subgroups need not form a base for their join.
     ta:=List(a.seeds,i->Position(seed.seeds,i));
     tb:=List(b.seeds,i->Position(seed.seeds,i));
   fi;
