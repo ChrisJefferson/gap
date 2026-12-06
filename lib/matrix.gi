@@ -321,6 +321,9 @@ InstallMethod( IsAntisymmetricMatrix,
 InstallGlobalFunction( DiagonalOfMatrix, function ( mat )
     local   diag, i;
 
+    if NrRows(mat) = 0 and NrCols(mat) > 0 then
+        return ListWithIdenticalEntries(NrCols(mat), ZeroOfBaseDomain(mat));
+    fi;
     diag := [];
     i := 1;
     while i <= NrRows(mat) and i <= NrCols(mat) do

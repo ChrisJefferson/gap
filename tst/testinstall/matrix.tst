@@ -11,6 +11,8 @@ gap> IsEmptyMatrix(empty_2x0);
 true
 gap> IsEmptyMatrix(empty_0x0);
 true
+gap> List([empty_0x2, empty_2x0, empty_0x0], DiagonalOfMatrix);
+[ [ 0, 0 ], [  ], [  ] ]
 
 #
 gap> IsGeneralizedCartanMatrix(NullMat(3, 3));
