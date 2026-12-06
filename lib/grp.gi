@@ -4054,6 +4054,14 @@ InstallMethod(AsSSortedListNonstored, "generic method for groups",
         GroupEnumeratorByClosure );
 
 
+InstallMethod( CentralizerModulo, "via the quotient homomorphism",
+    IsCollsCollsElms, [ IsGroup, IsGroup, IsMultiplicativeElementWithInverse ],
+    function( G, N, x )
+    local hom;
+    hom := NaturalHomomorphismByNormalSubgroup( ClosureGroup( G, x ), N );
+    return PreImage( hom, Centralizer( Image( hom, G ), Image( hom, x ) ) );
+    end );
+
 #############################################################################
 ##
 #M  Centralizer( <G>, <elm> ) . . . . . . . . . . . .  centralizer of element
