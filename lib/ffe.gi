@@ -1142,9 +1142,10 @@ end);
 ##
 #M  RootFFE( <z>, <k> )
 ##
-InstallMethod(RootFFE,"use field order",IsCollsElmsX,
-  [IsField,IsFFE,IsPosInt],0,
+InstallMethod(RootFFE,"use field order",true,
+  [IsField and IsFFECollection,IsFFE,IsPosInt],0,
 function(F,z,k)
+  if not z in F then return fail; fi;
   return RootFFE(Size(F),z,k);
 end);
 

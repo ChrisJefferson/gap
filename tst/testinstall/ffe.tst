@@ -508,6 +508,8 @@ gap> Rochambeau:=function(F)
 >  od;
 >  return 0;
 > end;;
+gap> List([Z(4), One(GF(3)), One(GF(2))], z -> RootFFE(GF(2),z,1));
+[ fail, fail, Z(2)^0 ]
 gap> qs:=[2,3,4,5,7,8,9,11,13,16,17,19,25,27,32,64,81,125,128,243,256];;
 gap> ForAll(qs,x->Rochambeau(GF(x))=0);
 true
