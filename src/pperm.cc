@@ -2223,31 +2223,15 @@ static Obj FuncShortLexLeqPartialPerm(Obj self, Obj f, Obj g)
     RequirePartialPerm(SELF_NAME, f);
     RequirePartialPerm(SELF_NAME, g);
 
-    if (TNUM_OBJ(f) == T_PPERM2) {
-        if (DEG_PPERM2(f) == 0)
-            return True;
-        rankf = RANK_PPERM2(f);
-        domf = DOM_PPERM(f);
-    }
-    else {
-        if (DEG_PPERM4(f) == 0)
-            return True;
-        rankf = RANK_PPERM4(f);
-        domf = DOM_PPERM(f);
-    }
+    if (DEG_PPERM(f) == 0)
+        return DEG_PPERM(g) == 0 ? False : True;
+    if (DEG_PPERM(g) == 0)
+        return False;
 
-    if (TNUM_OBJ(g) == T_PPERM2) {
-        if (DEG_PPERM2(g) == 0)
-            return False;
-        rankg = RANK_PPERM2(g);
-        domg = DOM_PPERM(g);
-    }
-    else {
-        if (DEG_PPERM4(g) == 0)
-            return False;
-        rankg = RANK_PPERM4(g);
-        domg = DOM_PPERM(g);
-    }
+    rankf = RANK_PPERM(f);
+    rankg = RANK_PPERM(g);
+    domf = DOM_PPERM(f);
+    domg = DOM_PPERM(g);
 
     if (rankf != rankg)
         return (rankf < rankg ? True : False);
