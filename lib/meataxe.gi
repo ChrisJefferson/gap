@@ -19,10 +19,15 @@ local l,f,dim,m;
   fi;
   l:=arg[1];
   f:=arg[Length(arg)];
-  if Length(l)>0 and Characteristic(l[1])<>Characteristic(f) then
+  if Length(l)>0 and l[1] <> [] and Characteristic(l[1])<>Characteristic(f) then
       Error("matrices and field do not fit together");
   fi;
-  l:=List(l,i->ImmutableMatrix(f,i));
+  l:=List(l,function(mat)
+    if IsList(mat) and IsEmpty(mat) then
+      return Immutable(NewZeroMatrix(IsPlistMatrixRep,f,0,0));
+    fi;
+    return ImmutableMatrix(f,mat);
+  end);
 
   if ForAny(l,i->NrRows(i)<>NrCols(i)) or
     Length(Set(l,NrRows))>1 then

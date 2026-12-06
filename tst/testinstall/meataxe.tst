@@ -15,6 +15,11 @@ Error, <l> must be a list of square matrices of the same dimension
 gap> GModuleByMats([[[Z(2)]], [[Z(2),Z(2)],[Z(2),0*Z(2)]]], GF(2));
 Error, <l> must be a list of square matrices of the same dimension
 
+# Exterior square of a one-dimensional representation.
+gap> M:= WedgeGModule(GModuleByMats([[[Z(3)]],[[Z(3)^0]]],GF(3)));;
+gap> [MTX.Dimension(M),List(MTX.Generators(M), NrRows)];
+[ 0, [ 0, 0 ] ]
+
 # module with no generators
 gap> GModuleByMats([], 2, GF(2));
 rec( IsOverFiniteField := true, dimension := 2, field := GF(2), 
