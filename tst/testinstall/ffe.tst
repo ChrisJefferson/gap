@@ -493,6 +493,10 @@ gap> LogFFE(Z(2), 0*Z(2));
 Error, LogFFE: <r> must be a nonzero finite field element
 
 #
+# Logarithms use the least nonnegative exponent for the given base.
+gap> List([0..3], i -> LogFFE(Z(9)^(6*i), Z(9)^6));
+[ 0, 1, 2, 3 ]
+
 # RootFFE
 #
 gap> Rochambeau:=function(F)

@@ -1227,11 +1227,11 @@ static Obj FuncLOG_FFE_DEFAULT(Obj self, Obj opZ, Obj opR)
     }
 
 
-    while (a < 0)
-      a+= (qX -1)/c;
+    UInt order = (qX - 1) / c;
+    if (a < 0)
+        a += order;
 
-    // return the logarithm
-    return INTOBJ_INT( (((UInt) (vZ-1) / c) * a) % ((UInt) (qX-1)) );
+    return INTOBJ_INT((((UInt)(vZ - 1) / c) * a) % order);
 }
 
 
