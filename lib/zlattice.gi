@@ -1270,15 +1270,15 @@ InstallGlobalFunction( ShortestVectors, function( a, m, arg... )
           i := i - SignInt( x );
        fi;
        k := i + x;
-       q := ( m + 1/1000 - norm ) / llg.B[d];
-       if k * k < q then
+       q := ( m - norm ) / llg.B[d];
+       if k * k <= q then
           repeat
              i := i + 1;
              k := k + 1;
-          until k * k >= q and k > 0;
+          until k * k > q and k > 0;
           i := i - 1;
           k := k - 1;
-          while k * k < q and continueSearch do
+          while k * k <= q and continueSearch do
              v[d] := i;
              nextnorm := llg.B[d] * k * k + norm;
              search( d-1, nextnorm );
@@ -1353,7 +1353,6 @@ InstallGlobalFunction( ShortestVectors, function( a, m, arg... )
           "usage: ShortestVectors( <mat>, <integer> [,<\"positive\">] )" );
     fi;
 
-    # The small offset avoids missing vectors on the exact norm boundary.
     continueSearch := true;
     search( n, 0 );
 

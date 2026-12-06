@@ -25,3 +25,5 @@ usage: ShortestVectors( <mat>, <integer> [,<"positive">] )
 gap> ShortestVectors( [ [ 0 ] ], 1 );
 Error, first argument must be a regular Gram matrix
 usage: ShortestVectors( <mat>, <integer> [,<"positive">] )
+gap> List([1999/2000,1,2001/2000], q -> ShortestVectors([[q]],1).norms);
+[ [ 1999/2000 ], [ 1 ], [  ] ]
