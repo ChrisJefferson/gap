@@ -909,7 +909,7 @@ end );
 InstallOtherMethod( Projection,"perm wreath product", true,
   [ IsPermGroup and HasWreathProductInfo ],0,
 function( W )
-local  info, proj, H, degI, degK, constPoints, projFunc;
+local  info, proj, H, degI, degK, constPoints, projFunc, relabel, blockAction, domI;
   info := WreathProductInfo( W );
   if IsBound( info.projection ) then return info.projection; fi;
 
@@ -917,11 +917,25 @@ local  info, proj, H, degI, degK, constPoints, projFunc;
   # to point i + degK * (j - 1)
   if IsBound(info.permimpr) and info.permimpr=true then
     proj:=ActionHomomorphism(W,info.components,OnSets,"surjective");
+    if info.domI <> [1..info.degI] then
+      relabel := MappingPermListList([1..info.degI], info.domI);
+      blockAction := proj;
+      proj := GroupHomomorphismByFunction(W, info.groups[2], function(x)
+        local p;
+        p := ImageElm(blockAction,x);
+        if p = fail then return fail; fi;
+        return p ^ relabel;
+      end);
+    fi;
   # Primitive Action, tuple (t_1, ..., t_degI) corresponds
   # to point Sum_{i=1}^degI t_i * degK ^ (i - 1)
   elif IsBound(info.productType) and info.productType=true then
     degI := info.degI;
-    degK := NrMovedPoints(info.groups[1]);
+    if IsBound(info.domG) then degK := Length(info.domG);
+    else degK := NrMovedPoints(info.groups[1]); fi;
+    domI := MovedPoints(Range(info.alpha));
+    if IsEmpty(domI) then domI := [1]; fi;
+    relabel := MappingPermListList([1..degI], domI);
     # constPoints correspond to [1, 1, ...] and the one-vectors with a 2 in each position,
     # i.e. [2, 1, 1, ...], [1, 2, 1, ...], [1, 1, 2, ...], ...
     constPoints := Concatenation([0], List([0 .. degI - 1], i -> degK ^ i)) + 1;
@@ -950,7 +964,11 @@ local  info, proj, H, degI, degK, constPoints, projFunc;
       topImages := List([0 .. degI - 1], i -> PositionProperty([0 .. degI - 1],
                         j -> imageComponents[1, degI - j] <>
                              imageComponents[degI - i + 1, degI - j]));
-      return PermList(topImages);
+      topImages := PermList(topImages);
+      if topImages = fail then return fail; fi;
+      topImages := topImages ^ relabel;
+      if IsOne(info.alpha) then return topImages; fi;
+      return PreImagesRepresentative(info.alpha, topImages);
     end;
     proj := GroupHomomorphismByFunction(W, info.groups[2], projFunc);
   else # weird cases where we use `hom` for the construction of the wreath product

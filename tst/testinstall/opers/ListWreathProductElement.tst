@@ -272,5 +272,14 @@ gap> ForAll([WreathProductImprimitiveAction,WreathProductProductAction],function
 >    end);
 true
 
+# The top projection inverts the embedding on the original point labels.
+gap> H:= Group((2,4,7));;
+gap> ForAll([WreathProductImprimitiveAction,WreathProductProductAction],function(construct)
+>      local w;
+>      w:=construct(K,H);
+>      return Image(Projection(w),Image(Embedding(w,4),H.1))=H.1;
+>    end);
+true
+
 #
 gap> STOP_TEST("ListWreathProductElement.tst");
