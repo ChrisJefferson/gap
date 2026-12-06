@@ -325,7 +325,7 @@ function( G )
 
     # now reduce mod p
     e := One(GF(p));
-    H := Group( GeneratorsOfGroup( G ) * e );
+    H := Group( List( GeneratorsOfGroup( G ), m -> Unpack( m ) * e ) );
 
     # check Minkowski bounds here to immediately reject some G as infinite
     if MinkowskiMultiple(n) mod Size(H) <> 0 then
@@ -382,6 +382,7 @@ function( G )
     # set as a nice monomorphism
     nice := GroupHomomorphismByFunction(G, H,
               function(x)
+                  x := Unpack( x );
                   if ValueOption("actioncanfail")=true then
                     if not ForAll( x, r -> ForAll( r, v -> IsRat(v) and DenominatorRat( v ) mod p <> 0 ) ) then
                       return fail;
