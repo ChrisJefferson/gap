@@ -3932,6 +3932,8 @@ InstallGlobalFunction( TzSubstituteCyclicJoins, function ( T )
                     TzEliminate( T, gen2 );
                 fi;
                 TzOptions(T).printLevel := printlevel;
+                exponents := TzGeneratorExponents( T );
+                TzSort( T );
                 numgens := tietze[TZ_NUMGENS];
                 numrels := tietze[TZ_NUMRELS];
                 invs := tietze[TZ_INVERSES];
