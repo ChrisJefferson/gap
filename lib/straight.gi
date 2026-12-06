@@ -514,7 +514,7 @@ InstallMethod( IsInternallyConsistent,
 
       # The external representation of an associative word has even length,
       len:= Length( line );
-      if len mod 2 <> 0 then
+      if len = 0 or len mod 2 <> 0 then
         return false;
       fi;
 
