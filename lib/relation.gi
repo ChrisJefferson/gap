@@ -762,8 +762,8 @@ InstallGlobalFunction(BinaryRelationOnPointsNC,
                   IsBinaryRelationOnPointsRep and
                       IsNonSPGeneralMapping), rec());
 
-        SetSource(rel, Domain([1..d]));
-        SetRange(rel, Domain([1..d]));
+        SetSource(rel, Domain(FamilyObj(1), [1..d]));
+        SetRange(rel, Source(rel));
         SetSuccessors(rel, List(lst,AsSSortedList));
         SetDegreeOfBinaryRelation(rel,d);
 
