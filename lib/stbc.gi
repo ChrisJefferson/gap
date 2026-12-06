@@ -42,7 +42,7 @@ end );
 InstallMethod( StabChainOp,"trivial group",
   [ IsPermGroup and IsTrivial, IsRecord ],
     function( G, options )
-    local   S,  T,  pnt;
+    local   S,  T,  pnt, base;
 
     S := EmptyStabChain( [  ], One( G ) );
     if     IsBound( options.base )
@@ -51,7 +51,9 @@ InstallMethod( StabChainOp,"trivial group",
              or     not IsBound( options.reduced )
                 and not DefaultStabChainOptions.reduced )  then
         T := S;
-        for pnt  in options.base  do
+        base := options.base;
+        if not IsDuplicateFreeList(base) then base := DuplicateFreeList(base); fi;
+        for pnt in base do
             InsertTrivialStabilizer( T, pnt );
             T := T.stabilizer;
         od;
@@ -1074,6 +1076,7 @@ local   G,  base,  reduced,
     # Get the arguments.
     G := arg[ 1 ];
     base := arg[ 2 ];
+    if not IsDuplicateFreeList(base) then base := DuplicateFreeList(base); fi;
     if Length( arg ) > 2  then  reduced := arg[ 3 ];
                           else  reduced := true;      fi;
 
