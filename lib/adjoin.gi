@@ -140,7 +140,7 @@ end);
 ##  returns the monoid obtained from <semigroup> by adjoining an identity.
 ##
 
-InstallMethod(MonoidByAdjoiningIdentity, [IsSemigroup and HasGeneratorsOfSemigroup],
+InstallMethod(MonoidByAdjoiningIdentity, [IsSemigroup],
         function( s )
         local m;
         m:=Monoid(List(GeneratorsOfSemigroup(s), MonoidByAdjoiningIdentityElt));

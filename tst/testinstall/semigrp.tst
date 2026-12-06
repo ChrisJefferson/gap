@@ -521,4 +521,10 @@ gap> IsZeroSimpleSemigroup(S);
 true
 
 #
+gap> S := SemigroupByMultiplicationTable([[1,1],[2,2]]);;
+gap> L := SemigroupIdealByGenerators(S,[Representative(S)]);;
+gap> Size(MonoidByAdjoiningIdentity(L));
+3
+
+#
 gap> STOP_TEST("semigrp.tst");
