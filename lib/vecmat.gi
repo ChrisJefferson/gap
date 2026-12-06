@@ -2699,13 +2699,6 @@ InstallMethod( ChangedBaseDomain, "for a gf2 matrix and a finite field",
     return w;
   end );
 
-InstallMethod( CompatibleVector, "for a gf2 matrix",
-  [ IsGF2MatrixRep ],
-  function( m )
-    # This will break for a matrix with no rows
-    return ShallowCopy(m[1]);
-  end );
-
 InstallMethod( CompatibleVectorFilter,
   "for a gf2 matrix",
   [ IsGF2MatrixRep ],

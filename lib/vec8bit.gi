@@ -1182,13 +1182,6 @@ InstallMethod( ChangedBaseDomain, "for an 8bit matrix and a finite field",
     return w;
   end );
 
-InstallMethod( CompatibleVector, "for an 8bit matrix",
-  [ Is8BitMatrixRep ],
-  function( m )
-    # This will break for a matrix with no rows
-    return ShallowCopy(m[1]);
-  end );
-
 InstallMethod( CompatibleVectorFilter,
     "for an 8bit matrix",
     [ Is8BitMatrixRep ],
