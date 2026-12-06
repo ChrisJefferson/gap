@@ -1107,6 +1107,27 @@ InstallTrueMethod( IsLeftModuleGeneralMapping,
 ##  <matrix> being the coefficients vectors of the images of <BS> w.r.t.
 ##  <BR>.
 ##
+InstallOtherMethod( LeftModuleHomomorphismByMatrix,
+    "for a matrix with no rows or no columns",
+    [ IsBasis, IsList, IsBasis ],
+    function( BS, matrix, BR )
+    local S, R;
+    if not IsEmpty( BS ) and not IsEmpty( BR ) then
+      TryNextMethod();
+    fi;
+    if Length( matrix ) <> Length( BS ) or
+       not ForAll( matrix, row -> ( IsList( row ) or IsVectorObj( row ) )
+                                   and Length( row ) = Length( BR ) ) then
+      Error( "matrix dimensions must match the basis lengths" );
+    fi;
+    S:= UnderlyingLeftModule( BS );
+    R:= UnderlyingLeftModule( BR );
+    if LeftActingDomain( S ) <> LeftActingDomain( R ) then
+      Error( "<S> and <R> must have same left acting domain" );
+    fi;
+    return ZeroMapping( S, R );
+    end );
+
 InstallMethod( LeftModuleHomomorphismByMatrix,
     "for two bases of free left modules and a matrix",
     [ IsBasis, IsMatrix, IsBasis ],
