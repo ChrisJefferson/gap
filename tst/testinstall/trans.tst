@@ -1630,6 +1630,8 @@ gap> CYCLES_TRANS(0);
 Error, CYCLES_TRANS: <f> must be a transformation (not the integer 0)
 
 # CYCLES_TRANS_LIST
+gap> CyclesOfTransformation(Transformation([2,1]), [3,1,3,2,4]);
+[ [ 3 ], [ 1, 2 ], [ 4 ] ]
 gap> CYCLES_TRANS_LIST(Transformation([1, 2, 1]), []);
 [  ]
 gap> CYCLES_TRANS_LIST(Transformation([1, 2, 1]), [1, 3]);
