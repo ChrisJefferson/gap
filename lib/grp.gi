@@ -2912,7 +2912,7 @@ InstallMethod( ConjugateGroup, "<G>, <g>", IsCollsElms,
     function( G, g )
     local   H;
 
-    H := GroupByGenerators( OnTuples( GeneratorsOfGroup( G ), g ), One(G) );
+    H := GroupByGenerators( List( GeneratorsOfGroup( G ), x -> x^g ), One(G) );
     UseIsomorphismRelation( G, H );
     return H;
 end );
