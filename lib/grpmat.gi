@@ -502,6 +502,9 @@ local   nice,img,module,b;
     fi;
 
   fi;
+  if canon and not HasBaseOfGroup(UnderlyingExternalSet(nice)) then
+    SetBaseOfGroup(UnderlyingExternalSet(nice), RowsOfMatrix(One(grp)));
+  fi;
   SetIsInjective( nice, true );
 
   return nice;
