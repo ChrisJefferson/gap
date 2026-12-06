@@ -580,22 +580,20 @@ function( R, I )
   if not IsIdeal(R,I) then
     Error("I is not an ideal!");
   fi;
-  if not IsWholeFamily(R) then
-    hom:=IsomorphismSCRing(R);
-    R2:=Range(hom);
-    I:=Subring(R2,List(GeneratorsOfRing(I),x->Image(hom,x)));
-    nat:=NaturalHomomorphismByIdeal(R2,I);
-    return RingHomomorphismByImages(R,Range(nat),GeneratorsOfRing(R),
-             List(GeneratorsOfRing(R),x->Image(nat,Image(hom,i))));
-  fi;
-
   if I=R then
-    # catch trivial case
     q:=SmallRing(1,1);
     return RingHomomorphismByImages(R,q,GeneratorsOfRing(R),
       List(GeneratorsOfRing(R),x->Zero(q)));
   fi;
 
+  if not IsIdenticalObj(R,FamilyObj(Zero(R))!.fullSCRing) then
+    hom:=IsomorphismSCRing(R);
+    R2:=Range(hom);
+    I:=Subring(R2,List(GeneratorsOfRing(I),x->Image(hom,x)));
+    nat:=NaturalHomomorphismByIdeal(R2,I);
+    return RingHomomorphismByImages(R,Range(nat),GeneratorsOfRing(R),
+             List(GeneratorsOfRing(R),x->Image(nat,Image(hom,x))));
+  fi;
 
   # old relations -- standard form
   moduli:=FamilyObj(Zero(R))!.moduli;
