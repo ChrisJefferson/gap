@@ -123,12 +123,11 @@ InstallMethod( CochainSpace,
        r:= Dimension( V );
        F:= LeftActingDomain( L );
 
-       if r = 0 then
-         if s = 0 then
-           return VectorSpace( F, [], Cochain( V, 0, Zero(V) ), "basis" );
-         else
-           return VectorSpace( F, [], Cochain( V, s, [] ), "basis" );
-         fi;
+       n:= Dimension( L );
+       if r = 0 and s = 0 then
+         return VectorSpace( F, [], Cochain( V, 0, Zero(V) ), "basis" );
+       elif r = 0 or s > n then
+         return VectorSpace( F, [], Cochain( V, s, List([1..r], i -> []) ), "basis" );
        fi;
 
        if s = 0 then
@@ -136,7 +135,6 @@ InstallMethod( CochainSpace,
          return VectorSpace( F, bas, "basis" );
        fi;
 
-       n:= Dimension( L );
        tups:= Combinations( [1..n], s );
 
     #Every tuple gives rise to `r' basis vectors.
@@ -428,6 +426,7 @@ InstallHandlingByNiceBasis( "IsCochainsSpace", rec(
 
       l:= [ ];
       tt:= NiceFreeLeftModuleInfo( C );
+      if IsEmpty(tt) then return Zero(C); fi;
       k:= 1;
       j:=0;
       while j <> Length( vec ) do
@@ -646,8 +645,7 @@ InstallMethod( Coboundaries,
       gens:= List( GeneratorsOfLeftModule( Csm1 ), x ->
                                        LieCoboundaryOperator(x) );
       if Length(gens) = 0 then
-          return VectorSpace( LeftActingDomain(V),
-                         [ ], Cochain( V, s, [] ), "basis" );
+          return CochainSpace( V, s );
       fi;
       return VectorSpace( LeftActingDomain(V), gens );
 
