@@ -508,6 +508,10 @@ function(G, x, testDecomposition)
   dimA := info.dimA;
 
   # The top group element
+  if testDecomposition and (not IsMatrixOrMatrixObj(x) or
+     DimensionsMat(x) <> [info.dimension, info.dimension]) then
+    return fail;
+  fi;
   h := x ^ Projection(G);
   if h = fail then
     return fail;
@@ -526,6 +530,10 @@ function(G, x, testDecomposition)
       j := i ^ h;
       list[i] := ExtractSubMatrix(x, [dimA * (i - 1) + 1 .. dimA * i], [dimA * (j - 1) + 1 .. dimA * j]);
       if testDecomposition then
+        if not ForAll([1..dimA], r -> ForAll([1..dimA],
+            c -> list[i][r,c] in info.field)) or RankMat(list[i]) <> dimA then
+          return fail;
+        fi;
         for k in [1 .. degI] do
           if k = j then
             continue;
