@@ -4559,13 +4559,17 @@ InstallMethod(FieldOfMatrixList,"generic: form field",
 function(l)
 local i,j,k,fg,f;
   # try to find out the field
-  if Length(l)=0 or ForAny(l,i->not IsMatrix(i)) then
+  if Length(l)=0 or ForAny(l,i->not IsMatrixOrMatrixObj(i)) then
     Error("<l> must be a list of matrices");
   fi;
-  fg:=[l[1][1,1]];
+  if NumberRows(l[1])=0 or NumberColumns(l[1])=0 then
+    fg:=[ZeroOfBaseDomain(l[1])];
+  else
+    fg:=[l[1][1,1]];
+  fi;
   f:=Field(fg);
   for i in l do
-    for j in i do
+    for j in Unpack(i) do
       for k in j do
         if not k in f then
           Add(fg,k);
