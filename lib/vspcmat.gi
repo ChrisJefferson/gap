@@ -434,6 +434,9 @@ InstallMethod( Basis,
 
     # Test whether the vectors form a semi-echelonized basis.
     # (If not then give up.)
+    if Length( gens ) <> Dimension( V ) then
+      return fail;
+    fi;
     heads:= HeadsInfoOfSemiEchelonizedMats( gens, dims );
     if heads = fail then
       TryNextMethod();
@@ -532,6 +535,9 @@ InstallMethod( SemiEchelonBasis,
           v;       # loop over vector space generators
 
     # Check that the vectors form a semi-echelonized basis.
+    if Length( gens ) <> Dimension( V ) then
+      return fail;
+    fi;
     heads:= HeadsInfoOfSemiEchelonizedMats( gens, DimensionOfVectors( V ) );
     if heads = fail then
       return fail;
