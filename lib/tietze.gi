@@ -1255,7 +1255,6 @@ InstallGlobalFunction( TzEliminate, function ( arg )
     # check the first argument to be a Tietze record.
     T := arg[1];
     TzCheckRecord( T );
-    TzTestInitialSetup(T); # run `1Or2Relators' if not yet done
     tietze := T!.tietze;
 
     # get the arguments.
@@ -1265,11 +1264,16 @@ InstallGlobalFunction( TzEliminate, function ( arg )
         if IsInt( arg[2] ) then
             n := arg[2];
         else
-            gennum := Position( tietze[TZ_GENERATORS], arg[2] );
-            if gennum = fail then  Error(
+            if not arg[2] in tietze[TZ_GENERATORS] then Error(
                 "usage: TzEliminate( <Tietze record> [, <generator> ] )" );
             fi;
         fi;
+    fi;
+
+    TzTestInitialSetup(T);
+    if Length(arg) = 2 and not IsInt(arg[2]) then
+        gennum := Position(tietze[TZ_GENERATORS], arg[2]);
+        if gennum = fail then return; fi;  # eliminated during initial setup
     fi;
 
     if n = 1 then
