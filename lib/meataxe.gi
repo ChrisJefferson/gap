@@ -1915,6 +1915,9 @@ SMTX.CollectedFactors:= function(module)
    fi;
 
    dim:=SMTX.Dimension(module);
+   if dim=0 then
+     return [];
+   fi;
    field:= SMTX.Field(module);
    factors:=[];
    for i in [1..dim] do
@@ -2017,7 +2020,9 @@ SMTX.CollectedFactors:= function(module)
 end;
 
 SMTX.CompositionFactors:=function(module)
-  if SMTX.IsIrreducible(module) then
+  if SMTX.Dimension(module)=0 then
+    return [];
+  elif SMTX.IsIrreducible(module) then
     return [module];
   else
     module:=SMTX.InducedAction(module,
@@ -2819,6 +2824,9 @@ end;
 SMTX.BasesCompositionSeries:=function(arg)
 local q,b,s,ser,queue,F,m;
   m:=arg[1];
+  if SMTX.Dimension(m)=0 then
+    return [[]];
+  fi;
   SMTX.SetSmashRecord(m,0);
   F:=SMTX.Field(m);
   b:=IdentityMat(SMTX.Dimension(m),F);
@@ -2933,6 +2941,7 @@ local cf,u,i,j,f,cl,min,neu,sq,sb,fb,k,nmin,F;
   F:=SMTX.Field(m);
   cf:=SMTX.CollectedFactors(m);
   cl:=Sum(cf,i->i[2]); # composition length
+  if cl=0 then return [[]]; fi;
   cf:=List(cf,i->i[1]);
   u:=[[]];
   if cl>1 then
