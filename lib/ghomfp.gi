@@ -438,18 +438,14 @@ end);
 
 InstallGlobalFunction(KuKGenerators,
 function(G,beta,alpha)
-local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi;
+local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi,relabel;
   q:=Range(beta);
-  d:=NrMovedPoints(q);
-  # transversal (sorted)
-
-  #better: orbit algo
-  #r:=ShallowCopy(RightTransversal(q,qu));
-  #Sort(r,function(a,b) return 1^a<1^b;end);
-  #r:=List(r,i->PreImagesRepresentativeNC(beta,i));
-
-  # compute transversal with short words from orbit algorithm on points
-  o:=[1];
+  # Compute representatives by short words, starting at a point of the action.
+  if IsTrivial(q) then
+    o:=[1];
+  else
+    o:=[SmallestMovedPoint(q)];
+  fi;
   mapi:=MappingGeneratorsImages(beta);
   gens:=mapi[1];
   genims:=mapi[2];
@@ -466,8 +462,9 @@ local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi;
     od;
     i:=i+1;
   od;
-  SortParallel(o,r); # indices in right position -- this *is* important
-        # because we use the index to get the transversal representative!
+  SortParallel(o,r);
+  d:=Length(o);
+  relabel:=o<>[1..d];
 
   tg:=Range(alpha);
   if IsPermGroup(tg) then
@@ -488,6 +485,7 @@ local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi;
   ugens:=[];
   for g in GeneratorsOfGroup(G) do
     gi:=ImagesRepresentative(beta,g);
+    if relabel then gi:=Permutation(gi,o,OnPoints); fi;
     l:=[];
     for i in [1..d] do
       Info(InfoFpGroup,3,"KuK coset ",i," @",g);
