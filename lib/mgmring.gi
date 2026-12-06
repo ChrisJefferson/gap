@@ -1730,8 +1730,12 @@ InstallMethod( NormalizedElementOfMagmaRingModuloRelations,
 InstallMethod( IsFinite,
     "for a magma ring modulo the span of ``zero''",
     [ IsMagmaRingModuloSpanOfZero ],
-    RM ->     IsFinite( LeftActingDomain( RM ) )
-          and IsFinite( UnderlyingMagma( RM ) ) );
+    function( RM )
+    local R, M;
+    R := LeftActingDomain( RM );
+    M := UnderlyingMagma( RM );
+    return ( IsFinite( R ) and IsFinite( M ) ) or IsTrivial( R ) or IsTrivial( M );
+    end );
 
 
 #############################################################################

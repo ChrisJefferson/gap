@@ -103,5 +103,10 @@ gap> sub:= Embedding(Subring(r,[One(r)]),rm);; elm:= Z(4)*One(rm);;
 gap> [PreImagesElm(sub,elm),PreImagesRepresentative(sub,elm)];
 [ [  ], fail ]
 
+# Killing the only basis vector gives a singleton over an infinite field.
+gap> rm:= MagmaRingModuloSpanOfZero(Rationals,Group(()),());;
+gap> [Dimension(rm),IsFinite(rm),Size(rm)];
+[ 0, true, 1 ]
+
 #
 gap> STOP_TEST("mgmring.tst");
