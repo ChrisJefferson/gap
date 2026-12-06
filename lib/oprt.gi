@@ -1791,7 +1791,7 @@ InstallMethod( SparseActionHomomorphismOp,
 function( G, D, start, gens, acts, act )
 local   list,  ps,  p,  i,  gen,  img,  pos,  imgs,  hom,orb,ran,xset;
 
-  orb := List( start, p -> PositionCanonical( D, p ) );
+  orb := DuplicateFreeList( List( start, p -> PositionCanonical( D, p ) ) );
   list := List( gens, gen -> [  ] );
   ps := 1;
   while ps <= Length( orb )  do
