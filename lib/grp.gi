@@ -6084,7 +6084,7 @@ function(G,elm)
     fi;
   end;
 
-  if not elm in G and elm<>fail then
+  if elm<>fail and not elm in G then
     return fail;
   fi;
 
@@ -6272,7 +6272,7 @@ function(G,elm)
   fi;
 
   hom:=info.hom;
-  if info.iso<>fail then
+  if elm<>fail and info.iso<>fail then
     elm:=Image(info.iso,elm);
   fi;
 
