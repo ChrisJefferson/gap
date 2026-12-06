@@ -497,6 +497,8 @@ InstallMethod( PreImagesRepresentativeNC,
     elm:= Coefficients( map!.basisimage, elm );
     if elm = fail then
       return fail;
+    elif IsEmpty( elm ) then
+      return Zero( Source( map ) );
     fi;
     return LinearCombination( map!.preimagesbasisimage, elm );
     end );
@@ -1244,6 +1246,8 @@ InstallMethod( PreImagesRepresentativeNC,
     elm:= Coefficients( map!.basisimage, elm );
     if elm = fail then
       return fail;
+    elif IsEmpty( elm ) then
+      return Zero( Source( map ) );
     fi;
     return LinearCombination( map!.preimagesbasisimage, elm );
     end );
