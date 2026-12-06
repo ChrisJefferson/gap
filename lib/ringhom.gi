@@ -628,7 +628,7 @@ function( R, I )
   newmod:=[];
   posi:=[];
   for i in [1..Length(moduli)] do
-    if rels.normal[i][i]>1 then
+    if rels.normal[i][i]<>1 then
       Add(newmod,rels.normal[i][i]);
       Add(posi,i);
     fi;
@@ -645,7 +645,8 @@ function( R, I )
       q:=ShallowCopy(q*rels.coltrans); # coefficients wrt factor basis
       dec:=[];
       for k in [1..Length(posi)] do
-        x:=q[posi[k]] mod newmod[k];
+        x:=q[posi[k]];
+        if newmod[k]<>0 then x:=x mod newmod[k]; fi;
         if x<>0 then
           Add(dec,x);
           Add(dec,k);
