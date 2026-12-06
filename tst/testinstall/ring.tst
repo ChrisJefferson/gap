@@ -54,4 +54,9 @@ gap> [IsAssociated(mats,x,y), IsAssociated(mats,x,TransposedMat(y))];
 [ true, false ]
 
 #
+gap> List([LeftIdealByGenerators, RightIdealByGenerators, TwoSidedIdealByGenerators],
+>         op -> AsList(op(GF(4), [])) = [Zero(GF(4))]);
+[ true, true, true ]
+
+#
 gap> STOP_TEST( "ring.tst" );

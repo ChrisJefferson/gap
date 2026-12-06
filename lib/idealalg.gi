@@ -282,7 +282,8 @@ InstallMethod( TwoSidedIdealByGenerators,
     SetLeftActingRingOfIdeal( I, A );
     SetRightActingRingOfIdeal( I, A );
 
-    CheckForHandlingByNiceBasis( lad, gens, I, false );
+    SetZero(I, Zero(A));
+    CheckForHandlingByNiceBasis( lad, gens, I, Zero(A) );
     return I;
     end );
 
@@ -303,7 +304,8 @@ InstallMethod( LeftIdealByGenerators,
     SetGeneratorsOfLeftModule( I, gens );
     SetLeftActingRingOfIdeal( I, A );
 
-    CheckForHandlingByNiceBasis( lad, gens, I, false );
+    SetZero(I, Zero(A));
+    CheckForHandlingByNiceBasis( lad, gens, I, Zero(A) );
     return I;
     end );
 
@@ -324,7 +326,8 @@ InstallMethod( RightIdealByGenerators,
     SetGeneratorsOfLeftModule( I, gens );
     SetRightActingRingOfIdeal( I, A );
 
-    CheckForHandlingByNiceBasis( lad, gens, I, false );
+    SetZero(I, Zero(A));
+    CheckForHandlingByNiceBasis( lad, gens, I, Zero(A) );
     return I;
     end );
 
