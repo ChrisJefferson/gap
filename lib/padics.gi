@@ -492,6 +492,9 @@ function ( rg, fam )
     c := [];
     c[1] := Random( rg, -fam!.precision, fam!.precision );
     c[2] := Random( rg, 0, fam!.modulus-1 );
+    if c[2] = 0 then
+        return Zero( fam );
+    fi;
     while c[2] mod fam!.prime = 0  do
         c[1] := c[1] + 1;
         c[2] := c[2] / fam!.prime;
@@ -916,6 +919,9 @@ function ( rg, fam )
     for l  in [ 1 .. fam!.n ] do
         c[2][l] := Random( rg, 0, fam!.modulus-1 );
     od;
+    if ForAll( c[2], IsZero ) then
+        return Zero( fam );
+    fi;
     while ForAll( c[2], x-> x mod fam!.prime = 0 ) do
         c[1] := c[1] + 1;
         c[2] := c[2] / fam!.prime;

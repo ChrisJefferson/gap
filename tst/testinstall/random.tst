@@ -169,6 +169,11 @@ Error, no 1st choice method found for `Random' on 2 arguments
 gap> randomTest(PadicExtensionNumberFamily(3, 5, [1,1,1], [1,1]), Random, function(x,y) return IsPadicExtensionNumber(x); end);
 gap> randomTest(PurePadicNumberFamily(2,20), Random, function(x,y) return IsPurePadicNumber(x); end);
 
+# A zero draw has no finite power of p to extract.
+gap> ForAll([PurePadicNumberFamily(2,1), PadicExtensionNumberFamily(2,1,[1,1],[1,1])],
+>      f -> IsZero(Random(RandomSource(IsMersenneTwister,2), f)));
+true
+
 # Test initialising random number generator
 # We take a string and 0-pad it to 4 bytes
 gap> getOneInt := function(str)
