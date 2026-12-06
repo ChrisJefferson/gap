@@ -839,11 +839,17 @@ static Obj FuncSTABLE_SORT_LIST_COMP(Obj self, Obj list, Obj func)
 **
 *F  FuncSORT_PARA_LIST( <self>, <list> )  . . . . . . sort a list with shadow
 */
+static void RequireSortLists(const char * name, Obj list, Obj shadow)
+{
+    RequireSmallList(name, list);
+    RequireSmallList(name, shadow);
+    if (LEN_LIST(shadow) < LEN_LIST(list))
+        ErrorQuit("%s: <shadow> must be at least as long as <list>", (Int)name, 0);
+}
+
 static Obj FuncSORT_PARA_LIST(Obj self, Obj list, Obj shadow)
 {
-    RequireSmallList(SELF_NAME, list);
-    RequireSmallList(SELF_NAME, shadow);
-    RequireSameLength(SELF_NAME, list, shadow);
+    RequireSortLists(SELF_NAME, list, shadow);
 
     if ( IS_DENSE_PLIST(list) && IS_DENSE_PLIST(shadow) ) {
         SortParaDensePlist( list, shadow );
@@ -858,9 +864,7 @@ static Obj FuncSORT_PARA_LIST(Obj self, Obj list, Obj shadow)
 
 static Obj FuncSTABLE_SORT_PARA_LIST(Obj self, Obj list, Obj shadow)
 {
-    RequireSmallList(SELF_NAME, list);
-    RequireSmallList(SELF_NAME, shadow);
-    RequireSameLength(SELF_NAME, list, shadow);
+    RequireSortLists(SELF_NAME, list, shadow);
 
     if ( IS_DENSE_PLIST(list) && IS_DENSE_PLIST(shadow) ) {
         SortParaDensePlistMerge( list, shadow );
@@ -880,9 +884,7 @@ static Obj FuncSTABLE_SORT_PARA_LIST(Obj self, Obj list, Obj shadow)
 */
 static Obj FuncSORT_PARA_LIST_COMP(Obj self, Obj list, Obj shadow, Obj func)
 {
-    RequireSmallList(SELF_NAME, list);
-    RequireSmallList(SELF_NAME, shadow);
-    RequireSameLength(SELF_NAME, list, shadow);
+    RequireSortLists(SELF_NAME, list, shadow);
     RequireFunction(SELF_NAME, func);
 
     if ( IS_DENSE_PLIST(list) && IS_DENSE_PLIST(shadow) ) {
@@ -898,9 +900,7 @@ static Obj FuncSORT_PARA_LIST_COMP(Obj self, Obj list, Obj shadow, Obj func)
 static Obj
 FuncSTABLE_SORT_PARA_LIST_COMP(Obj self, Obj list, Obj shadow, Obj func)
 {
-    RequireSmallList(SELF_NAME, list);
-    RequireSmallList(SELF_NAME, shadow);
-    RequireSameLength(SELF_NAME, list, shadow);
+    RequireSortLists(SELF_NAME, list, shadow);
     RequireFunction(SELF_NAME, func);
 
     if ( IS_DENSE_PLIST(list) && IS_DENSE_PLIST(shadow) ) {
