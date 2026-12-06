@@ -1236,6 +1236,26 @@ InstallMethod( CentralizerOp,
 ##  $(1, 2, \ldots, n)$.  Then $E_{i,j} = F^{i-1} E_{1,1} F^{1-j}$.
 ##  Thus $F$ and $E_{1,1}$ are sufficient to generate the algebra.
 ##
+BindGlobal("TrivialFullMatrixAlgebra", function(R, lie)
+    local zero, A;
+    # A matrix object retains the base ring and its two empty dimensions.
+    zero := Immutable(NewZeroMatrix(IsPlistMatrixRep, R, 0, 0));
+    if lie then
+      zero := LieObject(zero);
+      A := AlgebraByGenerators(R, [], zero);
+    else
+      A := AlgebraWithOneByGenerators(R, [zero]);
+      SetOne(A, zero);
+      SetRadicalOfAlgebra(A, A);
+    fi;
+    SetZero(A, zero);
+    SetRepresentative(A, zero);
+    SetIsTrivial(A, true);
+    SetDimensionOfVectors(A, [0, 0]);
+    SetIsFullMatrixModule(A, true);
+    return A;
+end);
+
 InstallGlobalFunction( FullMatrixFLMLOR, function( R, n )
 
     local i,      # loop over the rows
@@ -1243,19 +1263,7 @@ InstallGlobalFunction( FullMatrixFLMLOR, function( R, n )
           one,    # the identity of the field
           A;      # algebra, result
 
-    if n = 0 then
-      # A matrix object retains the base ring and its two empty dimensions.
-      one := Immutable(NewZeroMatrix(IsPlistMatrixRep, R, 0, 0));
-      A := AlgebraWithOneByGenerators(R, [one]);
-      SetZero(A, one);
-      SetOne(A, one);
-      SetRepresentative(A, one);
-      SetIsTrivial(A, true);
-      SetDimensionOfVectors(A, [0, 0]);
-      SetIsFullMatrixModule(A, true);
-      SetRadicalOfAlgebra(A, A);
-      return A;
-    fi;
+    if n = 0 then return TrivialFullMatrixAlgebra(R, false); fi;
     gens:= NullMat( n, n, R );
     gens:= [ gens, MutableCopyMatrix( gens ) ];
     one:= One( R );
@@ -1294,6 +1302,8 @@ InstallGlobalFunction( FullMatrixLieFLMLOR, function( F, n )
           gens,   # list of generators
           i,      # loop over the rows
           A;      # algebra, result
+
+    if n = 0 then return TrivialFullMatrixAlgebra(F, true); fi;
 
     # Construct the generators.
     null:= NullMat( n, n, F );
