@@ -637,9 +637,9 @@ gap> R := ReesMatrixSemigroup(SymmetricGroup(5), [[(1,2), (), (3,4,5)],
 >                                                 [(), (), ()]]);
 <Rees matrix semigroup 3x2 over Sym( [ 1 .. 5 ] )>
 gap> GeneratorsOfReesMatrixSemigroupNC(R, [1, 2], Group((1,2)(3,4)), [1]);
-[ (1,(3,4),1), (2,(),1) ]
+[ (1,(),1), (1,(1,2)(3,4),1), (2,(),1), (2,(1,2)(3,4),1) ]
 gap> Size(Semigroup(last));
-4
+8
 gap> GeneratorsOfReesMatrixSemigroupNC(R, [2], Group(()), [1]);
 [ (2,(),1) ]
 gap> Size(Semigroup(last));
