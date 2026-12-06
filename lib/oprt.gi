@@ -2505,7 +2505,10 @@ InstallMethod( MaximalBlocksOp,
     end;
 
     while Length( blksH ) <> 1  do
-        H     := Action( H, blksH, onsetact );
+        H     := Action( H, blksH, gens, acts, onsetact );
+        gens  := GeneratorsOfGroup(H);
+        acts  := gens;
+        onsetact := OnSets;
         blksH := Blocks( H, [1..Length(blksH)] );
         if Length( blksH ) <> 1  then
             blks := List( blksH, bl -> Union( blks{ bl } ) );
