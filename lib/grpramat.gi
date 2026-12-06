@@ -208,7 +208,10 @@ function( G )
 
     dim := DimensionOfMatrixGroup( G );
     trn := Immutable( IdentityMat( dim ) );
-    rnd := Random( GeneratorsOfGroup( G ) );
+    if IsEmpty( gen ) then
+        return trn;
+    fi;
+    rnd := Random( gen );
 
     # refine lattice until it contains its image
     repeat
