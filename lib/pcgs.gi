@@ -770,7 +770,7 @@ end );
 InstallMethod( RelativeOrderOfPcElement,
     "for IsPrimeOrdersPcgs using RelativeOrders",
     IsCollsElms,
-    [ IsPcgs and IsPrimeOrdersPcgs,
+    [ IsModuloPcgs and IsPrimeOrdersPcgs,
       IsObject ],
     0,
 

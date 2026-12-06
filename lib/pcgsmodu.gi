@@ -676,28 +676,6 @@ end );
 
 #############################################################################
 ##
-#M  RelativeOrderOfPcElement( <pcgs>, <elm> )
-##
-InstallOtherMethod( RelativeOrderOfPcElement,
-    "pcgs modulo pcgs",
-    IsCollsElms,
-    [ IsModuloPcgs and IsPrimeOrdersPcgs,
-      IsObject ],
-    # as we fall back on the code for pcgs, we must be sure that the method
-    # has lower value
-    {} -> RankFilter(IsModuloPcgs)
-    -RankFilter(IsModuloPcgs and IsPrimeOrdersPcgs),
-
-function( pcgs, elm )
-    # Avoid infinite recursion
-    if IsIdenticalObj(NumeratorOfModuloPcgs(pcgs),pcgs) then
-      TryNextMethod();
-    fi;
-    return RelativeOrderOfPcElement( NumeratorOfModuloPcgs(pcgs), elm );
-end );
-
-#############################################################################
-##
 #M  DepthOfPcElement( <modulo-pcgs>, <elm> )
 ##
 # The stored depths for a tail specified by list belong to the home pcgs.
