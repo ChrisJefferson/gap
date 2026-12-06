@@ -1196,7 +1196,7 @@ function( x, y )
     if IsZero(y) then
         return x;
     elif IsZero(x) then
-        return y;
+        return -y;
     fi;
     fam:= FamilyObj( x );
     ppot := Minimum( x![1], y![1] );
