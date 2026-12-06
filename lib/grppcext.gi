@@ -575,6 +575,11 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
     fi;
     G := arg[1];
     M := arg[2];
+    if ForAll(M.generators, IsOne) then
+      if Length(arg) >= 3 then return arg[3]; fi;
+      if A=fail then A:=AutomorphismGroup(G); fi;
+      return DirectProduct(A,GL(M.dimension,M.field));
+    fi;
     Mgrp := GroupByGenerators( M.generators );
     Ggens:=Pcgs(G);
     oper:=fail;
