@@ -95,8 +95,8 @@ end );
 InstallMethod( Comm,
     "rws-element, rws-element",
     IsIdenticalObj,
-    [ IsMultiplicativeElementWithInverseByRws,
-      IsMultiplicativeElementWithInverseByRws ],
+    [ IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep,
+      IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep ],
     0,
 
 function( left, right )
@@ -134,8 +134,8 @@ end );
 InstallMethod( LeftQuotient,
     "rws-element, rws-element",
     IsIdenticalObj,
-    [ IsMultiplicativeElementWithInverseByRws,
-      IsMultiplicativeElementWithInverseByRws ],
+    [ IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep,
+      IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep ],
     0,
 
 function( left, right )
@@ -172,8 +172,8 @@ end );
 InstallMethod( \/,
     "rws-element, rws-element",
     IsIdenticalObj,
-    [ IsMultiplicativeElementWithInverseByRws,
-      IsMultiplicativeElementWithInverseByRws ],
+    [ IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep,
+      IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep ],
     0,
 
 function( left, right )
@@ -212,8 +212,8 @@ end );
 InstallMethod( \^,
     "rws-element ^ rws-element",
     IsIdenticalObj,
-    [ IsMultiplicativeElementWithInverseByRws,
-      IsMultiplicativeElementWithInverseByRws ],
+    [ IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep,
+      IsMultiplicativeElementWithInverseByRws and IsPackedElementDefaultRep ],
     0,
 
 function( left, right )
