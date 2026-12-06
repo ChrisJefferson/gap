@@ -2762,6 +2762,7 @@ BindGlobal( "DoLowIndexSubgroupsFpGroupIteratorWithSubgroupAndExclude",
     exclude := Length( arg ) > 3 and not IsEmpty( arg[4] );
     if exclude then
       excludeList := arg[4];
+      if ForAny(excludeList, IsOne) then return Iterator([]); fi;
     fi;
 
     # handle the special case index = 1.
