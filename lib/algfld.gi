@@ -154,14 +154,13 @@ if Length(extra)>0 and IsString(extra[1]) then
   else
     nam:="a";
   fi;
+  check := true in extra;
   if DegreeOfLaurentPolynomial(p)<=1 then
+    if check and (DegreeOfLaurentPolynomial(p) <> 1 or
+       not ForAll(CoefficientsOfUnivariatePolynomial(p), c -> c in f)) then
+      Error("<p> must be irreducible over f");
+    fi;
     return f;
-  fi;
-
-  if true in extra then
-    check := true;
-  else
-    check := false;
   fi;
   fam:=AlgebraicElementsFamily(f,p,check);
   SetCharacteristic(fam,Characteristic(f));

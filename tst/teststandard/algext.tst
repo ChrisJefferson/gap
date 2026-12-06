@@ -59,5 +59,14 @@ true
 gap> [Inverse(Zero(K)), Inverse(One(K))=One(K)];
 [ fail, true ]
 
+# Only a linear polynomial over the base field gives a checked trivial extension.
+gap> x:= Indeterminate(Rationals);;
+gap> AlgebraicExtension(Rationals,Zero(x));
+Error, <p> must be irreducible over f
+gap> AlgebraicExtension(Rationals,One(x));
+Error, <p> must be irreducible over f
+gap> AlgebraicExtension(Rationals,2*x-3) = Rationals;
+true
+
 #
 gap> STOP_TEST("algext.tst");
