@@ -1754,6 +1754,10 @@ local G,e,ind,s,m,i,p;
   od;
   Add(ind,Length(s)+1);
   p:=PcgsByPcSequence(FamilyObj(One(G)),s);
+  if HasIndicesEANormalSteps(p) and IndicesEANormalSteps(p)<>ind then
+    # Keep the prescribed layers separate from the parent's cached layers.
+    p:=InducedPcgsByPcSequenceNC(p,s,[1..Length(s)]);
+  fi;
   SetIsPcgsElementaryAbelianSeries(p,true);
   SetIsPrimeOrdersPcgs(p,true);
   SetIndicesEANormalSteps(p,ind);
