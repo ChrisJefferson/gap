@@ -63,4 +63,10 @@ gap> Size(NearAdditiveGroup(F, [ZmodnZObj(2,4)]));
 2
 
 #
+gap> ViewObj(NearAdditiveMagmaWithZero(F, [])); Print("\n");
+<trivial additive magma-with-zero>
+gap> ViewObj(NearAdditiveGroup([ZmodnZObj(2,4)])); Print("\n");
+<additive magma-with-inverses with 1 generator>
+
+#
 gap> STOP_TEST( "magma.tst" );

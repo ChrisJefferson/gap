@@ -78,7 +78,7 @@ InstallMethod( ViewObj,
     [ IsAdditiveMagmaWithZero and HasGeneratorsOfAdditiveMagmaWithZero ],
     function( A )
     local nrgens;
-    nrgens := GeneratorsOfAdditiveMagmaWithZero( A );
+    nrgens := Length( GeneratorsOfAdditiveMagmaWithZero( A ) );
     if nrgens = 0 then
       Print( "<trivial additive magma-with-zero>" );
     else
@@ -92,7 +92,7 @@ InstallMethod( ViewObj,
     [ IsAdditiveGroup and HasGeneratorsOfAdditiveGroup ],
     function( A )
     local nrgens;
-    nrgens := GeneratorsOfAdditiveGroup( A );
+    nrgens := Length( GeneratorsOfAdditiveGroup( A ) );
     if nrgens = 0 then
       Print( "<trivial additive magma-with-inverses>" );
     else
