@@ -115,5 +115,12 @@ gap> prg:= NewProductOfStraightLinePrograms( over, [ 1, 1 ],
 gap> ResultOfStraightLineProgram( prg, gens );
 x*y
 
+# Appends follow the highest assigned slot, even with intervening holes.
+gap> prg:= StraightLineProgram( [ [ [ 1, 1 ], 4 ], [ 4, 2 ], [ 5, -1 ] ], 1 );;
+gap> ResultOfStraightLineProgram( prg, [gens[1]] );
+x^-2
+gap> IsInternallyConsistent(StraightLineProgramNC([[[1,1],4],[4,2],[3,-1]],1));
+false
+
 #
 gap> STOP_TEST( "straight.tst" );

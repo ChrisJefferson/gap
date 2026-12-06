@@ -543,7 +543,11 @@ InstallMethod( IsInternallyConsistent,
         if not testline( line ) or ( i < len and not IsBound( nrgens ) )then
           return false;
         fi;
-        AddSet( defined, Length( defined ) + 1 );
+        if IsEmpty( defined ) then
+          Add( defined, 1 );
+        else
+          Add( defined, Last( defined ) + 1 );
+        fi;
 
       elif Length( line ) = 2 and IsPosInt( line[2] ) then
 
