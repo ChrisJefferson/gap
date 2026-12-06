@@ -171,7 +171,7 @@ InstallMethod( IsReesCongruence,
             #
             # See if it already has one -- if so return true
             #
-            if HasMultiplicativeZero(s) then return true; fi;
+            if HasMultiplicativeZero(s) then return MultiplicativeZero(s) <> fail; fi;
 
             # The semigroup might have a zero it just isn't identified
             # yet.
