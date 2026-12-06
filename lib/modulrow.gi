@@ -554,7 +554,9 @@ InstallMethod( EnumeratorByBasis,
     F:= LeftActingDomain( V );
 
     if Dimension( V ) = 0 then
-      return Immutable( [ Zero( V ) ] );
+      return EnumeratorByFunctions( V, rec(
+                 ElementNumber := { enum, n } -> [ Zero( V ) ][n],
+                 NumberElement := { enum, x } -> Position( [ Zero( V ) ], x ) ) );
     elif IsFinite( F ) then
 
       enum:= EnumeratorByFunctions( V, rec(

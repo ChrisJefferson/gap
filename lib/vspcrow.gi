@@ -1916,9 +1916,12 @@ BindGlobal( "PrintObj_ExtendedVectors", function( T )
 end );
 
 BindGlobal( "ExtendedVectors", function( V )
-    local enum;
+    local enum, fam;
 
-    enum:= EnumeratorByFunctions( FamilyObj( V ), rec(
+    fam := CollectionsFamily( FamilyObj( Concatenation( Zero( V ),
+                             [ One( LeftActingDomain( V ) ) ] ) ) );
+
+    enum:= EnumeratorByFunctions( fam, rec(
                ElementNumber   := ElementNumber_ExtendedVectors,
                NumberElement   := NumberElement_ExtendedVectors,
                Length          := Length_ExtendedVectors,
