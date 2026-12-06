@@ -454,7 +454,7 @@ local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi;
   gens:=mapi[1];
   genims:=mapi[2];
   gr:=[1..Length(gens)];
-  r:=[One(gens[1])];
+  r:=[One(G)];
   i:=1;
   while i<=Length(o) do
     for g in gr do
