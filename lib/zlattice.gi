@@ -290,7 +290,7 @@ InstallGlobalFunction( DecompositionInt, function( A, B, depth )
 
       choice:= LinearIndependentColumns( A );
       if Length( choice ) < Length( A ) then
-        Error( "<A> has not full rank" );
+        return ListWithIdenticalEntries( Length(B), fail );
       fi;
       A:= List( A, x -> x{ choice } );
 
@@ -300,6 +300,9 @@ InstallGlobalFunction( DecompositionInt, function( A, B, depth )
 
     # compute the inverse `Aqinv' of `A' modulo `p';
     Aqinv:= InverseMatMod( A, p );
+    if Aqinv = fail and RankMat(A) < n then
+      return ListWithIdenticalEntries( Length(B), fail );
+    fi;
     while Aqinv = fail do
 
       # matrix is singular modulo that `p', choose another one
@@ -502,6 +505,9 @@ InstallMethod( Decomposition, "for a matrix of cyclotomics, a vector and a depth
     # If `intA' is not square then choose linear independent columns.
     if Length( intA ) < Length( intA[1] ) then
       choice:= LinearIndependentColumns( intA );
+      if Length(choice) < Length(intA) then
+        return ListWithIdenticalEntries( Length(B), fail );
+      fi;
       newintA:= List( intA, x -> x{ choice } );
       newintB:= [];
       for i in [ 1 .. Length( intB ) ] do
@@ -515,7 +521,7 @@ InstallMethod( Decomposition, "for a matrix of cyclotomics, a vector and a depth
       newintA:= intA;
       newintB:= intB;
     else
-      Error( "There must be a subset of columns forming a regular matrix" );
+      return ListWithIdenticalEntries( Length(B), fail );
     fi;
 
     # depth of iteration
