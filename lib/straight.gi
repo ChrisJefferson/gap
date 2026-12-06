@@ -1021,7 +1021,7 @@ end);
 InstallMethod(OneOp,"straight line program elements",true,
   [IsStraightLineProgElm],0,
 function(slp)
-  return One(FamilyObj(slp));
+  return One(slp![1].seeds[1]);
 end);
 
 #############################################################################
