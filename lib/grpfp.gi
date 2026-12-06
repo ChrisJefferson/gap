@@ -2765,8 +2765,8 @@ BindGlobal( "DoLowIndexSubgroupsFpGroupIteratorWithSubgroupAndExclude",
       if ForAny(excludeList, IsOne) then return Iterator([]); fi;
     fi;
 
-    # handle the special case index = 1.
-    if index = 1 then
+    # Only the whole group can occur in these cases.
+    if index = 1 or IsEmpty(FreeGeneratorsOfFpGroup(G)) then
       result:= TrivialIterator( G );
       if exclude then
         NextIterator( result );
