@@ -3853,7 +3853,7 @@ end );
 ##
 InstallGlobalFunction( TzSubstituteCyclicJoins, function ( T )
 
-    local exp1, exp2, exponents, gen, gen2, gens, i, invs, lengths,
+    local bezout, exp1, exp2, exponents, gen, gen2, gens, i, invs, lengths,
           num1, num2, numgens, numrels, printlevel, rel, rels,
           tietze;
 
@@ -3898,13 +3898,8 @@ InstallGlobalFunction( TzSubstituteCyclicJoins, function ( T )
             num1 := AbsInt( rel[1] );  exp1 := exponents[num1];
             num2 := AbsInt( rel[2] );  exp2 := exponents[num2];
 
-            # If there are relators a^m and b^n with m prime to n, then
-            # a = (a*b)^n,  b = (a*b)^m,  and  (a*b)^(m*n) = 1.  Hence we
-            # may define a new generator g by a*b together with the
-            # two relations  a = g^n  and  b = g^m,  and then eliminate a
-            # and b.  (Note that we can take a^-1 instead of a or b^-1
-            # instead of b.)
-
+            # For u*m + v*n = 1 and g = a*b, we have a = g^(v*n)
+            # and b = g^(u*m) since a^m = b^n = 1.
             if exp1 > 0 and exp2 > 0 and GcdInt( exp1, exp2 ) = 1 then
 
                 gen := TzNewGenerator( T );
@@ -3916,8 +3911,9 @@ InstallGlobalFunction( TzSubstituteCyclicJoins, function ( T )
                         " defined by ",gens[num1]*gens[num2],"\n" );
                 fi;
 
-                AddRelator( T, gens[num1] * gen^-exp2 );
-                AddRelator( T, gens[num2] * gen^-exp1 );
+                bezout := GcdRepresentation(exp1,exp2);
+                AddRelator( T, gens[num1] * gen^(-bezout[2]*exp2) );
+                AddRelator( T, gens[num2] * gen^(-bezout[1]*exp1) );
 
                 # if there is a tree of generators, delete it.
                 if IsBound( T!.tree ) then  Unbind( T!.tree );  fi;
