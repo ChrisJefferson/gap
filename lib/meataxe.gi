@@ -664,8 +664,11 @@ end;
 SMTX.NormedBasisAndBaseChange:=function(sub)
 local l,m,d;
   l:=Length(sub);
+  if l=0 then
+    return [[],[]];
+  fi;
   d:=Length(sub[1]);
-  m:= IdentityMat(d,One(sub[1][1]));
+  m:= IdentityMat(l,One(sub[1][1]));
   sub:=List([1..l],i->Concatenation(ShallowCopy(sub[i]),m[i]));
   TriangulizeMat(sub);
   m:=d+l;
