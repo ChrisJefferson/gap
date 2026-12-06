@@ -257,5 +257,11 @@ gap> w := WreathProductElementList(W, l);;
 gap> l = [x*y, x, y, (1,2,3)];
 true
 
+# The top component belongs to the original group in a regular wreath product.
+gap> K:= CyclicGroup(3);; H:= CyclicGroup(2);; W:= StandardWreathProduct(K,H);;
+gap> l:= [One(K),K.1,H.1];; w:= WreathProductElementList(W,l);;
+gap> [ ListWreathProductElement(W,w)=l, Image(Projection(W),w)=H.1, w in W ];
+[ true, true, true ]
+
 #
 gap> STOP_TEST("ListWreathProductElement.tst");

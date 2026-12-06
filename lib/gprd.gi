@@ -921,9 +921,10 @@ function(G, x, testDecomposition)
   local info, list, i;
   info := WreathProductInfo(G);
   list := EmptyPlist(info!.degI + 1);
-  for i in [1 .. info!.degI + 1] do
+  for i in [1 .. info!.degI] do
     list[i] := StructuralCopy(x![i]);
   od;
+  list[info!.degI + 1] := PreImagesRepresentativeNC(info.alpha, x![info!.degI + 1]);
   return list;
 end);
 
@@ -959,7 +960,9 @@ end);
 InstallMethod( WreathProductElementListNC, "generic wreath product", true,
  [ HasWreathProductInfo, IsList ], 0,
 function(G, list)
-  return Objectify(FamilyObj(One(G))!.defaultType, ShallowCopy(list));
+  list := ShallowCopy(list);
+  list[Length(list)] := ImageElm(WreathProductInfo(G).alpha, Last(list));
+  return Objectify(FamilyObj(One(G))!.defaultType, list);
 end);
 
 #############################################################################
