@@ -472,13 +472,18 @@ InstallGlobalFunction( ValueCochain,
            return c![1];
          fi;
 
-         ys:= arg{[2..Length(arg)]};
+         V:= FamilyObj( c )!.module;
+         L:= ActingAlgebra( V );
+         if Length(arg) = 2 and IsList(arg[2])
+            and not IsIdenticalObj(FamilyObj(arg[2]), ElementsFamily(FamilyObj(L))) then
+           ys:= arg[2];
+         else
+           ys:= arg{[2..Length(arg)]};
+         fi;
          if Length( ys ) <> FamilyObj( c )!.order then
            Error( "number of arguments is not equal to the order of <c>" );
          fi;
 
-         V:= FamilyObj( c )!.module;
-         L:= ActingAlgebra( V );
          cfs:= [ List( ys, x -> Coefficients( Basis(L), x ) ) ];
          le:= Length( ys );
          k:= 1;
