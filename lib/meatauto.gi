@@ -18,7 +18,7 @@ InstallGlobalFunction(TestModulesFitTogether,function(m1,m2);
   if m1.field<>m2.field then
     Error("different fields");
   fi;
-  if Length(m1.generators)<>Length(m2.generators) then
+  if Length(SMTX.Generators(m1))<>Length(SMTX.Generators(m2)) then
     Error("generators are different lengths");
   fi;
 end);

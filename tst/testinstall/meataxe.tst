@@ -70,6 +70,8 @@ gap> M4:=GModuleByMats([[[Z(2^2)^0]]], GF(2^2));;
 gap> M5:=GModuleByMats([[[Z(2^2)^0]],[[Z(2^2)^0]]], GF(2^2));;
 
 #
+gap> TensorProductGModule(GModuleByMats([],1,GF(2)),M3);
+Error, generators are different lengths
 gap> TensorProductGModule(M3, M4);
 Error, different fields
 gap> TensorProductGModule(M4, M5);
