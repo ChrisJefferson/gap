@@ -1,4 +1,4 @@
-#@local F,M,T
+#@local F,M,T,m,a,b
 gap> START_TEST( "magma.tst" );
 
 #
@@ -73,6 +73,15 @@ gap> List([AsMagma, AsSemigroup, AsMonoid], op -> op([1,2]));
 [ fail, fail, fail ]
 gap> List([AsMagma, AsSemigroup, AsMonoid], op -> Size(op([-1,1])));
 [ 2, 2, 2 ]
+
+# A submagma contains the whole family exactly when it generates all letters
+# and, for words with one, the identity.
+gap> m := FreeMagma(2);; a := m.1;; b := m.2;;
+gap> List([[a], [a,b,a*b]], gens -> IsWholeFamily(Magma(gens)));
+[ false, true ]
+gap> m := FreeMagmaWithOne(2);; a := m.1;; b := m.2;;
+gap> List([[a,b], [One(m),a,b,a*b]], gens -> IsWholeFamily(Magma(gens)));
+[ false, true ]
 
 #
 gap> STOP_TEST( "magma.tst" );

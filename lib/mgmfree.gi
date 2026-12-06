@@ -28,8 +28,16 @@
 InstallMethod( IsWholeFamily,
     "for a free magma",
     [ IsMagma and IsNonassocWordCollection ],
-    M -> IsSubset( MagmaGeneratorsOfFamily( ElementsFamily( FamilyObj(M) ) ),
-                   GeneratorsOfMagma( M ) ) );
+    function( M )
+    local fam, gens;
+    fam := ElementsFamily( FamilyObj( M ) );
+    gens := GeneratorsOfMagma( M );
+    if IsFinite( gens ) and not IsFinite( fam!.names ) then
+      return false;
+    fi;
+    return IsSubset( gens, MagmaGeneratorsOfFamily( fam ) )
+       and ( not IsNonassocWordWithOneFamily( fam ) or ObjByExtRep( fam, 0 ) in gens );
+    end );
 
 
 #############################################################################
