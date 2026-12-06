@@ -543,19 +543,17 @@ InstallMethod( IsAssociated,
     function( R, r, s )
     local q;
 
-    # if a list of the units is already known, use it
-    if HasUnits( R ) then
-      return ForAny( Units( R ), u -> r = u * s );
-
-    elif IsZero( s ) then
-      return IsZero( r );
-
-    # or check if the quotient is a unit
-    else
-      q:= Quotient( R, r, s );
-      if q <> fail then return IsUnit( R, q ); fi;
-      TryNextMethod();
+    if IsZero(s) then return IsZero(r); fi;
+    if HasUnits(R) or IsFinite(R) then
+      return ForAny(Units(R), u -> r * u = s);
     fi;
+
+    # Quotient computes a left multiplier.
+    if IsCommutative(R) then
+      q := Quotient(R, r, s);
+      if q <> fail then return IsUnit(R, q); fi;
+    fi;
+    TryNextMethod();
     end );
 
 

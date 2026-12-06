@@ -1,4 +1,4 @@
-#@local residues,even
+#@local residues,even,mats,x,y
 gap> START_TEST("ring.tst");
 
 #####################################################################
@@ -46,6 +46,12 @@ gap> List(Associates(residues,2*One(residues)), Int);
 [ 2, 4 ]
 gap> Associates(GF(5), Zero(GF(5))) = [Zero(GF(5))];
 true
+
+#
+gap> mats := FullMatrixAlgebra(GF(2),2);;
+gap> x := [[0,0],[0,1]]*One(GF(2));; y := [[0,0],[1,0]]*One(GF(2));;
+gap> [IsAssociated(mats,x,y), IsAssociated(mats,x,TransposedMat(y))];
+[ true, false ]
 
 #
 gap> STOP_TEST( "ring.tst" );
