@@ -234,6 +234,7 @@ InstallMethod( \*,
       IsSCRingObj and IsDenseCoeffVectorRep ],
     function( x, y )
 local fam;
+  if IsEmpty(x![1]) then return x; fi;
   fam:= FamilyObj( x );
   return Objectify( fam!.defaultTypeDenseCoeffVectorRep,
             [ Immutable( SCRingReducedModuli(fam!.moduli,
@@ -408,7 +409,11 @@ InstallGlobalFunction( RingByStructureConstants, function( arg )
     SetZero( Fam, ObjByExtRep( Fam, List( [ 1 .. n ], x -> 0 ) ) );
     gens:= Immutable( List( IdentityMat( n, Integers ),
                             x -> ObjByExtRep( Fam, SCRingReducedModuli(moduli,x) ) ) );
-    A:= RingByGenerators( gens );
+    if IsEmpty(gens) then
+      A:=RingByGenerators([Zero(Fam)]);
+    else
+      A:=RingByGenerators(gens);
+    fi;
     SetIsWholeFamily(A,true);
 
     if Length(moduli)=0 then
@@ -1261,7 +1266,7 @@ InstallMethod( Projection, "ring direct sum and integer",
     zR := Zero( R );
     genR := StandardGeneratorsSubringSCRing( R )[3];
     genD := GeneratorsOfRing( D );
-    imgs := ListWithIdenticalEntries( first[len], zR );
+    imgs := ListWithIdenticalEntries( Length(genD), zR );
     j := first[i];
     for k in [first[i]+1..first[i+1]] do
         imgs[k] := genR[k-j];
