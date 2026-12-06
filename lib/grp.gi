@@ -1499,7 +1499,7 @@ local   N,I,i,last,L;
   I:=N[1];
   i:=2;
   last:=1;
-  repeat
+  while Size(I)>1 do
     while i<Length(N) and HasElementaryAbelianFactorGroup(I,N[i+1])
       and (IsIdenticalObj(I,N[i]) or not N[i] in S) do
       i:=i+1;
@@ -1513,7 +1513,7 @@ local   N,I,i,last,L;
     last:=i;
     I:=N[i];
     Add(L,I);
-  until Size(I)=1;
+  od;
 
   # return it.
   return L;
