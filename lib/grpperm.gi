@@ -1752,7 +1752,10 @@ InstallGlobalFunction( ApproximateSuborbitsStabilizerPermGroup,
     local one, orbit, trans, gen, pnt, img, i, changed,
           processStabGen, currPt,currGen, gens,Ggens;
 
-    one:= One( G );
+  if ForAll(GeneratorsOfGroup(G), g -> punkt^g = punkt) then
+    return [[punkt]];
+  fi;
+  one:= One( G );
   if HasStabChainMutable( G ) and punkt in StabChainMutable(G).orbit then
 # if we already have a stab chain and bother computing the proper
 # stabilizer, a trivial orbit algorithm seems best.
