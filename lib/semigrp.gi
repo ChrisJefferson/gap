@@ -892,6 +892,17 @@ end);
 ##
 ##  All groups are simple semigroups. Hence all zero groups are 0-simple.
 ##
+InstallMethod( IsZeroGroup, "for a finite semigroup",
+    [ IsSemigroup and IsFinite ],
+    function( S )
+    local zero, x, h;
+    zero := MultiplicativeZero(S);
+    if zero = fail or Size(S) = 1 then return false; fi;
+    x := First(S, y -> y <> zero);
+    h := GreensHClassOfElement(S, x);
+    return Size(h) = Size(S)-1 and IsGroupHClass(h);
+    end );
+
 InstallTrueMethod( IsZeroSimpleSemigroup, IsZeroGroup );
 
 
