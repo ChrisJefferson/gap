@@ -862,7 +862,7 @@ local proveIndecomposability, addnilpotent, n, F, zero, basis, enddim,
   local maxaord;
   # NB: <maxa> is not local
 
-    if enddim - nildim = LogInt(maxorder + 1,p) then
+    if maxorder + 1 = Size(F)^(enddim - nildim) then
       # Yes, found the residue field root and proved indecomposability!
       maxaord:=Order(maxa);
       while maxaord > maxorder do
@@ -954,7 +954,7 @@ local proveIndecomposability, addnilpotent, n, F, zero, basis, enddim,
   enddim:=Length(basis);            # dim of endo algebra
   echelon:=SMTX_EcheloniseMats(basis,F)[2]; # echelon indices for endalg basis
   nildim:=0;                        # dim of current approx to radical
-  p:=Size(F);
+  p:=Characteristic(F);
   maxorder:=1;                      # order of largest order regular elmt
                                     #   found so far
   maxa:=IdentityMat(n,F);           # the regular elmt with order maxorder
