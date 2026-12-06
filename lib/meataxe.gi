@@ -837,6 +837,21 @@ local ans,erg;
 
 end;
 
+BindGlobal("SMTX_MatrixActionModule",function(mat,bases)
+  local f,d,b;
+  f:=DefaultFieldOfMatrix(mat);
+  if IsField(f) and IsFinite(f) then
+    d:=DegreeOverPrimeField(f);
+    for b in bases do
+      if not IsEmpty(b) and IsFFECollColl(b) then
+        d:=LcmInt(d,DegreeFFE(b));
+      fi;
+    od;
+    if d<>DegreeOverPrimeField(f) then f:=GF(Characteristic(f),d); fi;
+  fi;
+  return GModuleByMats([mat],f);
+end);
+
 #############################################################################
 ##
 #F  SMTX.InducedActionSubMatrixNB( mat, sub ) . . . . construct submodule
@@ -850,7 +865,7 @@ local module, ans;
       return [];
    fi;
 
-   module:=GModuleByMats([mat], DefaultFieldOfMatrix(mat));
+   module:=SMTX_MatrixActionModule(mat,[sub]);
    ans:=SMTX.SubQuotActions(module,sub,1);
 
    if ans=fail then
@@ -874,7 +889,7 @@ local nb, module, ans;
       return [];
    fi;
 
-   module:=GModuleByMats([mat], DefaultFieldOfMatrix(mat));
+   module:=SMTX_MatrixActionModule(mat,[sub]);
    ans:=SMTX.SubQuotActions(module,sub,1);
 
    if ans=fail then
@@ -895,7 +910,7 @@ end;
 SMTX.InducedActionFactorMatrix:=function(mat, sub, compl...)
 local module, ans;
 
-   module:=GModuleByMats([mat], DefaultFieldOfMatrix(mat));
+   module:=SMTX_MatrixActionModule(mat,Concatenation([sub],compl));
    sub:=TriangulizedMat(sub);
 
    if Length(sub) = SMTX.Dimension(module) then
