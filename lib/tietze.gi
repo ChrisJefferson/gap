@@ -1188,7 +1188,7 @@ end );
 ##
 InstallGlobalFunction( AbstractWordTietzeWord,
 function(w,gens)
-  return AssocWordByLetterRep(FamilyObj(gens[1]),w,gens);
+  return AssocWordByLetterRep(FamilyObj(gens[1]),ReducedRrsWord(w),gens);
 end);
 
 

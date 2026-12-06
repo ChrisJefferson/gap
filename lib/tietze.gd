@@ -78,7 +78,7 @@ DeclareAttribute( "TietzeOrigin", IsSubgroupFpGroup );
 ##  i. e., a list of positive or negative generator numbers.
 ##  It converts <A>word</A> to an abstract word.
 ##  <P/>
-##  This function simply calls <Ref Oper="AssocWordByLetterRep"/>.
+##  The word is freely reduced before conversion with <Ref Oper="AssocWordByLetterRep"/>.
 ##  <Example><![CDATA[
 ##  gap> F := FreeGroup( "a", "b", "c" ,"d");
 ##  <free group on the generators [ a, b, c, d ]>
