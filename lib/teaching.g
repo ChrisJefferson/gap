@@ -602,25 +602,27 @@ end);
 
 InstallGlobalFunction(CheckDigitTestFunction,function(len,modulo,scalars)
   return function(arg)
-    local l, s, i;
+    local l, s, i, digit, valid;
     l:=CallFuncList(ListOfDigits,arg);
     if Length(l)=len or Length(l)=len-1 then
       s:=0;
       for i in [1..len-1] do
         s:=s+scalars[i]*l[i] mod modulo;
       od;
-      s:=s/(-scalars[len]) mod modulo;
-      if s=10 then
-        s:='X';
-      fi;
       if Length(l)=len then
-        if s=l[len] then
+        digit:=l[len];
+        if digit='X' then digit:=10; fi;
+        valid:=IsInt(digit) and digit<modulo and
+               (s+scalars[len]*digit) mod modulo=0;
+        if valid then
           Print("Checksum test satisfied\n");
         else
           Print("Checksum test failed\n");
         fi;
-        return s=l[len];
+        return valid;
       else # length=l-1
+        s:=s/(-scalars[len]) mod modulo;
+        if s=10 then s:='X'; fi;
         Print("Check Digit is ",s,"\n");
         return s;
       fi;
