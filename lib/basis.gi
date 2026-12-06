@@ -117,6 +117,16 @@ InstallTrueMethod( IsFinite, IsBasis and IsRelativeBasisDefaultRep );
 #M  RelativeBasis( <B>, <vectors> )
 ##
 InstallMethod( RelativeBasis,
+    "for a basis and an empty list",
+    [ IsBasis, IsList and IsEmpty ],
+    function( B, empty )
+    if IsEmpty( B ) then
+      return B;
+    fi;
+    return fail;
+    end );
+
+InstallMethod( RelativeBasis,
     "for a basis and a homogeneous list",
     IsIdenticalObj,
     [ IsBasis, IsHomogeneousList ],
@@ -173,6 +183,11 @@ InstallMethod( RelativeBasis,
 ##
 #M  RelativeBasisNC( <B>, <vectors> )
 ##
+InstallMethod( RelativeBasisNC,
+    "for a basis and an empty list",
+    [ IsBasis, IsList and IsEmpty ],
+    { B, empty } -> BasisNC( UnderlyingLeftModule( B ), empty ) );
+
 InstallMethod( RelativeBasisNC,
     "for a basis and a homogeneous list",
     IsIdenticalObj,
