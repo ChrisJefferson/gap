@@ -651,7 +651,7 @@ InstallMethod(ImageOfPartialPermCollection, "for a partial perm coll",
 [IsPartialPermCollection], coll -> Union(List(coll, ImageSetOfPartialPerm)));
 
 InstallMethod(FixedPointsOfPartialPerm, "for a partial perm coll",
-[IsPartialPermCollection], coll -> Union(List(coll, FixedPointsOfPartialPerm)));
+[IsPartialPermCollection], coll -> Intersection(List(coll, FixedPointsOfPartialPerm)));
 
 InstallMethod(MovedPoints, "for a partial perm coll",
 [IsPartialPermCollection], coll -> Union(List(coll, MovedPoints)));
