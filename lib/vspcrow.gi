@@ -913,6 +913,7 @@ InstallMethod( AsLeftModule,
     function( F, vectors )
     local m;
 
+    vectors := AsSSortedList(vectors);
     if Length(vectors) <> 1 and not IsPrimePowerInt( Length( vectors ) ) then
       return fail;
     elif ForAll( vectors, v -> IsSubset( F, v ) ) then
