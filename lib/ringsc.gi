@@ -759,21 +759,15 @@ BindGlobal("SCRingDecompositionStandardGens",function(s,e)
   e:=ExtRepOfObj(e);
   c:=ListWithIdenticalEntries(Length(s[1]),0);
   for i in [1..Length(moduli)] do
-    if e[i]<>0 then
-      if not IsBound(s[2][i]) then
-        Error("element does not lie in ring");
-      fi;
+    if e[i]<>0 and IsBound(s[2][i]) then
       p:=s[2][i];
-      if moduli[i]<>0 then
-        x:=e[i]/s[1][p][i] mod moduli[i];
-      else
-        x:=e[i]/s[1][p][i];
-      fi;
+      x:=e[i]/s[1][p][i];
+      if not IsInt(x) then Error("element does not lie in ring"); fi;
       c[p]:=x;
-      e:=e-x*s[1][p];
-      e:=SCRingReducedModuli(moduli,e);
+      e:=SCRingReducedModuli(moduli,e-x*s[1][p]);
     fi;
   od;
+  if not IsZero(e) then Error("element does not lie in ring"); fi;
   return c;
 end);
 
