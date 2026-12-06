@@ -48,10 +48,10 @@ InstallGlobalFunction( AddGenerator, function ( T )
 
     # define an abstract generator and add it to the set of generators.
     gen := TzNewGenerator( T );
+    tietze := T!.tietze;
 
     # display a message.
     if TzOptions(T).printLevel >= 1 then
-        tietze := T!.tietze;
         numgens := tietze[TZ_NUMGENS];
         Print( "#I  now the presentation has ", numgens,
             " generators, the new generator is ", gen, "\n");
