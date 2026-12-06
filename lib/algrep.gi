@@ -1968,7 +1968,7 @@ InstallMethod( TensorProductOp,
     # know that our basis is triangular). So we basically do everything
     # ourselves.
 
-    VT:= VectorSpace( F, gens );
+    VT:= VectorSpace(F, gens, Zero(ObjByExtRep(fam, [])));
     BT:= BasisOfMonomialSpace( VT, gens );
     BT!.echelonBasis:= gens;
     BT!.baseChange:= List( [ 1..Length(gens)], x -> [ [ x, One(F) ] ] );
