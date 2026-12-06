@@ -457,226 +457,60 @@ end );
 InstallAccessToGenerators( IsSubringSCRing and IsWholeFamily,
                            "whole SC ring", GeneratorsOfRing );
 
-BindGlobal("SCRingElmSift",function(moduli,l,pivots,e,test)
-local i, j, q;
-  #e:=SCRingReducedModuli(moduli,e);
-  if Length(l)=0 then
-    if test=true then
-      return IsZero(e);
-    else
-      return e;
+# A submodule of a product of cyclic groups is the image of an integer
+# lattice containing the coordinate moduli. Its Hermite pivots permit
+# membership tests even when no single coordinate has the element's order.
+BindGlobal("SCRingContainsCoordinates",function(moduli,rows,pivots,v)
+  local i,row,q;
+  for i in [1..Length(v)] do
+    if v[i]<>0 then
+      if not IsBound(pivots[i]) then return false; fi;
+      row:=rows[pivots[i]];
+      q:=v[i]/row[i];
+      if not IsInt(q) then return false; fi;
+      v:=SCRingReducedModuli(moduli,v-q*row);
     fi;
-  fi;
-
-  i:=1;
-  while i<=Length(e) do
-    if e[i]<>0 then
-      # find corresponding pivot
-      if IsBound(pivots[i]) then
-        j:=pivots[i];
-        # reduce
-        q:=e[i]/l[j][i];
-        if IsInt(q) then
-          # can reduce completely
-          e:=e-q*l[j];
-          e:=SCRingReducedModuli(moduli,e);
-        else
-          ## cannot eliminate
-          #if test=true then return false;fi;
-          e:=e-Int(q)*l[j];
-          e:=SCRingReducedModuli(moduli,e);
-          if test=0 and e[i]<>0 then
-            # stop after first nonzero reduction
-            return e;
-          fi;
-        fi;
-#      else
-#       # no pivot -- not in
-#       if test=true then
-#          Error("GNU");
-#         return false;
-#       elif test=0 then
-#         # element will give new pivot
-#         return e;
-#       fi;
-      fi;
-    fi;
-    i:=i+1;
   od;
-  if test=true then return IsZero(e);fi;
-  return e;
+  return true;
 end);
 
-BindGlobal("SCRingElmSiftImages",function(moduli,l,imgs,pivots,e,ei)
-local i, j, q;
-  if Length(l)=0 then
-    return [e,ei];
+BindGlobal("SCRHNFExtend",function(moduli,rows,pivots,v,images,image)
+  local matrix, n, i, row, hnf, transform, basis, newImages, p, j;
+  if SCRingContainsCoordinates(moduli,rows,pivots,v) then
+    return [rows,pivots,images];
   fi;
-
-  i:=1;
-  while i<=Length(e) do
-    if e[i]<>0 then
-      # find corresponding pivot
-      if IsBound(pivots[i]) then
-        j:=pivots[i];
-        # reduce
-        q:=e[i]/l[j][i];
-        if IsInt(q) then
-          # can reduce completely
-          e:=e-q*l[j];
-          e:=SCRingReducedModuli(moduli,e);
-          ei:=ei-q*imgs[j];
-        else
-          # cannot eliminate
-          e:=e-Int(q)*l[j];
-          e:=SCRingReducedModuli(moduli,e);
-          ei:=ei-Int(q)*imgs[j];
-          # stop after first reduction
-          if e[i]<>0 then
-            return [e,ei];
-          fi;
-        fi;
-#      else
-#       # no pivot -- not in
-#       # element will give new pivot
-#       return [e,ei];
-      fi;
+  matrix:=Concatenation(rows,[v]);
+  n:=Length(matrix);
+  for i in [1..Length(moduli)] do
+    if moduli[i]<>0 then
+      row:=ListWithIdenticalEntries(Length(moduli),0);
+      row[i]:=moduli[i];
+      Add(matrix,row);
     fi;
-    i:=i+1;
   od;
-  return [e,ei];
-end);
-
-BindGlobal("SCRHNFExtend",function(moduli,l,pivots,e,imgs,ei)
-local p, j, f, fj, g, q, gj, m, k, i;
-  if not IsMutable(l) then l:=ShallowCopy(l);fi;
-  if not IsMutable(pivots) then pivots:=ShallowCopy(pivots);fi;
-  repeat
-    if imgs=false then
-      e:=SCRingElmSift(moduli,l,pivots,e,0);
-      ei:=0;
-    else
-      e:=SCRingElmSiftImages(moduli,l,imgs,pivots,e,ei);
-      ei:=e[2];
-      e:=e[1];
-    fi;
-
-    #p:=PositionNonZero(e);
-    # find the position of largest order
-    p:=-1;
-    f:=1;
-    for j in [1..Length(moduli)] do
-      if e[j]<>0 then
-        if moduli[j]=0 then
-          p:=j;
-          break;
-        fi;
-        g:=moduli[j]/Gcd(moduli[j],e[j]); # local order
-        if g>f then
-          f:=g;
-          p:=j;
-        fi;
-      fi;
-    od;
-
-    if p>0 and IsBound(pivots[p]) then
-      # reduction occurred at pivot element -- need to reduce further
-      j:=pivots[p];
-      f:=l[j];
-      if imgs<>false then
-        fj:=imgs[j];
-      else
-        fj:=0;
-      fi;
-      repeat
-        g:=f;
-        f:=e;
-        q:=QuoInt(g[p],f[p]);
-        e:=g-q*f;
-        if imgs<>false then
-          gj:=fj;
-          fj:=ei;
-          ei:=gj-q*fj;
-        fi;
-        e:=SCRingReducedModuli(moduli,e);
-      until e[p]=0;
-
-      #modify l
-      if f[p]<0 then f:=-f;fj:=-fj;fi;
-      # clean out f
-      for k in [p+1..Length(moduli)] do
-        if IsBound(pivots[k]) then
-          q:=QuoInt(f[k],l[pivots[k]][k]);
-          f:=SCRingReducedModuli(moduli,f-q*l[pivots[k]]);
-          if imgs<>false then
-            fj:=fj-q*imgs[pivots[k]];
-          fi;
-        fi;
-      od;
-
-      #Print("Set l[",j,"]:=",f," at ",p,"\n");
-      l[j]:=f;
-      if imgs<>false then
-        imgs[j]:=fj;
-      fi;
-      # clean out above
-      for i in [1..j-1] do
-        for k in [p..Length(moduli)] do
-          if IsBound(pivots[k]) then
-            q:=QuoInt(l[i][k],l[pivots[k]][k]);
-            l[i]:=SCRingReducedModuli(moduli,l[i]-q*l[pivots[k]]);
-            if imgs<>false then
-              imgs[i]:=imgs[i]-q*imgs[pivots[k]];
-            fi;
-          fi;
-        od;
-      od;
-    fi;
-  until IsZero(e) or not IsBound(pivots[p]);
-
-  if not IsZero(e) then
-    # reduce modulo:
-    if moduli[p]>0 then
-      m:=Gcdex(e[p],moduli[p]);
-      e:=e*m.coeff1;
-      e:=SCRingReducedModuli(moduli,e);
-      if imgs<>false then
-        ei:=ei*m.coeff1;
-      fi;
-    fi;
-
-    if e[p]<0 then e:=-e;ei:=-ei;fi;
-    # find last known pivot before p
-    j:=p-1;
-    while j>0 and not IsBound(pivots[j]) do
-      j:=j-1;
-    od;
-    if j>0 then
-      j:=pivots[j];
-    fi;
-    # adjust pivots for insertion
-    for i in [1..Length(pivots)] do
-      if IsBound(pivots[i]) and pivots[i]>=j+1 then
-        pivots[i]:=pivots[i]+1;
-      fi;
-    od;
-    pivots[p]:=j+1;
-    # clean out l[1..j]
-    m:=[];
-    gj:=[];
-    for i in [1..j] do
-      q:=QuoInt(l[i][p],e[p]);
-      Add(m,SCRingReducedModuli(moduli,l[i]-q*e));
-      if imgs<>false then
-        Add(gj,imgs[i]-q*ei);
-      fi;
-    od;
-    l:=Concatenation(m,[e],l{[j+1..Length(l)]});
-    if imgs<>false then
-      imgs:=Concatenation(gj,[ei],imgs{[j+1..Length(imgs)]});
-    fi;
+  if images=false then
+    hnf:=HermiteNormalFormIntegerMat(matrix);
+    newImages:=false;
+  else
+    transform:=HermiteNormalFormIntegerMatTransform(matrix);
+    hnf:=transform.normal;
+    images:=Concatenation(images,[image]);
+    newImages:=[];
   fi;
-  return [l,pivots,imgs];
+  basis:=[];
+  pivots:=[];
+  for i in [1..Length(hnf)] do
+    row:=hnf[i];
+    p:=PositionNonZero(row);
+    if p<=Length(moduli) and row[p]<>moduli[p] then
+      Add(basis,SCRingReducedModuli(moduli,row));
+      pivots[p]:=Length(basis);
+      if images<>false then
+        Add(newImages,Sum([1..n],j->transform.rowtrans[i][j]*images[j],Zero(image)));
+      fi;
+    fi;
+  od;
+  return [basis,pivots,newImages];
 end);
 
 InstallMethod(StandardGeneratorsSubringSCRing,
@@ -699,7 +533,7 @@ local fam, l, piv, m, new, i, j, p;
       while new=false and j<=Length(l) do
         p:=ExtRepOfObj(ObjByExtRep(fam,l[i])*ObjByExtRep(fam,l[j]));
         m:=SCRHNFExtend(fam!.moduli,l,piv,p,false,false);
-        new:=Length(m[1])>Length(l) or m[1]<>l;
+        new:=m[1]<>l;
         l:=m[1];piv:=m[2];
 
         j:=j+1;
@@ -707,20 +541,6 @@ local fam, l, piv, m, new, i, j, p;
       i:=i+1;
     od;
   until new=false;
-
-  #RREF
-  if Length(l)>1 then
-    for i in [1..Length(piv)] do
-      if IsBound(piv[i]) then
-        for j in Difference([1..Length(l)],[piv[i]]) do
-          p:=QuoInt(l[j][i],l[piv[i]][i]);
-          if p>0 then
-            l[j]:=l[j]-p*l[piv[i]];
-          fi;
-        od;
-      fi;
-    od;
-  fi;
 
   return [l,piv,List(l,i->ObjByExtRep(fam,i))];
 end);
@@ -742,7 +562,7 @@ local l, piv, li, m, new, i, j, p, q;
         p:=ExtRepOfObj(ObjByExtRep(fam,l[i])*ObjByExtRep(fam,l[j]));
         q:=li[i]*li[j];
         m:=SCRHNFExtend(fam!.moduli,l,piv,p,li,q);
-        new:=Length(m[1])>Length(l);
+        new:=m[1]<>l;
         l:=m[1];piv:=m[2];li:=m[3];
         j:=j+1;
       od;
@@ -772,7 +592,7 @@ BindGlobal("SCRingDecompositionStandardGens",function(s,e)
 end);
 
 BindGlobal("SCRingSizeAndCharacteristic",function(r)
-  local moduli, size, exponent, row, order, i;
+  local moduli, size, exponent, row, order, pivot, i;
   moduli:=ElementsFamily(FamilyObj(r))!.moduli;
   size:=1;
   exponent:=1;
@@ -784,7 +604,8 @@ BindGlobal("SCRingSizeAndCharacteristic",function(r)
         order:=LcmInt(order,moduli[i]/GcdInt(moduli[i],row[i]));
       fi;
     od;
-    size:=size*order;
+    pivot:=PositionNonZero(row);
+    size:=size*(moduli[pivot]/row[pivot]);
     exponent:=LcmInt(exponent,order);
   od;
   return [size,exponent];
@@ -816,7 +637,7 @@ function(e,r)
 local fam,s;
   fam:=FamilyObj(e);
   s:=StandardGeneratorsSubringSCRing(r);
-  return SCRingElmSift(fam!.moduli,s[1],s[2],ExtRepOfObj(e),true);
+  return SCRingContainsCoordinates(fam!.moduli,s[1],s[2],ExtRepOfObj(e));
 end);
 
 BindGlobal("SCRingGroupInFamily",function(fam)
@@ -947,7 +768,7 @@ function(R)
       y:=1;
       while test and y<=Length(g) do
         e:=ExtRepOfObj(g[x]*g[y]);
-        test:=SCRingElmSift(fam!.moduli,l,piv,e,true);
+        test:=SCRingContainsCoordinates(fam!.moduli,l,piv,e);
         y:=y+1;
       od;
       x:=x+1;
