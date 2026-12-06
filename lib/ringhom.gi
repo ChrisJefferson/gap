@@ -164,6 +164,15 @@ local mapi;
   fi;
 end);
 
+# A redundant generator can prescribe a different image from its expression
+# in the standard generators.
+BindGlobal("SCRingGeneratorImageDifferences", function(map)
+  local pairs;
+  pairs:=MappingGeneratorsImages(map);
+  return List([1..Length(pairs[1])],
+              i->pairs[2][i]-ImagesRepresentative(map,pairs[1][i]));
+end);
+
 #############################################################################
 ##
 #M  IsSingleValued( <map> ) . . . . . . . . . . . . . .  for ring g.m.b.i.
@@ -178,6 +187,9 @@ function(map)
 
   MakeSCRingMapping(map);
   std:=map!.stdgens;
+  if not ForAll(SCRingGeneratorImageDifferences(map),IsZero) then
+    return false;
+  fi;
   # check additive relations
   for i in [1..Length(std[4])] do
     stdi:=std[1][i];
@@ -351,7 +363,7 @@ local r, moduli, std, gens, stdi, sel, o, elm, elmi, i, j, k;
 
   MakeSCRingMapping(map);
   std:=map!.stdgens;
-  gens:=[];
+  gens:=SCRingGeneratorImageDifferences(map);
   # run through additive relations
   for i in [1..Length(std[4])] do
     stdi:=std[1][i];
