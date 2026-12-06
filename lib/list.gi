@@ -1868,10 +1868,14 @@ InstallMethod( IsMatchingSublist,
     "list,sub,pos",
     [IsList,IsList,IS_INT],
     function( list,sub,first )
-    local last;
-
-    last:=first+Length(sub)-1;
-    return Length(list) >= last and list{[first..last]} = sub;
+    local i,j;
+    if first+Length(sub)-1 > Length(list) then return false; fi;
+    for i in [1..Length(sub)] do
+      j:=first+i-1;
+      if IsBound(list[j]) <> IsBound(sub[i]) or
+         (IsBound(sub[i]) and list[j] <> sub[i]) then return false; fi;
+    od;
+    return true;
     end);
 
 # no installation restrictions to avoid extra installations for empty list
