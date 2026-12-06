@@ -6760,6 +6760,10 @@ InstallGlobalFunction( CharacterTableOfNormalSubgroup,
     irreducibles:= [];
     for chi in Irr( tbl ) do
       char:= ValuesOfClassFunction( chi ){ classes };
+      # A scalar restriction is a multiple of one linear character.
+      if char[1] > 1 and ForAll(char, x -> x * GaloisCyc(x,-1) = char[1]^2) then
+        char:= char / char[1];
+      fi;
       if     Sum( [ 1 .. nccl ],
                 i -> sizesclasses[i] * char[i] * GaloisCyc(char[i],-1), 0 )
              = size
