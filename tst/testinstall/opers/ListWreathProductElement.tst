@@ -281,5 +281,15 @@ gap> ForAll([WreathProductImprimitiveAction,WreathProductProductAction],function
 >    end);
 true
 
+# A permutation fixing the sampled diagonal tuples can still act on other points.
+gap> W:= WreathProductProductAction(SymmetricGroup(3),SymmetricGroup(2));;
+gap> ListWreathProductElement(W,(3,6));
+fail
+gap> ListWreathProductElement(W,(10,11));
+fail
+gap> W:= WreathProductImprimitiveAction(SymmetricGroup(3),SymmetricGroup(2));;
+gap> ListWreathProductElement(W,(7,8));
+fail
+
 #
 gap> STOP_TEST("ListWreathProductElement.tst");

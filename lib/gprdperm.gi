@@ -991,9 +991,17 @@ end);
 InstallMethod( ListWreathProductElementNC, "perm wreath product", true,
  [ IsPermGroup and HasWreathProductInfo, IsObject, IsBool ], 0,
 function(G, x, testDecomposition)
-  local info, list, h, hIm, f, degK, i, j, constPoints, imageComponents, comp, restPerm, domG, relabel;
+  local info, list, h, hIm, f, degK, i, j, constPoints, imageComponents, comp, restPerm, domG, relabel, point, digits, image, place, digit;
 
   info := WreathProductInfo(G);
+  if testDecomposition then
+    if IsBound(info.permimpr) and info.permimpr then
+      if LargestMovedPoint(x) > Last(Last(info.components)) then return fail; fi;
+    elif IsBound(info.productType) and info.productType then
+      if IsBound(info.domG) then degK := Length(info.domG); else degK := NrMovedPoints(info.groups[1]); fi;
+      if LargestMovedPoint(x) > degK^info.degI then return fail; fi;
+    fi;
+  fi;
   # The top group element
   h := x ^ Projection(G);
   if h = fail then
@@ -1045,8 +1053,23 @@ function(G, x, testDecomposition)
       if list[j] = fail then
         return fail;
       fi;
-      list[j] := list[j] ^ relabel;
     od;
+    if testDecomposition then
+      # The diagonal tuples recover the factors; off-diagonal tuples must agree.
+      for point in [0..degK^info.degI-1] do
+        digits := point;
+        image := 0;
+        place := 1;
+        for j in [1..info.degI] do
+          digit := (digits mod degK + 1) ^ list[j];
+          image := image + (digit-1)*place;
+          digits := QuoInt(digits,degK);
+          place := place*degK;
+        od;
+        if (point+1)^f <> image+1 then return fail; fi;
+      od;
+    fi;
+    list{[1..info.degI]} := List(list{[1..info.degI]}, p -> p ^ relabel);
   else
     ErrorNoReturn("Error: cannot determine which action ",
                   "was used for wreath product");
