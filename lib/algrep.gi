@@ -1646,7 +1646,9 @@ InstallMethod( Basis,
 
       local B, info;
 
-      if not ForAll( vectors, x -> x in V ) then return fail; fi;
+      if Length(vectors) <> Dimension(V) or not ForAll(vectors, x -> x in V) then
+          return fail;
+      fi;
 
       # A call to `ConvertToNormalFormMonomialElement' makes sure
       # that all monomial elements
