@@ -615,6 +615,7 @@ end);
 
 InstallMethod( InverseOp, "BFElm",true,[IsAlgBFRep],0,
 function(a)
+  if IsZero(a![1]) then return fail; fi;
   return ObjByExtRep(FamilyObj(a),Inverse(a![1]));
 end);
 

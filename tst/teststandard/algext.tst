@@ -55,5 +55,9 @@ gap> b:= a+1;; c:= Coefficients(Basis(K),b);;
 gap> if IsMutable(c) then c[1]:=42; fi; b = a+1;
 true
 
+# The embedded zero has no inverse.
+gap> [Inverse(Zero(K)), Inverse(One(K))=One(K)];
+[ fail, true ]
+
 #
 gap> STOP_TEST("algext.tst");
