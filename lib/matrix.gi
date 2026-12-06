@@ -3764,7 +3764,11 @@ InstallGlobalFunction( NullspaceModN, function( M, n )
     local B, coeffs;
 
     B := BasisNullspaceModN(M, n);
-    coeffs := Cartesian(ListWithIdenticalEntries(Length(B), [0..n-1]));
+    if IsEmpty(B) then
+        return [ListWithIdenticalEntries(NrRows(M),0)];
+    fi;
+    # The additive order of v modulo n is n / gcd(n, v[1], ..., v[k]).
+    coeffs := Cartesian(List(B, v -> [0..n/GcdInt(n,Gcd(v))-1]));
     return Set(coeffs, c -> c * B mod n);
 end );
 
