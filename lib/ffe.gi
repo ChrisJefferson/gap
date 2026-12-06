@@ -136,6 +136,24 @@ InstallOtherMethod( DegreeFFE,
     end );
 
 
+InstallOtherMethod( DegreeFFE, "for a vector object over a finite field",
+    [ IsVectorObj and IsFFECollection ], -SUM_FLAGS,
+    function(v)
+    local deg, i;
+    deg := 1;
+    for i in [1..Length(v)] do deg := LcmInt(deg, DegreeFFE(v[i])); od;
+    return deg;
+    end );
+
+InstallOtherMethod( DegreeFFE, "for a matrix object over a finite field",
+    [ IsMatrixObj and IsFFECollColl ], -SUM_FLAGS,
+    function(m)
+    local deg, row;
+    deg := 1;
+    for row in RowsOfMatrix(m) do deg := LcmInt(deg, DegreeFFE(row)); od;
+    return deg;
+    end );
+
 #############################################################################
 ##
 #M  LogFFE( <n>, <r> )  . . . . . . . . . . . .  for two FFE in a prime field
