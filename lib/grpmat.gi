@@ -626,7 +626,7 @@ local gens,s,dom,mon,no;
   # call the recursive function to do the work
   gens:= SCMinSmaGens( no, s, [], One( no ), true ).gens;
   SetMinimalStabChain(G,s);
-  return List(gens,i->PreImagesRepresentativeNC(mon,i));
+  return List(Filtered(gens,i->not IsOne(i)),i->PreImagesRepresentativeNC(mon,i));
 end);
 
 #############################################################################
