@@ -392,7 +392,7 @@ end );
 ##
 #M  ReducedZero( <rws> )
 ##
-InstallMethod( ReducedOne,
+InstallMethod( ReducedZero,
     "ReducedForm",
     true,
     [ IsRewritingSystem and IsBuiltFromAdditiveMagmaWithInverses ],
