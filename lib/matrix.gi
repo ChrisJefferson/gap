@@ -2617,6 +2617,10 @@ InstallOtherMethod( SemiEchelonMatDestructive,
 
     zero:= ZeroOfBaseDomain( mat );
 
+    if not IsMatrix(mat) and not IsRowListMatrix(mat) then
+      mat := List(RowsOfMatrix(mat), ShallowCopy);
+    fi;
+
     heads:= ListWithIdenticalEntries( ncols, 0 );
     nzheads := [];
     vectors := [];
@@ -2657,6 +2661,10 @@ InstallMethod( SemiEchelonMat,
     "generic method for matrices",
     [ IsMatrix ],
     mat -> SemiEchelonMatDestructive( COPY_TO_COMMON_FIELD( mat ) ) );
+
+InstallOtherMethod( SemiEchelonMat, "for a matrix object",
+    [ IsMatrixObj ], -SUM_FLAGS,
+    mat -> SemiEchelonMatDestructive(MutableCopyMatrix(mat)) );
 
 InstallOtherMethod( SemiEchelonMat,
     "generic method for list of vector objects",
@@ -2725,6 +2733,9 @@ BindGlobal("DoSemiEchelonMatTransformationDestructive", function(f, mat )
     if IsMatrixObj(mat) then
       T:=Matrix(f,T);
     fi;
+    if not IsMatrix(mat) and not IsRowListMatrix(mat) then
+      mat := List(RowsOfMatrix(mat), ShallowCopy);
+    fi;
     coeffs    := [];
     relations := [];
 
@@ -2778,7 +2789,7 @@ InstallOtherMethod( SemiEchelonMatTransformationDestructive,
 
 InstallOtherMethod( SemiEchelonMatTransformationDestructive,
     "generic method for matrix objects over fields",
-    [ IsMatrixObj and IsRowListMatrix and IsMutable],function(mat)
+    [ IsMatrixObj and IsMutable],function(mat)
 local f;
   f:=BaseDomain(mat);
   if not IsField(f) then TryNextMethod();fi;
