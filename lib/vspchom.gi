@@ -2230,18 +2230,20 @@ InstallMethod( End,
     fi;
 
     n:= Dimension( V );
-    gens:= NullMat( n, n, F );
-    gens:= [ gens, List( gens, ShallowCopy ) ];
-    one:= One( F );
-
-    # Construct the generators.
-    gens[1][1][1]:= one;
-    gens[2][1][n]:= one;
-    for i in [ 2 .. n ] do
-      gens[2][i][i-1]:= one;
-    od;
     B:= Basis( V );
-    gens:= List( gens, mat -> LeftModuleHomomorphismByMatrix( B, mat, B ) );
+    if n = 0 then
+      gens:= [ IdentityMapping( V ) ];
+    else
+      gens:= NullMat( n, n, F );
+      gens:= [ gens, List( gens, ShallowCopy ) ];
+      one:= One( F );
+      gens[1][1][1]:= one;
+      gens[2][1][n]:= one;
+      for i in [ 2 .. n ] do
+        gens[2][i][i-1]:= one;
+      od;
+      gens:= List( gens, mat -> LeftModuleHomomorphismByMatrix( B, mat, B ) );
+    fi;
 
     # Construct the FLMLOR.
     A:= AlgebraWithOneByGenerators( F, gens );
