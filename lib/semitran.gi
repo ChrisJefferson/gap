@@ -521,8 +521,8 @@ function(S)
 
   T := Semigroup(List(gens, x -> TransformationOp(x, dom, act)));
 
-  return MagmaIsomorphismByFunctionsNC(S,
-                                       T,
-                                       x -> TransformationOp(x, dom, act),
-                                       x -> en[pos ^ x]);
+  return MappingByFunction(S,
+                           T,
+                           x -> TransformationOp(x, dom, act),
+                           x -> en[pos ^ x]);
 end);
