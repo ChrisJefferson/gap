@@ -100,7 +100,7 @@ local A,newx;
     # we would have to decompose into generators
     TryNextMethod();
   fi;
-  newx:=ExternalSet(U,HomeEnumerator(xset),FunctionAction(xset));
+  newx:=ExternalSet(U,Enumerator(xset),FunctionAction(xset));
   return newx;
 end);
 
