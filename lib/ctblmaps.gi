@@ -2142,11 +2142,13 @@ end );
 ##
 #F  CheckFixedPoints( <inside1>, <between>, <inside2> )
 ##
-InstallGlobalFunction( CheckFixedPoints,
+BindGlobal( "CHECK_FIXED_POINTS_MAPS",
     function( inside1, between, inside2 )
-    local i, improvements, errors, image;
+    local i, improvements, betweenChanges, insideChanges, errors, image;
 
     improvements:= [];
+    betweenChanges:= [];
+    insideChanges:= [];
     errors:= [];
     for i in [ 1 .. Length( inside1 ) ] do
 
@@ -2160,6 +2162,7 @@ InstallGlobalFunction( CheckFixedPoints,
             else
               inside2[ between[i] ]:= between[i];
               Add( improvements, i );
+              AddSet( insideChanges, between[i] );
             fi;
           fi;
         else
@@ -2173,6 +2176,7 @@ InstallGlobalFunction( CheckFixedPoints,
             fi;
             between[i]:= image;
             AddSet( improvements, i );
+            Add( betweenChanges, i );
           fi;
         fi;
       fi;
@@ -2184,12 +2188,21 @@ InstallGlobalFunction( CheckFixedPoints,
         Info( InfoCharacterTable, 2,
               "CheckFixedPoints: improvements at classes ", improvements );
       fi;
-      return improvements;
+      return rec( positions:= improvements, impinside1:= [],
+                  impbetween:= betweenChanges, impinside2:= insideChanges );
     else
       Info( InfoCharacterTable, 2,
             "CheckFixedPoints: no image possible for classes ", errors );
       return fail;
     fi;
+end );
+
+
+InstallGlobalFunction( CheckFixedPoints, function( inside1, between, inside2 )
+    local changes;
+    changes:= CHECK_FIXED_POINTS_MAPS( inside1, between, inside2 );
+    if changes = fail then return fail; fi;
+    return changes.positions;
 end );
 
 
@@ -2281,13 +2294,14 @@ InstallGlobalFunction( TransferDiagram, function( arg )
       impb:= newimpb;
       imp2:= newimp2;
     od;
-    check:= CheckFixedPoints( inside1, between, inside2 );
+    check:= CHECK_FIXED_POINTS_MAPS( inside1, between, inside2 );
     if check = fail then
       return fail;
-    elif check <> [] then
-      check:= TransferDiagram( inside1, between, inside2,
-                               rec( impinside1:= [], impbetween:= check,
-                                    impinside2:= [] ) );
+    elif check.positions <> [] then
+      UniteSet( globalimpb, check.impbetween );
+      UniteSet( globalimp2, check.impinside2 );
+      check:= TransferDiagram( inside1, between, inside2, check );
+      if check = fail then return fail; fi;
       return rec( impinside1:= Union( check.impinside1, globalimp1 ),
                   impbetween:= Union( check.impbetween, globalimpb ),
                   impinside2:= Union( check.impinside2, globalimp2 ) );
