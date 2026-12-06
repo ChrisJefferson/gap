@@ -298,7 +298,7 @@ end);
 InstallMethod(ExtRepOfObj,"ExtElm",true,
   [IsAlgebraicElement and IsKroneckerConstRep],0,
 function(e)
-  return e![1];
+  return ShallowCopy(e![1]);
 end);
 
 #############################################################################

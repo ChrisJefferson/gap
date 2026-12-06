@@ -50,5 +50,10 @@ a
 gap> b = a;
 true
 
+# Changing a coordinate list must preserve the field element.
+gap> b:= a+1;; c:= Coefficients(Basis(K),b);;
+gap> if IsMutable(c) then c[1]:=42; fi; b = a+1;
+true
+
 #
 gap> STOP_TEST("algext.tst");
