@@ -3,7 +3,7 @@
 ##  (The test file `vspcmat.tst' should contain the same tests,
 ##  applied to matrix spaces.)
 ##
-#@local A,F,b,c,c1,c2,dims,erg,f,i,im,iter,l,lc,m,mb,n,nv,p,subsp
+#@local A,F,b,c,c1,c2,dims,e,erg,f,i,im,iter,l,lc,m,mb,n,nv,p,subsp
 #@local u,uu,uuu,uuuu,v,w,ww,z,vecs,g
 gap> START_TEST("vspcrow.tst");
 
@@ -397,4 +397,7 @@ gap> v*g = v;
 true
 
 ##
+gap> e := EnumeratorByBasis(Basis(VectorSpace(GF(2), [[Z(2),Z(2)]])));;
+gap> List([[Z(2),Z(2)], [Z(2),0*Z(2)]], x -> x in e);
+[ true, false ]
 gap> STOP_TEST( "vspcrow.tst" );

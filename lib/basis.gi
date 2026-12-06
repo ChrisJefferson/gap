@@ -404,7 +404,7 @@ BindGlobal( "NumberElement_Basis", function( enum, elm )
     return elm;
     end );
 
-BindGlobal( "Membership_Basis", function( enum, elm )
+BindGlobal( "Membership_Basis", function( elm, enum )
     elm:= Coefficients( enum!.basis, elm );
     return elm <> fail;
     end );
