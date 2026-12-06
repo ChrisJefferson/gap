@@ -3928,8 +3928,9 @@ InstallGlobalFunction( TzSubstituteCyclicJoins, function ( T )
                 gen2 := gens[num2];
                 if printlevel = 1 then  TzOptions(T).printLevel := 2;  fi;
                 TzEliminate( T, gens[num1] );
-                num2 := Position( gens, gen2 );
-                TzEliminate( T, gens[num2] );
+                if gen2 in gens then
+                    TzEliminate( T, gen2 );
+                fi;
                 TzOptions(T).printLevel := printlevel;
                 numgens := tietze[TZ_NUMGENS];
                 numrels := tietze[TZ_NUMRELS];
