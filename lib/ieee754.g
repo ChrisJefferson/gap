@@ -146,7 +146,7 @@ BindGlobal("IEEE754FLOAT", rec(
 
 SetFilterObj(IEEE754FloatsFamily, IsUFDFamily);
 SetZero(IEEE754FloatsFamily, NewFloat(IsIEEE754FloatRep,0));
-SetOne(IEEE754FloatsFamily, NewFloat(IsIEEE754FloatRep,0));
+SetOne(IEEE754FloatsFamily, NewFloat(IsIEEE754FloatRep,1));
 
 InstallMethod( PrecisionFloat, "for macfloats", [ IsIEEE754FloatRep ], x->IEEE754FLOAT.constants.MANT_DIG );
 
