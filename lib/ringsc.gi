@@ -777,62 +777,43 @@ BindGlobal("SCRingDecompositionStandardGens",function(s,e)
   return c;
 end);
 
+BindGlobal("SCRingSizeAndCharacteristic",function(r)
+  local moduli, size, exponent, row, order, i;
+  moduli:=ElementsFamily(FamilyObj(r))!.moduli;
+  size:=1;
+  exponent:=1;
+  for row in StandardGeneratorsSubringSCRing(r)[1] do
+    order:=1;
+    for i in [1..Length(row)] do
+      if row[i]<>0 then
+        if moduli[i]=0 then return [infinity,0]; fi;
+        order:=LcmInt(order,moduli[i]/GcdInt(moduli[i],row[i]));
+      fi;
+    od;
+    size:=size*order;
+    exponent:=LcmInt(exponent,order);
+  od;
+  return [size,exponent];
+end);
+
 InstallMethod(Characteristic,
   "for sc rings and their subrings",
   [IsSubringSCRing and HasGeneratorsOfRing],
-function(R)
-  local fam, s, moduli, ind, ords, o, i;
-  fam:=ElementsFamily(FamilyObj(R));
-  s:=StandardGeneratorsSubringSCRing(R);
-
-  # are there generators of infinite order?
-  moduli:=fam!.moduli;
-  ind:=Filtered([1..Length(moduli)],i->moduli[i]=0);
-  if ForAny(s,i->ForAny(ind,x->i[x]<>0)) then
-    SetSize(R,infinity);
-    return 0;
-  fi;
-
-  # get additive order for each generator
-  ords:=[];
-  for i in s[1] do
-    ind:=Filtered([1..Length(moduli)],x->i[x]<>0);
-    o:=Lcm(List(ind,x->moduli[x]/Gcd(moduli[x],i[x])));
-    Add(ords,o);
-  od;
-  SetSize(R,Product(ords));
-  return Lcm(ords);
+function(r)
+  local values;
+  values:=SCRingSizeAndCharacteristic(r);
+  SetSize(r,values[1]);
+  return values[2];
 end);
 
 InstallMethod(Size,
   "for sc rings and their subrings",
   [IsSubringSCRing and HasGeneratorsOfRing],
-function(R)
-  local fam, s, moduli, ind, ords, o, i;
-  fam:=ElementsFamily(FamilyObj(R));
-  s:=StandardGeneratorsSubringSCRing(R);
-
-  # are there generators of infinite order?
-  moduli:=fam!.moduli;
-  ind:=Filtered([1..Length(moduli)],i->moduli[i]=0);
-  if ForAny(s,i->ForAny(ind,x->i[x]<>0)) then
-    SetCharacteristic(R,0);
-    return infinity;
-  fi;
-
-  # get additive order for each generator
-  ords:=[];
-  for i in s[1] do
-    ind:=Filtered([1..Length(moduli)],x->i[x]<>0);
-    o:=Lcm(List(ind,x->moduli[x]/Gcd(moduli[x],i[x])));
-    Add(ords,o);
-  od;
-  if Length(ords)=0 then
-    ords:=[1];
-  else
-    SetCharacteristic(R,Lcm(ords));
-  fi;
-  return Product(ords);
+function(r)
+  local values;
+  values:=SCRingSizeAndCharacteristic(r);
+  SetCharacteristic(r,values[2]);
+  return values[1];
 end);
 
 InstallMethod(\in,"SC Rings",IsElmsColls,
