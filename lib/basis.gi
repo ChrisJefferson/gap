@@ -1406,6 +1406,14 @@ InstallMethod( Coefficients,
     fi;
     end );
 
+InstallOtherMethod( Coefficients,
+    "for empty basis and empty list",
+    [ IsBasis and IsEmpty, IsList and IsEmpty ], SUM_FLAGS,
+    function( B, v )
+    if v = Zero(UnderlyingLeftModule(B)) then return []; fi;
+    return fail;
+    end );
+
 InstallMethod( LinearCombination,
     "for empty basis and empty list",
     [ IsBasis and IsEmpty, IsList and IsEmpty ], SUM_FLAGS,
