@@ -3433,11 +3433,15 @@ gap> LargestImageOfMovedPoint(PartialPerm([2,3,4],[1,3,2]));
 
 # PartialPermOp/NC
 gap> f := Transformation([9, 10, 4, 2, 10, 5, 9, 10, 9, 6]);;
+gap> ImageListOfPartialPerm(PartialPermOp((1,2), [2,3,1]));
+[ 3, 2, 1 ]
+gap> PartialPermOpNC((1,2), [2,3,1]) = PartialPerm([3,2,1]);
+true
 gap> PartialPermOp(f, [6 .. 8], OnPoints);
 [1,4][2,5][3,6]
 gap> f := Transformation([9, 10, 4, 2, 10, 5, 9, 10, 9, 6]);;
 gap> PartialPermOp(f, [8, 6, 7], OnPoints);
-[1,5][2,6][3,4]
+[1,6][2,4][3,5]
 gap> PartialPermOp(f, [8, 6, 7, 6], OnPoints);
 fail
 gap> PartialPermOp(f, [7, 9], OnPoints);
@@ -3460,7 +3464,7 @@ gap> PartialPermOpNC(f, [6 .. 8], OnPoints);
 [1,4][2,5][3,6]
 gap> f := Transformation([9, 10, 4, 2, 10, 5, 9, 10, 9, 6]);;
 gap> PartialPermOpNC(f, [8, 6, 7], OnPoints);
-[1,5][2,6][3,4]
+[1,6][2,4][3,5]
 gap> PartialPermOpNC(f, [10, 11, 12], OnPoints);
 [1,4](2)(3)
 gap> PartialPermOpNC(f, [10, 11, 12]);

@@ -328,7 +328,7 @@ function(f, D, act)
   out := PartialPerm([1 .. Length(D)], out);
 
   if not IsOne(perm) then
-    out := out ^ perm;
+    out := out ^ (perm ^ -1);
   fi;
 
   return out;
@@ -387,7 +387,7 @@ function(f, D, act)
   out := PartialPermNC([1 .. Length(D)], out);
 
   if not IsOne(perm) then
-    out := out ^ perm;
+    out := out ^ (perm ^ -1);
   fi;
 
   return out;
