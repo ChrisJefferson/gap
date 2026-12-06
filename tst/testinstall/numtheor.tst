@@ -14,6 +14,9 @@ gap> PrimitiveRootMod( 4, 3 );
 fail
 
 # RootMod, RootsMod
+gap> List([1,5,8], m -> [RootMod(-2,1,m), RootsMod(-2,1,m)]);
+[ [ 0, [ 0 ] ], [ 3, [ 3 ] ], [ 6, [ 6 ] ] ]
+
 #
 # Check issue #758: do not force full factorization for RootMod.
 # It suffices to factor into strong Fermat primes.

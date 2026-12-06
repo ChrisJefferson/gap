@@ -585,6 +585,8 @@ InstallGlobalFunction( RootMod, function ( arg )
     if m <= 0  then Error("<m> must be positive");  fi;
     n := n mod m;
 
+    if k = 1 then return n; fi;
+
     if not IsPrime(k) then
       # try over factors of k
       f:=Factors(k);
@@ -842,6 +844,8 @@ InstallGlobalFunction( RootsMod, function ( arg )
     # check the arguments and reduce $n$ into the range $0..m-1$
     if m <= 0  then Error("<m> must be positive");  fi;
     n := n mod m;
+
+    if k = 1 then return [ n ]; fi;
 
     if not IsPrime(k) then
       # try over factors of k
