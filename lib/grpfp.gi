@@ -5832,7 +5832,7 @@ BindGlobal( "IndependentGeneratorsOfMaximalAbelianQuotientOfFpGroup", function( 
   if Size( gens ) = 0 then return []; fi;
   matrix := List( RelatorsOfFpGroup( G ), rel ->
     List( gens, gen -> ExponentSumWord( rel, gen ) ) );
-  if Size( matrix ) = 0 then return gens; fi;
+  if Size( matrix ) = 0 then return GeneratorsOfGroup(G); fi;
   snf := NormalFormIntMat( matrix, 1+8+16 );
 
   base := [];
