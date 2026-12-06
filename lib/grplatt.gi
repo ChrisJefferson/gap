@@ -3121,8 +3121,8 @@ local act,offset,G,lim,cond,dosub,all,m,i,j,new,old,t,sma;
     for j in Set(List(new,Size)) do
       t:=Filtered(new,x->Size(x)=j);
 
-      # no need to test conjugacy on top level
-      if Length(t)>1 and i>1 then
+      # The first layer already has representatives up to conjugacy in G.
+      if Length(t)>1 and (i>1 or not IsIdenticalObj(act,G)) then
         t:=SubgroupsOrbitsAndNormalizers(act,t,false);
         t:=List(t,x->x.representative);
       fi;
