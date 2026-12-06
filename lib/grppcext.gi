@@ -613,7 +613,7 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
     fi;
 
     if direct then
-      gens:=GeneratorsOfGroup(G);
+      if IsPcgs(Ggens) then gens:=Ggens; else gens:=GeneratorsOfGroup(G); fi;
       triso:=NiceMonomorphism(A:autactbase:=fail);
       if not IsPermGroup(Image(triso)) then
         triso:=IsomorphismPermGroup(A:autactbase:=fail);
