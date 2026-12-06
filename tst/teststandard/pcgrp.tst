@@ -15,16 +15,19 @@ gap> for q in [3,257,65537] do
 >      if CanonicalPcElement(tail,p[1]*p[2]) <> p[1] then Error(q); fi;
 >    od;
 
+# Composite relative orders
 gap> for x in [CyclicGroup(4).1,(1,2,3,4)] do
 >      p:=PcgsByPcSequence(FamilyObj(x),[x]);;
 >      Assert(0, RelativeOrders(p)=[4] and ExponentsOfPcElement(p,x^3)=[3]);
 >    od;
 
+# One cyclic factor of order four
 gap> x:=CyclicGroup(IsFpGroup,4).1;;
 gap> p:=PcgsByPcSequence(FamilyObj(x),[x]);;
 gap> IsPcgsElementaryAbelianSeries(p);
 false
 
+# Chief and central series predicates
 gap> p:=Pcgs(CyclicGroup(4));;
 gap> [IsPcgsChiefSeries(p),IsPcgsCentralSeries(p),IsPcgsPCentralSeriesPGroup(p)];
 [ true, true, true ]
@@ -32,6 +35,7 @@ gap> p:=Pcgs(CyclicGroup(6));;
 gap> [IsPcgsCentralSeries(p),IsPcgsPCentralSeriesPGroup(p)];
 [ true, false ]
 
+# Chief series of elementary abelian groups
 gap> p:=SpecialPcgs(ElementaryAbelianGroup(4));;
 gap> List(ChiefNormalSeriesByPcgs(p),Size);
 [ 4, 2, 1 ]
@@ -40,10 +44,12 @@ gap> p:=BoundedRefinementEANormalSeries(p,LGFirst(p),4)[1];;
 gap> List(ChiefNormalSeriesByPcgs(p),Size);
 [ 8, 4, 2, 1 ]
 
+# Chief series of the trivial group
 gap> g:=CyclicGroup(1);;
 gap> List(ChiefNormalSeriesByPcgs(PcgsChiefSeries(g)),Size);
 [ 1 ]
 
+# Central series of the trivial group
 gap> g:=CyclicGroup(1);;
 gap> List(CentralNormalSeriesByPcgs(PcgsCentralSeries(g)),Size);
 [ 1 ]
