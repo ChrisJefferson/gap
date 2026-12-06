@@ -213,6 +213,10 @@ InstallGlobalFunction(SetInducedPcgs,function(home,G,pcgs)
     SetHomePcgs(G,home);
   fi;
   if IsIdenticalObj(ParentPcgs(pcgs),home) then
+     if not IsInducedPcgs(pcgs) then
+        SetGroupOfPcgs(pcgs,G);
+        pcgs := InducedPcgsByPcSequenceNC(home,AsList(pcgs),[1..Length(pcgs)]);
+     fi;
      Append (ComputedInducedPcgses(G), [home, pcgs]);
      if IsIdenticalObj(HomePcgs(G),home) then
         SetInducedPcgsWrtHomePcgs(G,pcgs);
