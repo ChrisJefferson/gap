@@ -422,7 +422,8 @@ InstallOtherMethod(One,
 BindGlobal("MagmaCongruencePartition",
     function(cong,partialcond)
 
-        local C,         #Initial branches (given pairs)
+        local pairs, left, right,
+              C,         #Initial branches (given pairs)
               forest,    #Forest in which each tree is a block
               i,p,g,j,   #index variables
               r1,r2,     #roots of possible blocks to merge
@@ -443,10 +444,19 @@ BindGlobal("MagmaCongruencePartition",
             return false;
         end;
 
-        ## check that we know the generators ....
-        ##
-        if not HasGeneratingPairsOfMagmaCongruence(cong) then
-            Error("MagmaCongruencePartition requires GeneratingPairsOfMagmaCongruence");
+        if HasEquivalenceRelationPartition(cong) then return; fi;
+        left := HasGeneratingPairsOfLeftMagmaCongruence(cong);
+        right := HasGeneratingPairsOfRightMagmaCongruence(cong);
+        if HasGeneratingPairsOfMagmaCongruence(cong) then
+            pairs := GeneratingPairsOfMagmaCongruence(cong);
+            left := true;
+            right := true;
+        elif left then
+            pairs := GeneratingPairsOfLeftMagmaCongruence(cong);
+        elif right then
+            pairs := GeneratingPairsOfRightMagmaCongruence(cong);
+        else
+            Error("MagmaCongruencePartition requires generating pairs");
         fi;
 
         if not ((HasGeneratorsOfMagma(Source(cong)) or
@@ -455,19 +465,13 @@ BindGlobal("MagmaCongruencePartition",
             Error("MagmaCongruencePartition requires generators for underlying semigroup or list of all elements");
         fi;
 
-        ## does the partition already exist if so return done deal
-        ##
-        if HasEquivalenceRelationPartition(cong) then
-            return;
-        fi;
-
         ## check to see if we are to generate the trivial relation
         ##
         ## Filter all pairs of the form (a,a).
         ##   if this filtered set is empty return the diagonal
         ##   equivalence
         ##
-        C := List(Filtered(GeneratingPairsOfMagmaCongruence(cong),
+        C := List(Filtered(pairs,
                  x->not x[1]=x[2]), ShallowCopy);
 
         if IsEmpty(C) then
@@ -539,7 +543,7 @@ BindGlobal("MagmaCongruencePartition",
                 p1 := Length(forest)+1;
                 p2 := Length(forest)+1;
 
-                if IsRightMagmaCongruence(cong) then
+                if right then
                     ##
                     ## Search the forest to see if each right translation
                     ##     is in one of the blocks (trees) in the forest
@@ -610,7 +614,7 @@ BindGlobal("MagmaCongruencePartition",
 
                 fi;
 
-                if IsLeftMagmaCongruence(cong) then
+                if left then
 
                     ##
                     ## Complete the left translations in an exact
