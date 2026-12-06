@@ -53,6 +53,8 @@ gap> Rat("1.2/2");
 3/5
 gap> Rat("2.4/1.2");
 2
+gap> List(["", ".", "/2", "2/", "2/-", "1/0.0", "0/2", "-.5/2."], Rat);
+[ fail, fail, fail, fail, fail, fail, 0, -1/4 ]
 
 # division by zero
 gap> 0/0;

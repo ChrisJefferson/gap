@@ -363,19 +363,17 @@ InstallOtherMethod( Rat,
     0,
 
 function( string )
-    local   z,  m,  i,  s,  n,  p,  d;
+    local   z,  m,  i,  s,  n,  p,  d,  hasDigit;
 
     z := 0;
     m := 1;
     p := 1;
     d := false;
+    hasDigit := false;
     for i  in [ 1 .. Length(string) ]  do
         if i = p and string[i] = '-'  then
             m := -1;
-            if Length(string) = 1 then
-                return fail;
-            fi;
-        elif string[i] = '/' and IsBound(n)  then
+        elif string[i] = '/' and (IsBound(n) or not hasDigit)  then
             return fail;
         elif string[i] = '/' and not IsBound(n)  then
             if IsRat(d)  then
@@ -385,6 +383,7 @@ function( string )
             n := m * z;
             m := 1;
             p := i+1;
+            hasDigit := false;
             z := 0;
         elif string[i] = '.' and IsRat(d)  then
             return fail;
@@ -393,6 +392,7 @@ function( string )
         else
             s := Position( CHARS_DIGITS, string[i] );
             if s <> fail  then
+                hasDigit := true;
                 z := 10 * z + (s-1);
             else
                 return fail;
@@ -402,6 +402,9 @@ function( string )
             fi;
         fi;
     od;
+    if not hasDigit or (IsBound(n) and z = 0) then
+        return fail;
+    fi;
     if IsRat(d)  then
         z := d * z;
     fi;

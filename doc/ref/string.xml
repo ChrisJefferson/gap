@@ -644,11 +644,10 @@ gap> Int("");
 <Description>
 <Index Subkey="strings">evaluation</Index>
 returns a rational as represented by the string <A>str</A>.
-The argument string may optionally start with the sign character
-<C>-</C>, followed by either a sequence of decimal digits or by two
-sequences of decimal digits that are separated by one of the characters
-<C>/</C> or <C>.</C>, where the latter stands for a decimal dot.
-For any other input <K>fail</K> is returned.
+Each operand is a sequence of decimal digits with an optional leading
+minus sign and at most one decimal dot. A slash separates the numerator
+from an optional nonzero denominator. Each operand must contain at least
+one digit. For any other input <K>fail</K> is returned.
 <P/>
 <Example><![CDATA[
 gap> Rat("123/45");
