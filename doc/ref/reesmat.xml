@@ -186,8 +186,7 @@ gap> mat := [[(), 0, 0],
 >            [0, 0, ()]];;
 gap> R := ReesZeroMatrixSemigroup(Group((1,2,4,5,6)), mat);
 <Rees 0-matrix semigroup 3x3 over Group([ (1,2,4,5,6) ])>
-gap> U := ReesZeroMatrixSubsemigroup(R, [1, 2], Group(()), [2, 3]);
-<subsemigroup of 3x3 Rees 0-matrix semigroup with 4 generators>
+gap> U := ReesZeroMatrixSubsemigroup(R, [1, 2], Group(()), [2, 3]);;
 gap> IsZeroSimpleSemigroup(U);
 false
 gap> U := ReesZeroMatrixSubsemigroup(R, [2, 3], Group(()), [2, 3]);

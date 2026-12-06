@@ -1144,7 +1144,7 @@ DeclareAttributeSuppCT( "OrdinaryCharacterTable", IsGroup, [] );
 ##  gap> List( tables, ChiefLength );
 ##  [ 1, 3, 1, 2 ]
 ##  gap> List( tables, CommutatorLength );
-##  [ 1, 1, 1, 1 ]
+##  [ 0, 1, 1, 1 ]
 ##  gap> List( tables, Exponent );
 ##  [ 3, 12, 30, 60 ]
 ##  gap> List( tables, IsAbelian );

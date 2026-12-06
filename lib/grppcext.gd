@@ -225,8 +225,8 @@ DeclareOperation( "Extensions", [ CanEasilyComputePcgs, IsObject ] );
 ##  gap> B := GL( 1, 2 );;
 ##  gap> D := DirectProduct( A, B );; Size(D);
 ##  6
-##  gap> P := CompatiblePairs( G, M, D );
-##  <group of size 6 with 2 generators>
+##  gap> P := CompatiblePairs( G, M, D );; Size(P);
+##  6
 ##  gap> ExtensionRepresentatives( G, M, P );
 ##  [ <pc group of size 8 with 3 generators>,
 ##    <pc group of size 8 with 3 generators>,
