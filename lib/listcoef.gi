@@ -825,6 +825,7 @@ function( l1, n1, l2, n2 )
     od;
 
     rem := l1{[1..n1]};
+    if n1 < n2 then return [[],rem]; fi;
     quot := ListWithIdenticalEntries(n1-n2+1,zero);
     # reduce coeffs
     while n1 >= n2  do
