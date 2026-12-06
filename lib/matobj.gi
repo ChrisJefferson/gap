@@ -1221,13 +1221,13 @@ InstallMethod( \*,
     "for matrix object and scalar",
     [ IsMatrixObj, IsScalar ],
     -SUM_FLAGS,
-    { M, s } -> Matrix( Unpack( M ) * s, M ) );
+    { M, s } -> Matrix( Unpack( M ) * s, NrCols(M), M ) );
 
 InstallMethod( \*,
     "for scalar and matrix object",
     [ IsScalar, IsMatrixObj ],
     -SUM_FLAGS,
-    { s, M } -> Matrix( s * Unpack( M ), M ) );
+    { s, M } -> Matrix( s * Unpack( M ), NrCols(M), M ) );
 
 InstallMethod( \*,
     "for (non-matrix) matrix object and matrix",
@@ -1253,7 +1253,7 @@ InstallMethod( \/,
     "for matrix object and scalar",
     [ IsMatrixObj, IsScalar ],
     -SUM_FLAGS,
-    { M, s } -> Matrix( Unpack( M ) / s, M ) );
+    { M, s } -> Matrix( Unpack( M ) / s, NrCols(M), M ) );
 
 #T no default methods should be needed for M^n, n an integer!
 
