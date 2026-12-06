@@ -523,4 +523,12 @@ gap> GF(8);; g2:= GF(4);;  IsIdenticalObj( g1, g2 );
 true
 
 #
+gap> List([2,3,4], q -> RingWithOne([Zero(GF(q))]) = GF(Characteristic(GF(q))));
+[ true, true, true ]
+gap> AlgebraWithOne(GF(4), [Zero(GF(4))]) = GF(4);
+true
+gap> Size(Ring([Zero(GF(4))]));
+1
+
+#
 gap> STOP_TEST("ffe.tst");

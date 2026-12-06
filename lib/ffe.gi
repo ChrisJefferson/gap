@@ -1078,7 +1078,7 @@ InstallMethod( RingByGenerators,
 InstallMethod( RingWithOneByGenerators,
     "for a collection of FFE",
     [ IsFFECollection ],
-    RingFromFFE );
+    gens -> GF(Characteristic(gens), DegreeFFE(gens)) );
 
 InstallMethod( DefaultRingByGenerators,
     "for a collection of FFE",
@@ -1105,7 +1105,7 @@ InstallMethod( FLMLORWithOneByGenerators,
     "for a field, and a collection of FFE",
     IsIdenticalObj,
     [ IsField and IsFFECollection, IsFFECollection ], 0,
-    FLMLORFromFFE );
+    {F, elms} -> GF(Characteristic(F), Lcm(DegreeFFE(elms), DegreeOverPrimeField(F))) );
 
 
 #############################################################################
