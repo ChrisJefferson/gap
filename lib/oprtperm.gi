@@ -829,7 +829,7 @@ local   blocks,   # block system of <G>, result
         rep[pnt] := 0;
       od;
       for pnt  in block  do
-        rep[pnt] := 1;
+        rep[pnt] := block[1];
       od;
 
       # compute the block system with an orbit algorithm
