@@ -3468,7 +3468,11 @@ function( hom, elm )
   elm:=V{elm}; # the corresponding vectors
   elm:=ImmutableMatrix(f, Matrix( filt, R, elm ));
 
-  return hom!.linActInverse*elm;
+  elm:= hom!.linActInverse*elm;
+  if IsMatrixObj( Grep ) and not IsIdenticalObj( R, f ) then
+    elm:= Immutable( Matrix( Unpack( elm ), Grep ) );
+  fi;
+  return elm;
 end );
 
 InstallMethod( PreImagesRepresentative,"IsLinearActionHomomorphism",
