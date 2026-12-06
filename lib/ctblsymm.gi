@@ -156,6 +156,10 @@ InstallGlobalFunction( MatCharsWreathSymmetric, function( tbl, n)
           i, j, k, m, r, s, t, pm, res, col, scheme, np, charCol, hooks,
           pts, partitions;
 
+    if n = 0 then
+       return [ [ 1 ] ];
+    fi;
+
     r:= NrConjugacyClasses( tbl );
     tbl_irreducibles:= List( Irr( tbl ), ValuesOfClassFunction );
 
