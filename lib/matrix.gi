@@ -1333,12 +1333,12 @@ InstallMethod( IsOne,
 ##
 InstallMethod( BaseMatDestructive,
     "generic method for matrices",
-    [ IsMatrix and IsMutable ],
+    [ IsMatrixOrMatrixObj and IsMutable ],
     mat -> SemiEchelonMatDestructive( mat ).vectors );
 
 InstallMethod( BaseMat,
     "generic method for matrices",
-    [ IsMatrix ],
+    [ IsMatrixOrMatrixObj ],
     mat -> BaseMatDestructive( MutableCopyMatrix( mat ) ) );
 
 
