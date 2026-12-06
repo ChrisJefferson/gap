@@ -1887,7 +1887,7 @@ InstallOtherMethod( IsMatchingSublist,
     "empty list,sub,pos",
     [IsEmpty,IsList,IS_INT],
     function(list,sub,first )
-    return not IsEmpty(sub);
+    return IsEmpty(sub);
     end);
 
 InstallOtherMethod( IsMatchingSublist,
