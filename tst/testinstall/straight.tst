@@ -102,5 +102,11 @@ gap> prg:= StraightLineProgram( [ [ 1, 1 ], [ [ 3, -1 ], [ 3, 0 ], [ 3, 2 ] ] ],
 gap> List( [ 1 .. 3 ], i -> ResultOfStraightLineProgram( RestrictOutputsOfSLP( prg, i ), gens ) );
 [ x^-1, <identity ...>, x^2 ]
 
+# Empty output tuples also work in restricted and composed programs.
+gap> ResultOfStraightLineProgram( RestrictOutputsOfSLP( prg0, [] ), gens );
+[  ]
+gap> ResultOfStraightLineProgram( NewCompositionOfStraightLinePrograms( prg0, prg3 ), gens );
+[  ]
+
 #
 gap> STOP_TEST( "straight.tst" );

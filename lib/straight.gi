@@ -2204,7 +2204,7 @@ InstallGlobalFunction( SLPChangesSlots,
     biggest := nrinps;
     for i in [1..Length(l)] do
         line := l[i];
-        if IsInt(line[1]) then   # the first case
+        if not IsEmpty(line) and IsInt(line[1]) then   # the first case
             biggest := biggest + 1;
             Add(changes,biggest);
         elif Length(line) = 2 and IsInt(line[2]) then
@@ -2698,7 +2698,7 @@ function(s,l,lsu,inputs,tabuslots)
 
   for i in [1..Length(li)] do
       line := li[i];
-      if IsInt(line[1]) then   # a line without a writing position
+      if not IsEmpty(line) and IsInt(line[1]) then   # a line without a writing position
           newline := TranslateAssocWord(line);
           oldwrite := max+1;
           max := max + 1;
