@@ -1513,7 +1513,7 @@ InstallMethod( PCentralSeriesOp,"for permgrp", true, [ IsPermGroup, IsPosInt ], 
 function( G, p )
     local  pcgs;
 
-  if Length(Factors(Size(G)))>1 then
+  if Size(G) <> p then
     TryNextMethod();
   fi;
   pcgs:=PcgsPCentralSeriesPGroup(G);
