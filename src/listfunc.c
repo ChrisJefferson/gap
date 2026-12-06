@@ -968,6 +968,12 @@ static Obj FuncOnPairs(Obj self, Obj pair, Obj elm)
 }
 
 
+// A partial permutation acts on other partial permutations by conjugation.
+static BOOL IsTupleOfPartialPerms(Obj tuple)
+{
+    return IS_PPERM(ELM_LIST(tuple, 1)) && IS_HOMOG_LIST(tuple);
+}
+
 /****************************************************************************
 **
 *F  FuncOnTuples( <self>, <tuple>, <elm> )  . . operation on tuples of points
@@ -1008,7 +1014,7 @@ static Obj FuncOnTuples(Obj self, Obj tuple, Obj elm)
     }
 
     // special case for partial perms
-    if (IS_PPERM(elm)) {
+    if (IS_PPERM(elm) && !IsTupleOfPartialPerms(tuple)) {
         return OnTuplesPPerm( tuple, elm );
     }
 
@@ -1068,7 +1074,7 @@ static Obj FuncOnSets(Obj self, Obj set, Obj elm)
     }
 
     // special case for partial perms
-    if (IS_PPERM(elm)){
+    if (IS_PPERM(elm) && !IsTupleOfPartialPerms(set)) {
       return OnSetsPPerm( set, elm);
     }
 
