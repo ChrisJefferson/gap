@@ -1866,7 +1866,6 @@ InstallOtherMethod( PositionSublist,
 ##
 InstallMethod( IsMatchingSublist,
     "list,sub,pos",
-    IsFamFamX,
     [IsList,IsList,IS_INT],
     function( list,sub,first )
     local last;
