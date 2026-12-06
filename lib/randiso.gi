@@ -519,7 +519,7 @@ InstallGlobalFunction( RandomIsomorphismTest, function( list, n )
     local codes, conds, code, found, i, j, k, l, rem, c;
 
     # catch trivial case
-    if Length( list ) = 1 or Length( list ) = 0 then return list; fi;
+    if n = 0 or Length( list ) <= 1 then return list; fi;
 
     # unpack
     for i in [1..Length(list)] do
