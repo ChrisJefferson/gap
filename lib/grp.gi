@@ -1494,6 +1494,7 @@ BindGlobal( "DoEASLS", function( S )
 local   N,I,i,last,L;
 
   N:=ElementaryAbelianSeries(S);
+  if N=fail then return fail; fi;
   # remove spurious factors
   L:=[N[1]];
   I:=N[1];
