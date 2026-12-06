@@ -423,13 +423,21 @@ end);
 InstallMethod(IsomorphismTransformationMonoid, "for partial perm semigroup",
 [IsPartialPermSemigroup],
 function(S)
-  local n, T, inv;
+  local n, T, inv, dom, iso;
 
   if not (IsMonoid(S) or One(S) <> fail) then
     ErrorNoReturn("the argument must be a semigroup with a ",
                   "multiplicative neutral element");
     # in the case of partial perm semigroups having a One is the equivalent to
     # having a MultiplicativeNeutralElement
+  fi;
+
+  # Gaps in the identity's domain map to the sink. Adjoining the ambient
+  # identity directly would then enlarge the image by one element.
+  dom := DomainOfPartialPerm(MultiplicativeNeutralElement(S));
+  if dom <> [1 .. Length(dom)] then
+    iso := IsomorphismTransformationSemigroup(S);
+    return CompositionMapping(IsomorphismTransformationMonoid(Range(iso)), iso);
   fi;
 
   n := Maximum(DegreeOfPartialPermCollection(S),
