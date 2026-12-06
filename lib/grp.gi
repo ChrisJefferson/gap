@@ -4741,7 +4741,7 @@ InstallGlobalFunction( SmallSimpleGroup,
 
   function ( arg )
 
-    local  order, i, grps,j;
+    local  order, i;
 
     if   not Length(arg) in [1,2] or not ForAll(arg,IsPosInt)
     then Error("usage: SmallSimpleGroup( <order> [, <i> ] )"); fi;
@@ -4762,8 +4762,12 @@ InstallGlobalFunction( SmallSimpleGroup,
     fi;
 
     order:=SimpleGroupsIterator(order,order);
-    for j in [1..i-1] do NextIterator(order);od;
-    return NextIterator(order);
+    while not IsDoneIterator(order) do
+      if i=1 then return NextIterator(order); fi;
+      NextIterator(order);
+      i:=i-1;
+    od;
+    return fail;
 
   end );
 
