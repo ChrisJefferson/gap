@@ -628,7 +628,7 @@ InstallMethod( TwoSidedIdealByGenerators,
     function( A, mats )
     local I;
 
-    I:= Objectify( NewType( FamilyObj( mats ),
+    I:= Objectify( NewType( FamilyObj( A ),
                                 IsFLMLOR
                             and IsGaussianMatrixSpace
                             and IsTrivial
@@ -636,6 +636,7 @@ InstallMethod( TwoSidedIdealByGenerators,
                    rec() );
 
     SetDimension( I, 0 );
+    SetZero( I, Zero( A ) );
     SetLeftActingDomain( I, LeftActingDomain( A ) );
     SetGeneratorsOfTwoSidedIdeal( I, mats );
     SetGeneratorsOfLeftOperatorRing( I, mats );
@@ -723,7 +724,7 @@ InstallMethod( LeftIdealByGenerators,
     function( A, mats )
     local I;
 
-    I:= Objectify( NewType( FamilyObj( mats ),
+    I:= Objectify( NewType( FamilyObj( A ),
                                 IsFLMLOR
                             and IsGaussianMatrixSpace
                             and IsTrivial
@@ -731,6 +732,7 @@ InstallMethod( LeftIdealByGenerators,
                    rec() );
 
     SetDimension( I, 0 );
+    SetZero( I, Zero( A ) );
     SetLeftActingDomain( I, LeftActingDomain( A ) );
     SetGeneratorsOfLeftIdeal( I, mats );
     SetGeneratorsOfLeftOperatorRing( I, mats );
@@ -817,7 +819,7 @@ InstallMethod( RightIdealByGenerators,
     function( A, mats )
     local I;
 
-    I:= Objectify( NewType( FamilyObj( mats ),
+    I:= Objectify( NewType( FamilyObj( A ),
                                 IsFLMLOR
                             and IsGaussianMatrixSpace
                             and IsTrivial
@@ -825,6 +827,7 @@ InstallMethod( RightIdealByGenerators,
                    rec() );
 
     SetDimension( I, 0 );
+    SetZero( I, Zero( A ) );
     SetLeftActingDomain( I, LeftActingDomain( A ) );
     SetGeneratorsOfRightIdeal( I, mats );
     SetGeneratorsOfLeftOperatorRing( I, mats );

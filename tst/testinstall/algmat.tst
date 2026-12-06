@@ -285,4 +285,9 @@ true
 # missing: natural modules, abstract expressions, field multiplicity
 
 #############################################################################
+# The zero ideal has the same matrix size and family as its ambient algebra.
+gap> ForAll(List([1, 2], n -> FullMatrixAlgebra(GF(2), n)), A ->
+>      ForAll([LeftIdealByGenerators, RightIdealByGenerators,
+>          TwoSidedIdealByGenerators], op -> AsList(op(A, [])) = [Zero(A)]));
+true
 gap> STOP_TEST("algmat.tst");
