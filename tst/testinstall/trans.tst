@@ -707,6 +707,9 @@ gap> HASH_FUNC_FOR_TRANS(x, 101);;
 
 # Test IsInjectiveListTrans
 gap> f := Transformation([9, 3, 2, 3, 1, 8, 2, 7, 8, 3, 12, 10]);;
+gap> List([Transformation([2,1]), [2,1], ID_TRANS4],
+>         f -> IsInjectiveListTrans([2^27,1,2^27], f));
+[ false, false, false ]
 gap> IsInjectiveListTrans([1, 2, 3, 6, 5], f);
 true
 gap> IsInjectiveListTrans([1 .. 5], f);     
