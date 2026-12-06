@@ -2139,6 +2139,13 @@ InstallMethod( PrintObj,
 
     local   eu,  k,  i;
 
+    if FamilyObj(u)!.rank = 0 then
+        eu := ExtRepOfObj(ConvertToNormalFormMonomialElement(u));
+        if not IsZero(eu[2]) then
+            Print(eu[2]);
+            return;
+        fi;
+    fi;
     eu:= u![1];
 
     if eu[1] = [] then
@@ -2196,7 +2203,7 @@ InstallMethod( ConvertToNormalFormMonomialElement,
     tensors:= [ ];
     cfts:= [ ];
     for i in [1,3..Length(eu)-1] do
-        if eu[i] <> [ ] then #i.e., if it is not the zero tensor
+        if not IsZero(eu[i+1]) then
             Add( tensors, eu[i] );
             Add( cfts, eu[i+1] );
         fi;
@@ -2474,6 +2481,13 @@ InstallMethod( PrintObj,
 
     local   eu,  k,  i;
 
+    if FamilyObj(u)!.rank = 0 then
+        eu := ExtRepOfObj(ConvertToNormalFormMonomialElement(u));
+        if not IsZero(eu[2]) then
+            Print(eu[2]);
+            return;
+        fi;
+    fi;
     eu:= u![1];
 
     if eu[1] = [] then
@@ -2530,7 +2544,7 @@ InstallMethod( ConvertToNormalFormMonomialElement,
     tensors:= [ ];
     cfts:= [ ];
     for i in [1,3..Length(eu)-1] do
-        if eu[i] <> [ ] then #i.e., if it is not the zero tensor
+        if not IsZero(eu[i+1]) then
             Add( tensors, eu[i] );
             Add( cfts, eu[i+1] );
         fi;
