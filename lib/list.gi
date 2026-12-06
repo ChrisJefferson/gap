@@ -1778,6 +1778,15 @@ InstallMethod( PositionSublist,
 
   n:=Length(list);
   m:=Length(sub);
+  if m > 1 and (not IsDenseList(sub) or not IsDenseList(list)) then
+    # The last position of a nonempty pattern is always bound.
+    i:=Position(list,sub[m],start+m-1);
+    while i<>fail do
+      if IsMatchingSublist(list,sub,i-m+1) then return i-m+1; fi;
+      i:=Position(list,sub[m],i);
+    od;
+    return fail;
+  fi;
   start:=Position(list, sub[1], start);
 
   # trivial case
