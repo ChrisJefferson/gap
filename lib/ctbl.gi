@@ -6735,10 +6735,14 @@ InstallGlobalFunction( CharacterTableOfNormalSubgroup,
       Error( "<tbl> must be an ordinary character table" );
     fi;
 
+    if not 1 in classes then return fail; fi;
+    if classes[1] <> 1 then
+      classes:= Concatenation([1],Filtered(classes,i->i<>1));
+    fi;
     sizesclasses:= SizesConjugacyClasses( tbl ){ classes };
     size:= Sum( sizesclasses );
 
-    if Size( tbl ) mod size <> 0 then
+    if Size( tbl ) mod size <> 0 or ClassPositionsOfNormalClosure(tbl,classes) <> Set(classes) then
       # <classes> does not form a normal subgroup.
       return fail;
     fi;
