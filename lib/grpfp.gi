@@ -2103,9 +2103,7 @@ InstallMethod( ClosureGroup, "subgrp fp: by quotient subgroup",IsCollsElms,
 function( U, elm )
 local Q,V,hom;
   Q:=U!.quot;
-  # transfer elm in factor
-  elm:=UnderlyingElement(elm);
-  elm:=MappedWord(elm,FreeGeneratorsOfWholeGroup(U),GeneratorsOfGroup(Q));
+  elm:=ImageOfWordInDefiningQuotient(U,elm);
   if elm in U!.sub then
     return U; # no new group
   fi;
@@ -2130,6 +2128,7 @@ InstallMethod( ClosureGroup, "subgrp fp: Has coset table",IsCollsElms,
     IsMultiplicativeElementWithInverse ], 0,
 function( U, elm )
 local tab,Q,es,eo,b;
+  if IsOne(UnderlyingElement(elm)) then return U; fi;
   tab:=CosetTableInWholeGroup(U);
   tab:=List(tab{[1,3..Length(tab)-1]},PermList);
   Q:=GroupWithGenerators(tab);
