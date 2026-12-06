@@ -1402,8 +1402,9 @@ end);
 
 # module automorphism group
 BindGlobal("SMTX_ModuleAutomorphisms",function(m)
-  local f, h, hb, hbi, bas, auts, autorder, dim, nb, nbi, r, q, w, Fqr, gl, a, subm, nilbase, homs, i, j, g, k;
+  local f, h, hb, hbi, bas, auts, autorder, dim, nb, nbi, r, q, w, Fqr, gl, a, subm, nilbase, homs, i, j, g, k, scalar, scalars;
   f:=m.field;
+  scalars:=Basis(AsField(PrimeField(f),f));
   h:=MTX.HomogeneousComponents(m);
   # construct basis for each homogeneous component
   hb:=[];
@@ -1469,13 +1470,15 @@ BindGlobal("SMTX_ModuleAutomorphisms",function(m)
     autorder := autorder * a;
     Info(InfoMtxHom,3,"increase by radical",a," ",autorder);
 
-    for j in nilbase do;
-      a:=IdentityMat(m.dimension,f);
-      subm:=IdentityMat(dim,f)+j;
-      a{[1..dim]}{[1..dim]}:=subm;
-      a:=nbi*a*nb;
-      Assert(1,ForAll(m.generators,i->i*a=a*i));
-      Add(auts,a);
+    for j in nilbase do
+      for scalar in scalars do
+        a:=IdentityMat(m.dimension,f);
+        subm:=IdentityMat(dim,f)+scalar*j;
+        a{[1..dim]}{[1..dim]}:=subm;
+        a:=nbi*a*nb;
+        Assert(1,ForAll(m.generators,i->i*a=a*i));
+        Add(auts,a);
+      od;
     od;
 
     # Now the automorphisms that act trivially when restricted to
