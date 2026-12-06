@@ -516,15 +516,13 @@ end );
 #F RandomIsomorphismTest( list, n )
 ##
 InstallGlobalFunction( RandomIsomorphismTest, function( list, n )
-    local codes, conds, code, found, i, j, k, l, rem, c;
+    local groups, codes, conds, code, found, i, j, k, l, rem, c;
 
     # catch trivial case
     if n = 0 or Length( list ) <= 1 then return list; fi;
 
     # unpack
-    for i in [1..Length(list)] do
-        list[i].group := PcGroupCode( list[i].code, list[i].order );
-    od;
+    groups := List(list, r -> PcGroupCode(r.code,r.order));
 
     # set up
     codes := List( list, x -> [x.code] );
@@ -535,7 +533,7 @@ InstallGlobalFunction( RandomIsomorphismTest, function( list, n )
     while Minimum( conds ) <= n and rem > 1 do
         for i in [1..Length(list)] do
             if Length( codes[i] ) > 0 then
-                code := RandomSpecialPcgsCoded( list[i].group );
+                code := RandomSpecialPcgsCoded( groups[i] );
                 if code in codes[i] then
                     conds[i] := conds[i]+1;
                 fi;
@@ -575,11 +573,6 @@ InstallGlobalFunction( RandomIsomorphismTest, function( list, n )
                   x -> Length( codes[ x ] ) > 0 ) }, Length ),
                   " presentations");
         fi;
-    od;
-
-    # cut out information
-    for i in [1..Length(list)] do
-        Unbind( list[i].group );
     od;
 
     # and return
