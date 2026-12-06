@@ -481,7 +481,7 @@ end );
 InstallMethod( Decomposition, "for a matrix of cyclotomics, a vector and a depth",
         [IsMatrix,IsList,IsObject],
         function( A, B, depth_or_nonnegative )
-    local i, intA, intB, newintA, newintB, result, choice, inforec;
+    local i, intA, intB, newintA, newintB, result, choice, inforec, bound;
 
     # Check the input parameters.
     if not ( IsInt( depth_or_nonnegative ) and depth_or_nonnegative >= 0 )
@@ -526,7 +526,7 @@ InstallMethod( Decomposition, "for a matrix of cyclotomics, a vector and a depth
 
     # depth of iteration
     if depth_or_nonnegative = "nonnegative" then
-      if not ForAll( newintA, x -> IsInt( x[1] ) and x[1] >= 0 ) then
+      if not ForAll( A, x -> IsPosInt( x[1] ) ) then
         Error( "option \"nonnegative\" is allowed only if the first column\n",
                "       of <A> consists of positive integers" );
       fi;
@@ -536,9 +536,9 @@ InstallMethod( Decomposition, "for a matrix of cyclotomics, a vector and a depth
       # So if $'<B>[i][1] / Minimum( newintA[1] )' \< \frac{1}{2}(p^c + 1)$
       # we have `depth' at most `c-1'.
 
-      result:= DecompositionInt( newintA, newintB,
-                       LogInt( 2*Int( Maximum( List( B, x->x[1] ) )
-                               / Minimum( List( A, x -> x[1]) ) ), 83 ) + 2 );
+      bound:= Maximum(Concatenation([0],Filtered(List(B,x->x[1]),IsPosInt)));
+      bound:= QuoInt(bound, Minimum(List(A,x->x[1])));
+      result:= DecompositionInt( newintA, newintB, LogInt(Maximum(1,2*bound),83) + 2 );
       for i in [ 1 .. Length( result ) ] do
         if IsList( result[i] ) and Minimum( result[i] ) < 0 then
           result[i]:= fail;
