@@ -58,7 +58,7 @@ local   f,g,i,j,rels,gfam,fam;
 
   fam:=FamilyObj(One(f));
   gfam:=FamilyObj(One(g));
-  gfam!.redorders:=ints;
+  gfam!.redorders:=Immutable(ints);
   SetFpElementNFFunction(gfam,function(x)
     local u,e,i,j,n;
     u:=UnderlyingElement(x);
