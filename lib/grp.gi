@@ -1934,6 +1934,7 @@ function(G,elm)
 local ind, pcgs, primes, pos, p, i, e, f, a, j;
   if not IsBound(G!.indgenpcgs) then
     ind:=IndependentGeneratorsOfAbelianGroup(G);
+    if IsEmpty(ind) and IsOne(elm) then return []; fi;
     pcgs:=[];
     primes:=[];
     pos:=[];
