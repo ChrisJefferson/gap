@@ -218,6 +218,17 @@ function( G )
     return P;
 end);
 
+InstallMethod(PrefrattiniSubgroup, "via a pc group",
+    [IsGroup and IsFinite],
+function(G)
+    local iso;
+    if not IsSolvableGroup(G) then TryNextMethod(); fi;
+    iso := IsomorphismPcGroup(G);
+    return PreImage(iso, PrefrattiniSubgroup(Image(iso)));
+end);
+
+RedispatchOnCondition(PrefrattiniSubgroup, true, [IsGroup], [IsFinite], 0);
+
 #############################################################################
 ##
 #M  IsFinite( <pcgrp> )
