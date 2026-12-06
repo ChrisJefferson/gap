@@ -180,9 +180,13 @@ InstallMethod( Representative,
     "for full matrix module",
     [ IsFreeLeftModule and IsFullMatrixModule ],
     function( M )
-    local random;
-    random:= DimensionOfVectors( M );
-    return NullMat( random[1], random[2], LeftActingDomain( M ) );
+    local dims, zero;
+    dims := DimensionOfVectors(M);
+    zero := NullMat(dims[1], dims[2], LeftActingDomain(M));
+    if IsLieObjectCollection(M) then
+      return LieObject(zero);
+    fi;
+    return zero;
     end );
 
 
