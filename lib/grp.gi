@@ -275,7 +275,7 @@ InstallMethod( IsElementaryAbelian,
         until p>1; # will work, as G is not trivial
 
         # if the order is not a prime <G> is certainly not elementary abelian
-        if not IsPrime( p )  then
+        if p = infinity or not IsPrime( p )  then
             return false;
 
         # otherwise test that all other nontrivial generators have order <p>
