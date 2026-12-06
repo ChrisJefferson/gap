@@ -390,6 +390,12 @@ InstallMethod(Idempotents,"for finite magmas", true,
      return I;
 end);
 
+InstallMethod(SquareRoots, "by enumeration in a finite magma", IsCollsElms,
+    [IsMagma and IsFinite, IsMultiplicativeElement],
+    function(M, x)
+    return Filtered(AsSSortedList(M), r -> r*r = x);
+end);
+
 #############################################################################
 ##
 #F  Magma( <gens> )
