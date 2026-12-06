@@ -724,6 +724,7 @@ local o,pow,a;
   if not IsFinite(R) then
     TryNextMethod();
   fi;
+  if not e in R then return false; fi;
   if IsAssociative(R) and One(R) <> fail then
     # compute powers of e until we reach one or repeat
     o:=One(R);
