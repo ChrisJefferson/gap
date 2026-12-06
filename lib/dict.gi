@@ -795,41 +795,33 @@ end);
 ##
 #M  LookupDictionary(<dict>,<key>)
 ##
-InstallMethod(LookupDictionary,"for hash tables that know their int key",true,
-  [IsHash and IsSparseHashRep and TableHasIntKeyFun,IsObject],0,
-function( hash, key )
-local index,intkey,i;
-  intkey := hash!.intKeyFun(key);
+BindGlobal("HashDictPosition", function(hash, key)
+  local intkey, i, index;
+  if TableHasIntKeyFun(hash) then
+    intkey := hash!.intKeyFun(key);
+  else
+    intkey := SparseIntKey(false, key)(key);
+  fi;
   for i in [0..hash!.ProbingDepth] do
-    index:=HashClashFct(intkey,i,hash!.LengthArray);
-    if hash!.KeyArray[index] = key then
-      #LastHashIndex := index;
-      return hash!.ValueArray[ index ];
-    elif hash!.KeyArray[index] = fail then
+    index := HashClashFct(intkey, i, hash!.LengthArray);
+    if hash!.KeyArray[index] = fail then
       return fail;
+    elif hash!.KeyArray[index] = key then
+      return index;
     fi;
   od;
-  # the entry could not have been added, as we would have found it by now
   return fail;
-end );
+end);
 
-#############################################################################
-##
-#M  LookupDictionary(<dict>,<key>)
-##
-InstallMethod(LookupDictionary,"for hash tables",true,
-  [IsHash and IsSparseHashRep,IsObject],0,
-function( hash, key )
-local index,intkey,i;
-  intkey := SparseIntKey( false,key )(key);
-  for i in [0..hash!.ProbingDepth] do
-    index:=HashClashFct(intkey,i,hash!.LengthArray);
-    if hash!.KeyArray[index] = key then
-        #LastHashIndex := index;
-        return hash!.ValueArray[ index ];
-    elif hash!.KeyArray[index] = fail then
-      return fail;
-    fi;
-  od;
-  Error("hash table in infinite loop");
-end );
+InstallMethod(KnowsDictionary, "for sparse hash tables",
+  [IsHash and IsSparseHashRep, IsObject],
+  {hash, key} -> HashDictPosition(hash, key) <> fail);
+
+InstallMethod(LookupDictionary, "for sparse hash tables",
+  [IsHash and IsSparseHashRep, IsObject],
+function(hash, key)
+  local pos;
+  pos := HashDictPosition(hash, key);
+  if pos = fail then return fail; fi;
+  return hash!.ValueArray[pos];
+end);

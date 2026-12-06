@@ -85,4 +85,9 @@ true
 gap> AddDictionary( dict, 5, 1 );; AddDictionary( dict, 6, 2 );;
 gap> Size( dict );
 2
+gap> dict := SparseHashTable(x -> 0, 8);;
+gap> AddDictionary(dict, 1, fail);; AddDictionary(dict, 2, false);;
+gap> DoubleHashArraySize(dict);;
+gap> List([1..3], x -> [KnowsDictionary(dict,x), LookupDictionary(dict,x)]);
+[ [ true, fail ], [ true, false ], [ false, fail ] ]
 gap> STOP_TEST("dict.tst");
