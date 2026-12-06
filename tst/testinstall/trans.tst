@@ -108,6 +108,8 @@ gap> RANK_TRANS_INT(Transformation([65537], [1]), 10);
 10
 
 # Test RANK_TRANS_LIST
+gap> RankOfTransformation(Transformation([2,2]), [1,2,3,3,5]);
+3
 gap> RANK_TRANS_LIST(Transformation([1, 2, 1]), 2);
 Error, RANK_TRANS_LIST: <list> must be a small list (not the integer 2)
 gap> RANK_TRANS_LIST(Transformation([1, 2, 1]), "a");
