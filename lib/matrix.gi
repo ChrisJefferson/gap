@@ -3409,8 +3409,16 @@ InstallOtherMethod( TriangulizeMat,
     "generic method for mutable matrix obj",
     [ IsMatrixObj and IsMutable ],
 function(mat)
-  TRIANGULIZE_MAT_GENERIC(mat,NrRows(mat),NrCols(mat),
-    ZeroOfBaseDomain(mat));
+  local rows, i, j;
+  if IsRowListMatrix(mat) or IsMatrix(mat) then
+    TRIANGULIZE_MAT_GENERIC(mat,NrRows(mat),NrCols(mat),ZeroOfBaseDomain(mat));
+  else
+    rows := ShallowCopy(RowsOfMatrix(mat));
+    TRIANGULIZE_MAT_GENERIC(rows,NrRows(mat),NrCols(mat),ZeroOfBaseDomain(mat));
+    for i in [1..NrRows(mat)] do
+      for j in [1..NrCols(mat)] do mat[i,j] := rows[i][j]; od;
+    od;
+  fi;
 end);
 
 InstallOtherMethod( TriangulizeMat,
