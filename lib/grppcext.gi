@@ -997,7 +997,6 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
         fi;
       fi;
       tmp:=SubgroupNC(Range(triso),genimgs);
-      SetIsGroupOfAutomorphismsFiniteGroup(tmp,true);
       SetSize(tmp,l);
       # cache the faithful permutation representation in case we need it
       # later
