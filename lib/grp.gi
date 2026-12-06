@@ -444,7 +444,9 @@ local p, hom, reps, as, a, b, ap, bp, ab, ap_bp, ab_p, g, h, H, N;
   fi;
 
   p:=PrimePGroup(G);
-  if p = 2 then
+  if p = fail then
+    return true;
+  elif p = 2 then
     # see [Hup67, Satz III.10.3 a)]
     return IsAbelian(G);
   elif p = 3 and DerivedLength(G) > 2 then
