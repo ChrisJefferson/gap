@@ -195,8 +195,11 @@ InstallTagBasedMethod( NewMatrix,
     filterVectors := IsPlistVectorRep;
     m := 0*[1..Length( list )];
     for i in [1..Length( list )] do
-        if IsVectorObj( list[i] ) and filterVectors( list[i] ) then
+        if filterVectors( list[i] ) and
+           IsIdenticalObj( BaseDomain( list[i] ), basedomain ) then
             m[i] := ShallowCopy( list[i] );
+        elif IsVectorObj( list[i] ) then
+            m[i] := NewVector( filterVectors, basedomain, Unpack( list[i] ) );
         else
             m[i] := NewVector( filterVectors, basedomain, list[i] );
         fi;
