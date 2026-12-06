@@ -97,5 +97,10 @@ gap> prg:= StraightLineProgram( [ [ 1, 2 ] ], 2 );;
 gap> List( [ 1 .. 3 ], i -> ResultOfStraightLineProgram( IntermediateResultOfSLP( prg, i ), gens ) );
 [ x, y, x^2 ]
 
+# Restricting a scalar output retains its exponent.
+gap> prg:= StraightLineProgram( [ [ 1, 1 ], [ [ 3, -1 ], [ 3, 0 ], [ 3, 2 ] ] ], 2 );;
+gap> List( [ 1 .. 3 ], i -> ResultOfStraightLineProgram( RestrictOutputsOfSLP( prg, i ), gens ) );
+[ x^-1, <identity ...>, x^2 ]
+
 #
 gap> STOP_TEST( "straight.tst" );

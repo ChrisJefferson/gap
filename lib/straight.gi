@@ -2356,7 +2356,7 @@ InstallGlobalFunction( RestrictOutputsOfSLP,
         for j in [1,3..Length(word)-1] do
             needed[word[j]] := true;
         od;
-        if Length(word) > 2 then
+        if Length(word) > 2 or word[2] <> 1 then
             ll[1] := [ShallowCopy(word),biggest+1];
             AddSet(slotsused,biggest+1);
         fi;
