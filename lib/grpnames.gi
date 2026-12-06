@@ -1177,13 +1177,9 @@ InstallMethod( IsQuasiDihedralGroup,
     if   ForAll(GeneratorsOfGroup(Zn), s -> s^t*s = s^0)
     then return false; fi;
 
-    # choose t in Zn of order 2
-    repeat
-      t := Random(G);
-    until not( t in Zn and Order(t) = 2 ); # prob = 1/4
-
-    # choose generator s of Zn
     repeat s := Random(Zn); until Order(s) = n;
+    # Outside Zn the squares of t and t*s differ by the central involution.
+    if Order(t) <> 2 then t := t*s; fi;
 
     SetQuasiDihedralGenerators(G,[t,s]);
     return true;
