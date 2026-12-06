@@ -117,24 +117,37 @@ InstallMethod( Enumerator,"external set -> HomeEnumerator", true,
 ##
 InstallMethod( FunctionAction,"ExternalSetByActorsRep", true,
   [ IsExternalSetByActorsRep ], 0,
-    xset -> function( p, g )
-      local pos,actor;
-      pos:=Position(xset!.generators,g);
-      if pos<>fail then
-        actor:=xset!.operators[pos];
-      else
+    function( xset )
+      local epimorphism;
+      return function( p, g )
+        local pos, actor, free, word, i, k;
+        if IsOne(g) then
+          return p;
+        fi;
+        pos:=Position(xset!.generators,g);
+        if pos<>fail then
+          return xset!.funcOperation(p,xset!.operators[pos]);
+        fi;
         pos:=Position(xset!.generators,g^-1);
         if pos<>fail then
-          actor:=xset!.operators[pos]^-1;
-        else
-          Error("need to factor -- not yet implemented");
+          return xset!.funcOperation(p,xset!.operators[pos]^-1);
         fi;
-      fi;
-      return xset!.funcOperation(p,actor);
-#    local   D;
-#        D := Enumerator( xset );
-#        return D[ PositionCanonical( D, p ) ^
-#                  ( g ^ ActionHomomorphismAttr( xset ) ) ];
+        if not IsBound(epimorphism) then
+          free:=FreeGroup(Length(xset!.generators));
+          epimorphism:=GroupHomomorphismByImagesNC(free,ActingDomain(xset),
+                          GeneratorsOfGroup(free),xset!.generators);
+          SetIsSurjective(epimorphism,true);
+        fi;
+        word:=ExtRepOfObj(PreImagesRepresentative(epimorphism,g));
+        for i in [1,3..Length(word)-1] do
+          actor:=xset!.operators[word[i]];
+          if word[i+1]<0 then actor:=actor^-1; fi;
+          for k in [1..AbsInt(word[i+1])] do
+            p:=xset!.funcOperation(p,actor);
+          od;
+        od;
+        return p;
+      end;
     end );
 
 #############################################################################
