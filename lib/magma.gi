@@ -1165,23 +1165,33 @@ InstallMethod( Enumerator,
 ##
 #M  IsCentral( <M>, <N> )
 ##
+# Commuting with a generator need not imply commuting with its products
+# in a nonassociative magma.
+InstallMethod( IsCentral, "for two magmas", IsIdenticalObj,
+    [ IsMagma, IsMagma ],
+    {M,N} -> ForAll(M, x -> ForAll(N, y -> x*y = y*x)) );
+
+InstallMethod( IsCentral, "for a magma and an element", IsCollsElms,
+    [ IsMagma, IsObject ],
+    {M,y} -> ForAll(M, x -> x*y = y*x) );
+
 InstallMethod( IsCentral,
-    "for two magmas",
+    "using magma generators in an associative family",
     IsIdenticalObj,
-    [ IsMagma, IsMagma ], 0,
+    [ IsMagma and IsAssociativeElementCollection, IsMagma ], 0,
     IsCentralFromGenerators( GeneratorsOfMagma, GeneratorsOfMagma ) );
 
 InstallMethod( IsCentral,
     "for two magmas-with-one",
     IsIdenticalObj,
-    [ IsMagmaWithOne, IsMagmaWithOne ], 0,
+    [ IsMagmaWithOne and IsAssociativeElementCollection, IsMagmaWithOne ], 0,
     IsCentralFromGenerators( GeneratorsOfMagmaWithOne,
                              GeneratorsOfMagmaWithOne ) );
 
 InstallMethod( IsCentral,
     "for two magmas-with-inverses",
     IsIdenticalObj,
-    [ IsMagmaWithInverses, IsMagmaWithInverses ], 0,
+    [ IsMagmaWithInverses and IsAssociativeElementCollection, IsMagmaWithInverses ], 0,
     IsCentralFromGenerators( GeneratorsOfMagmaWithInverses,
                              GeneratorsOfMagmaWithInverses ) );
 
@@ -1190,21 +1200,21 @@ InstallMethod( IsCentral,
 #M  IsCentral( <M>, <elm> )
 ##
 InstallMethod( IsCentral,
-    "for a magma and an element",
+    "using magma generators in an associative family",
     IsCollsElms,
-    [ IsMagma, IsObject ], 0,
+    [ IsMagma and IsAssociativeElementCollection, IsObject ], 0,
     IsCentralElementFromGenerators( GeneratorsOfMagma ) );
 
 InstallMethod( IsCentral,
     "for a magma-with-one and an element",
     IsCollsElms,
-    [ IsMagmaWithOne, IsObject ], 0,
+    [ IsMagmaWithOne and IsAssociativeElementCollection, IsObject ], 0,
     IsCentralElementFromGenerators( GeneratorsOfMagmaWithOne ) );
 
 InstallMethod( IsCentral,
     "for a magma-with-inverses and an element",
     IsCollsElms,
-    [ IsMagmaWithInverses, IsObject ], 0,
+    [ IsMagmaWithInverses and IsAssociativeElementCollection, IsObject ], 0,
     IsCentralElementFromGenerators( GeneratorsOfMagmaWithInverses ) );
 
 
