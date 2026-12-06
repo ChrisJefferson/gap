@@ -566,7 +566,7 @@ InstallMethod( DoubleCoverOfAlternatingGroup,
 function( n, p )
   local mats, grp;
 
-  if p = 2 then return fail; fi; # need a faithful rep
+  if n < 4 or p = 2 then return fail; fi;
 
   mats := BasicSpinRepSym(n,p,1:Alt);
 
