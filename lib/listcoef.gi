@@ -703,15 +703,13 @@ function( l1, n1, l2, n2, p )
         return 0;
     fi;
     zero := Zero(l1[1]);
-    while 0 < n2 and l2[n2] = zero  do
+    while 0 < n2 and l2[n2] mod p = zero  do
         n2 := n2 - 1;
     od;
     if 0 = n2  then
         Error( "<l2> must be non-zero" );
     fi;
-    while 0 < n2 and l1[n1] = zero  do
-        n1 := n1 - 1;
-    od;
+    n1 := ReduceCoeffsMod(l1, n1, p);
 
     # reduce coeffs
     while n1 >= n2  do
@@ -724,6 +722,7 @@ function( l1, n1, l2, n2, p )
             fi;
         od;
         n1 := l;
+        while n1 > 0 and l1[n1] = zero do n1 := n1 - 1; od;
     od;
     return n1;
 end );
