@@ -415,15 +415,18 @@ end);
 
 InstallGlobalFunction(RandomPartialPerm,
 function(arg)
-  local source, min, max, out, seen, j, dom, img, out1, out2, i;
+  local source, min, max, out, seen, j, dom, img, out1, out2, i, validSet;
+
+  validSet := s -> IsList(s) and IsSSortedList(s) and
+    ForAll(s, x -> IsSmallIntRep(x) and IsPosInt(x));
 
   if Length(arg) = 1 then
     if IsSmallIntRep(arg[1]) and IsPosInt(arg[1]) then
       source := [1 .. arg[1]];
       min := 0;
       max := arg[1];
-    elif IsCyclotomicCollection(arg[1]) and IsSSortedList(arg[1])
-        and ForAll(arg[1], x -> IsSmallIntRep(x) and IsPosInt(x)) then
+    elif validSet(arg[1]) then
+      if IsEmpty(arg[1]) then return EmptyPartialPerm(); fi;
       source := arg[1];
       min := Minimum(source) - 1;
       max := Maximum(source);
@@ -444,10 +447,8 @@ function(arg)
     od;
     return DensePartialPermNC(out);
   # for a domain and image
-  elif Length(arg) = 2 and IsCyclotomicCollColl(arg)
-      and ForAll(arg, IsSSortedList)
-      and ForAll(arg[1], x -> IsSmallIntRep(x) and IsPosInt(x))
-      and ForAll(arg[2], x -> IsSmallIntRep(x) and IsPosInt(x)) then
+  elif Length(arg) = 2 and ForAll(arg, validSet) then
+    if ForAny(arg, IsEmpty) then return EmptyPartialPerm(); fi;
 
     dom := arg[1];
     img := arg[2];
