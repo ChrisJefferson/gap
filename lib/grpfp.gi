@@ -4333,7 +4333,7 @@ local s, a, hom;
   s:=Size(G);
   if not (HasIsWholeFamily(G) and IsWholeFamily(G)) then
     a:=IsomorphismFpGroup(G);
-    G:=Image(a);
+    G:=Range(a);
     SetSize(G,s);
   else
     a:=fail;
