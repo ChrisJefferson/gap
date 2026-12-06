@@ -396,8 +396,8 @@ local r, moduli, std, gens, stdi, sel, o, elm, elmi, i, j, k;
     od;
   od;
   gens:=Filtered(gens,i->not IsZero(i));
-  if Length(gens)=0 then Add(gens,Zero(Range(map)));fi;
-  return Subring(Range(map),gens);
+  if IsEmpty(gens) then return Subring(Range(map),[Zero(Range(map))]); fi;
+  return TwoSidedIdeal(ImagesSource(map),gens);
 end);
 
 
