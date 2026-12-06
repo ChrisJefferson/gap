@@ -1,4 +1,4 @@
-#@local F,M,T,m,a,b
+#@local F,M,T,m,a,b,e
 gap> START_TEST( "magma.tst" );
 
 #
@@ -82,6 +82,13 @@ gap> List([[a], [a,b,a*b]], gens -> IsWholeFamily(Magma(gens)));
 gap> m := FreeMagmaWithOne(2);; a := m.1;; b := m.2;;
 gap> List([[a,b], [One(m),a,b,a*b]], gens -> IsWholeFamily(Magma(gens)));
 [ false, true ]
+
+# The unit has a positive position in the enumerator.
+gap> e := Enumerator(FreeMagmaWithOne(2));;
+gap> List(e{[1..5]}, ExtRepOfObj);
+[ 0, 1, 2, [ 1, 1 ], [ 2, 1 ] ]
+gap> List(e{[1..5]}, x -> Position(e,x));
+[ 1, 2, 3, 4, 5 ]
 
 #
 gap> STOP_TEST( "magma.tst" );

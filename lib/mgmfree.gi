@@ -124,6 +124,12 @@ BindGlobal( "ElementNumber_FreeMagma", function( enum, nr )
                WordFromInfo( N, l-k, p2, q2 ) ];
     end;
 
+    if enum!.withOne then
+      if nr = 1 then
+        return ObjByExtRep( enum!.family, 0 );
+      fi;
+      nr := nr - 1;
+    fi;
     n:= enum!.nrgenerators;
     l:= 0;
     nr:= nr - 1;
@@ -169,10 +175,17 @@ BindGlobal( "NumberElement_FreeMagma", function( enum, elm )
     # Calculate the length, the number of the corresponding assoc. word,
     # and the number of the bracketing.
     n:= enum!.nrgenerators;
+    if enum!.withOne then
+      if IsOne( elm ) then
+        return 1;
+      fi;
+      pos := 1;
+    else
+      pos := 0;
+    fi;
     info:= WordInfo( n, ExtRepOfObj( elm ) );
 
     # Compute the position.
-    pos:= 0;
     for i in [ 1 .. info[2]-1 ] do
       pos:= pos + n^i * ShiftedCatalan( i );
     od;
@@ -194,6 +207,7 @@ InstallMethod( Enumerator,
                NumberElement := NumberElement_FreeMagma,
 
                family       := ElementsFamily( FamilyObj( M ) ),
+               withOne      := IsNonassocWordWithOneCollection( M ),
                nrgenerators := Length( ElementsFamily(
                                            FamilyObj( M ) )!.names ) ) );
     end );
