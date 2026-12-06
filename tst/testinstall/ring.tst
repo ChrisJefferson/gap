@@ -1,3 +1,4 @@
+#@local residues,even
 gap> START_TEST("ring.tst");
 
 #####################################################################
@@ -29,6 +30,14 @@ gap> IsIntegralRing( Rationals );
 true
 gap> IsIntegralRing( CF(4) );
 true
+
+#
+gap> residues := Integers mod 6;;
+gap> even := Subring(residues, [2*One(residues)]);;
+gap> [IsLeftIdeal(residues,even), IsRightIdeal(residues,even), IsTwoSidedIdeal(residues,even)];
+[ true, true, true ]
+gap> IsRightIdeal(even,residues);
+false
 
 #
 gap> STOP_TEST( "ring.tst" );

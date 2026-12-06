@@ -906,3 +906,17 @@ function(R,I)
     TryNextMethod();
   fi;
 end);
+
+InstallMethod(IsLeftIdealOp, "for a finite ring and a ring", IsIdenticalObj,
+  [IsRing, IsRing], 0,
+function(R, S)
+  if not IsFinite(R) then TryNextMethod(); fi;
+  return IsSubset(R, S) and ForAll(R, r -> ForAll(S, s -> r*s in S));
+end);
+
+InstallMethod(IsRightIdealOp, "for a finite ring and a ring", IsIdenticalObj,
+  [IsRing, IsRing], 0,
+function(R, S)
+  if not IsFinite(R) then TryNextMethod(); fi;
+  return IsSubset(R, S) and ForAll(R, r -> ForAll(S, s -> s*r in S));
+end);
