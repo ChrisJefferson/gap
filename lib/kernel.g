@@ -136,7 +136,7 @@ POSITION_NOT := function( list, val, from... )
 
     if LENGTH(from) = 0  then
         for i  in [ 1 .. LENGTH(list) ]  do
-            if list[i] <> val then
+            if not IsBound(list[i]) or list[i] <> val then
                 return i;
             fi;
         od;
@@ -145,7 +145,7 @@ POSITION_NOT := function( list, val, from... )
     elif LENGTH(from) = 1 then
         from := from[1];
         for i  in [ from+1 .. LENGTH(list) ]  do
-            if list[i] <> val then
+            if not IsBound(list[i]) or list[i] <> val then
                 return i;
             fi;
         od;
