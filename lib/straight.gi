@@ -127,6 +127,9 @@ InstallGlobalFunction( StringToStraightLineProgram,
             sign:= -1;
             pos:= pos + 1;
           fi;
+          if pos > len or not IsDigitChar( string[pos] ) then
+            return false;
+          fi;
           while pos <= len and IsDigitChar( string[ pos ] ) do
             exp:= 10 * exp + Position( "0123456789", string[ pos ] ) - 1;
             pos:= pos + 1;
@@ -174,6 +177,9 @@ InstallGlobalFunction( StringToStraightLineProgram,
           if 0 < open then
             open:= open-1;
           else
+            if i = 2 then
+              return false;
+            fi;
 
             # The bracket may be powered or be multiplied.
             if i+1 < len and string[ i+1 ] = '^' then
@@ -184,6 +190,9 @@ InstallGlobalFunction( StringToStraightLineProgram,
               if string[j] = '-' then
                 sign:= -1;
                 j:= j+1;
+              fi;
+              if j > len or not IsDigitChar( string[j] ) then
+                return false;
               fi;
               while j <= len and IsDigitChar( string[j] ) do
                 exp:= 10 * exp + Position( "0123456789", string[j] ) - 1;
