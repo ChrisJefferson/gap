@@ -3682,7 +3682,6 @@ local   gens,                   # group generators
     # the indices of the generators
     gennums:= List(gens,i->AbsInt(LetterRepAssocWord(i)[1]));
 
-    poslist:=List([1..Maximum(gennums)],i->Position(gennums,i));
     rels := arg[2];
     table := arg[3];
     ignore := false;
@@ -3692,6 +3691,9 @@ local   gens,                   # group generators
     if 2 * Length(gens) <> Length(table) then
         Error( "table length is inconsistent with number of generators" );
     fi;
+
+    if IsEmpty(gens) then return []; fi;
+    poslist:=List([1..Maximum(gennums)],i->Position(gennums,i));
 
     # initialize the list to be constructed
     relsGen := [ ]; relsGen[2*Length(gens)] := 0;

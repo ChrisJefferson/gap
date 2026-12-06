@@ -1202,7 +1202,7 @@ InstallGlobalFunction( PresentationNormalClosureRrs,
     # get the coset table of N in G by constructing the coset table of the
     # trivial subgroup in K.
     cosTable := CosetTable( K, TrivialSubgroup( K ) );
-    Info( InfoFpGroup, 1, "index is ", Length( cosTable[1] ) );
+    Info( InfoFpGroup, 1, "index is ", IndexCosetTab( cosTable ) );
 
 #   # obsolete: No columns should be equal!
 #   for i in [ 1 .. Length( fgens ) ] do
@@ -1374,7 +1374,7 @@ InstallGlobalFunction( RelatorMatrixAbelianizedNormalClosureRrs,
     # get the coset table of N in G by constructing the coset table of the
     # trivial subgroup in K.
     cosTable := CosetTable( K, TrivialSubgroup( K ) );
-    Info( InfoFpGroup, 1, "index is ", Length( cosTable[1] ) );
+    Info( InfoFpGroup, 1, "index is ", IndexCosetTab( cosTable ) );
 
 #   # obsolete: No columns should be equal!
 #   for i in [ 1 .. Length( fgens ) ] do
@@ -1486,7 +1486,7 @@ InstallGlobalFunction( RenumberTree, function ( aug )
 
     # initialize some local variables.
     numcols := Length( coFacTable );
-    index := Length( coFacTable[1] );
+    index := IndexCosetTab( coFacTable );
     numgens := Length( defs );
 
     # establish a local renumbering list.
@@ -1559,7 +1559,7 @@ InstallGlobalFunction( RewriteAbelianizedSubgroupRelators,
     ggensi := List(aug.groupGenerators,i->AbsInt(LetterRepAssocWord(i)[1]));
     cosTable := aug.cosetTable;
     coFacTable := aug.cosetFactorTable;
-    index := Length( cosTable[1] );
+    index := IndexCosetTab( cosTable );
     tree := aug.tree;
     treelength := tree[3];
     numgens := tree[4];
@@ -1783,7 +1783,7 @@ function (arg)
     ggensi := List(aug.groupGenerators,i->AbsInt(LetterRepAssocWord(i)[1]));
     cosTable := aug.cosetTable;
     coFacTable := aug.cosetFactorTable;
-    index := Length( cosTable[1] );
+    index := IndexCosetTab( cosTable );
     if Length(arg)=2 then
       indices:=[1..index];
     else
@@ -2035,7 +2035,7 @@ InstallGlobalFunction( SpanningTree, function ( cosTable )
         Error( "argument must be a coset table" );
     fi;
     numcols := Length( cosTable );
-    numrows := Length( cosTable[1] );
+    numrows := IndexCosetTab( cosTable );
     for i in [ 2 .. numcols ] do
         if not ( IsList( cosTable[i] ) and
             Length( cosTable[i] ) = numrows ) then
