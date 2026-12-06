@@ -700,6 +700,11 @@ end );
 ##
 #M  DepthOfPcElement( <modulo-pcgs>, <elm> )
 ##
+# The stored depths for a tail specified by list belong to the home pcgs.
+InstallMethod( DepthOfPcElement, "quotient of a tail specified by list",
+    IsCollsElms, [ IsModuloPcgs and IsModuloTailPcgsByListRep, IsObject ], 0,
+    { pcgs, elm } -> PositionNonZero(ExponentsOfPcElement(pcgs, elm)) );
+
 InstallOtherMethod( DepthOfPcElement,
     "pcgs modulo pcgs",
     IsCollsElms,
