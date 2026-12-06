@@ -1980,7 +1980,6 @@ InstallMethod( TensorProductOp,
 end );
 
 InstallGlobalFunction(TensorProduct, function(arg)
-    local d;
     if Length(arg) = 0 then
         Error("<arg> must be nonempty");
     elif Length(arg) = 1 and IsList(arg[1])  then
@@ -1989,15 +1988,7 @@ InstallGlobalFunction(TensorProduct, function(arg)
         fi;
         arg := arg[1];
     fi;
-    d := TensorProductOp(arg,arg[1]);
-    if ForAll(arg, HasSize) then
-        if ForAll(arg, IsFinite) then
-            SetSize(d, Product( List(arg, Size)));
-        else
-            SetSize(d, infinity);
-        fi;
-    fi;
-    return d;
+    return TensorProductOp(arg,arg[1]);
 end);
 
 #############################################################################
