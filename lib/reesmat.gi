@@ -1075,11 +1075,17 @@ function(R, I, U, J)
   local P, type, i, j, gens, k, u;
 
   P:=Matrix(R);   type:=TypeReesMatrixSemigroupElements(R);
-  i:=I[1];        j:=First(J, j-> P[j][i]<>0);
+  j:=fail;
+  if IsGroup(U) and IsRegularSemigroup(R) then
+    # Only the entry joining the generator row and column must lie in U.
+    for i in I do
+      j:=First(J, k -> P[k][i]<>0 and
+          (IsIdenticalObj(U, UnderlyingSemigroup(R)) or P[k][i] in U));
+      if j<>fail then break; fi;
+    od;
+  fi;
 
-  if IsGroup(U) and IsRegularSemigroup(R) and j<>fail
-      and (IsIdenticalObj(U, UnderlyingSemigroup(R)) or
-           ForAll(J, col -> ForAll(I, row -> P[col][row]=0 or P[col][row] in U))) then
+  if j<>fail then
     if IsTrivial(U) then
       gens:=[Objectify(type, [i, P[j][i]^-1, j, P])];
     else

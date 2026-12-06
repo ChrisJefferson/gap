@@ -8,4 +8,8 @@ gap> for op in [[ReesMatrixSemigroup,ReesMatrixSubsemigroup],
 >    od;
 [ true, true, 2 ]
 [ true, true, 2 ]
+gap> r:=ReesZeroMatrixSemigroup(g,[[(1,2),()],[0,(1,2)]]);;
+gap> x:=GeneratorsOfReesZeroMatrixSemigroup(r,[1,2],u,[1,2]);;
+gap> [Length(x),Size(Semigroup(x))];
+[ 3, 9 ]
 gap> STOP_TEST("rees-subgroup-generators");
