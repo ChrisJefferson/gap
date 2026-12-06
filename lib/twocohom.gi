@@ -553,6 +553,7 @@ InstallGlobalFunction( TwoCoboundariesSQ, function( C, G, M )
 
     # start with zero matrix
     n := Length(Pcgs( G ));
+    if n = 0 then return []; fi;
     R := [];
     r := n*(n+1)/2;
     for i  in [ 1 .. n ]  do
