@@ -23,6 +23,10 @@ gap> img:= Image( membrm, (1,2) );
 gap> PreImagesRepresentative( membrm, img );
 (1,2)
 gap> rembrm:= Embedding( r, rm );;
+gap> ForAll([PreImagesRepresentative,PreImagesRepresentativeNC], f -> f(rembrm,Zero(rm)) = Zero(r));
+true
+gap> ForAll([PreImagesElm,PreImagesElmNC], f -> f(rembrm,Zero(rm)) = [Zero(r)]);
+true
 gap> img:= Image( rembrm, Z(3) );
 (Z(3))*()
 gap> PreImagesRepresentative( rembrm, img );

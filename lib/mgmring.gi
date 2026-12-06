@@ -1276,7 +1276,7 @@ InstallMethod( PreImagesElmNC,
     [ IsEmbeddingRingMagmaRing, IsElementOfFreeMagmaRing ],
     function ( emb, elm )
     # Assume that 'elm' is in the image of 'emb'.
-    return [ CoefficientsAndMagmaElements( elm )[2] ];
+    return [ PreImagesRepresentativeNC( emb, elm ) ];
     end );
 
 InstallMethod( PreImagesElm,
@@ -1287,7 +1287,9 @@ InstallMethod( PreImagesElm,
     local R, extrep;
     R:= Range( emb );
     extrep:= CoefficientsAndMagmaElements( elm );
-    if     Length( extrep ) = 2
+    if IsEmpty( extrep ) then
+      return [ Zero( Source( emb ) ) ];
+    elif   Length( extrep ) = 2
        and extrep[1] = One( UnderlyingMagma( R ) )
        and extrep[2] in LeftActingDomain( R ) then
       # 'elm' is in the image of 'emb'; do not call 'Image( emb )'
@@ -1305,6 +1307,7 @@ InstallMethod( PreImagesRepresentativeNC,
     [ IsEmbeddingRingMagmaRing, IsElementOfFreeMagmaRing ],
     function ( emb, elm )
     # Assume that 'elm' is in the image of 'emb'.
+    if IsZero( elm ) then return Zero( Source( emb ) ); fi;
     return CoefficientsAndMagmaElements( elm )[2];
     end );
 
@@ -1316,7 +1319,9 @@ InstallMethod( PreImagesRepresentative,
     local R, extrep;
     R:= Range( emb );
     extrep:= CoefficientsAndMagmaElements( elm );
-    if     Length( extrep ) = 2
+    if IsEmpty( extrep ) then
+      return Zero( Source( emb ) );
+    elif   Length( extrep ) = 2
        and extrep[1] = One( UnderlyingMagma( R ) )
        and extrep[2] in LeftActingDomain( R ) then
       # 'elm' is in the image of 'emb'; do not call 'Image( emb )'
