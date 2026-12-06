@@ -3595,6 +3595,7 @@ InstallGlobalFunction( BlownUpMat, function ( B, mat )
           entry;   # loop over 'row'
 
     vectors:= BasisVectors( B );
+    if not IsList(mat) then mat := Unpack(mat); fi;
     result:= [];
     for row in mat do
       for b in vectors do
@@ -3620,11 +3621,11 @@ end );
 ##
 InstallGlobalFunction( BlownUpVector, function ( B, vector )
     local result,  # blown up vector, result
-          entry;   # loop over 'vector'
+          i;       # position in 'vector'
 
     result:= [];
-    for entry in vector do
-      Append( result, Coefficients( B, entry ) );
+    for i in [1..Length(vector)] do
+      Append( result, Coefficients( B, vector[i] ) );
     od;
     ConvertToVectorRepNC( result );
 
