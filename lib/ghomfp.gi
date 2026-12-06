@@ -438,7 +438,7 @@ end);
 
 InstallGlobalFunction(KuKGenerators,
 function(G,beta,alpha)
-local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi,relabel;
+local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi,relabel,wreath;
   q:=Range(beta);
   # Compute representatives by short words, starting at a point of the action.
   if IsTrivial(q) then
@@ -467,18 +467,16 @@ local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi,relabel;
   relabel:=o<>[1..d];
 
   tg:=Range(alpha);
-  if IsPermGroup(tg) then
-    pemb:=IdentityMapping(tg);
-    dtg:=LargestMovedPoint(Range(pemb));
-  elif Size(tg)<20 then
-    pemb:=IsomorphismPermGroup(tg);
-    dtg:=LargestMovedPoint(Range(pemb));
-  else
-    pemb:=IdentityMapping(tg);
-    dtg:=-1;
+  pemb:=IdentityMapping(tg);
+  if not IsPermGroup(tg) then
+    if Size(tg)<20 then
+      pemb:=IsomorphismPermGroup(tg);
+    else
+      wreath:=WreathProduct(tg,Group(List(genims,x->Permutation(x,o,OnPoints)),()));
+    fi;
   fi;
-  if dtg=0 then
-    dtg:=1; # the darn trivial group again.
+  if not IsBound(wreath) then
+    dtg:=Maximum(1,LargestMovedPoint(Range(pemb)));
   fi;
 
   # images of the generators in the wreath
@@ -492,7 +490,12 @@ local q,r,tg,dtg,pemb,ugens,g,gi,d,o,gens,genims,i,gr,img,l,mapi,relabel;
       l[i]:=ImagesRepresentative(pemb,
                        ImagesRepresentative(alpha,r[i]*g/r[i^gi]));
     od;
-    Add(ugens,WreathElm(dtg,l,gi) );
+    if IsBound(wreath) then
+      Add(l,gi);
+      Add(ugens,WreathProductElementListNC(wreath,l));
+    else
+      Add(ugens,WreathElm(dtg,l,gi));
+    fi;
   od;
   return ugens;
 end);
