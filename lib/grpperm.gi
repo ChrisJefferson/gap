@@ -1757,27 +1757,9 @@ InstallGlobalFunction( ApproximateSuborbitsStabilizerPermGroup,
   fi;
   one:= One( G );
   if HasStabChainMutable( G ) and punkt in StabChainMutable(G).orbit then
-# if we already have a stab chain and bother computing the proper
-# stabilizer, a trivial orbit algorithm seems best.
+    orbit:=StabChainMutable(G).orbit;
     return Concatenation([[punkt]],
-              OrbitsDomain(Stabilizer(G,punkt),
-                           Difference(MovedPoints(G),[punkt])));
-#    orbit:=Difference(StabChainMutable(G).orbit,[punkt]);
-#    stab:=Stabilizer(G,punkt));
-#    # catch trivial case
-#    if Length(stab)=0 then
-#      stab:=[ one ];
-#    fi;
-#    stgp:=1;
-#
-#    processStabGen:=function()
-#      stgp:=stgp+1;
-#      if stgp>Length(stab) then
-#        StabGenAvailable:=false;
-#      fi;
-#      return stab[stgp-1];
-#    end;
-
+              OrbitsDomain(Stabilizer(G,punkt),Difference(orbit,[punkt])));
   else
     # compute orbit and transversal
     Ggens:=GeneratorsOfGroup(G);
