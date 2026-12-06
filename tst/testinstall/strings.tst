@@ -299,4 +299,8 @@ gap> CurrentSecondsSinceEpoch() >= secs;
 true
 
 #
+gap> List([-3600001,-1000,-1,0,1], t -> SecHMSM(HMSMSec(t)));
+[ -3600001, -1000, -1, 0, 1 ]
+
+#
 gap> STOP_TEST("strings.tst");

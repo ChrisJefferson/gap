@@ -187,8 +187,9 @@ end);
 ##
 InstallGlobalFunction(HMSMSec , function ( sec )
     local  hour, minute, second, milli;
-    hour   := QuoInt( sec, 3600000 );
-    minute := QuoInt( sec,   60000 ) mod 60;
+    hour   := (sec - sec mod 3600000) / 3600000;
+    sec    := sec mod 3600000;
+    minute := QuoInt( sec,   60000 );
     second := QuoInt( sec,    1000 ) mod 60;
     milli  :=         sec            mod 1000;
     return [ hour, minute, second, milli ];
