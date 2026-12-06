@@ -722,7 +722,7 @@ local obj,op;
   fi;
   op:=\+;
   if Length(arg)>1 and IsInt(arg[2]) then
-    op:=function(a,b) return a+b mod arg[2];end;
+    op:=function(a,b) return (a+b) mod arg[2];end;
   fi;
   DoPrintTable(obj,"+",op);
 end);
