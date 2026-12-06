@@ -695,7 +695,7 @@ InstallMethod(SmallGeneratingSet,"using minimal generating set",true,
 ##
 #M  GeneratorsSmallest(<pcgrp>)
 ##
-InstallMethod(GeneratorsSmallest, "whole pc group", [IsPcGroup and IsWholeFamily],
+InstallMethod(GeneratorsSmallest, "one-letter pc words", [IsPcGroup and HasFamilyPcgs],
 function(G)
     local gens, U, x;
 
@@ -703,12 +703,13 @@ function(G)
     gens := [];
     U := TrivialSubgroup(G);
     for x in FamilyPcgs(G) do
-        if not x in U then
+        if x in G and not x in U then
             Add(gens,x);
             U := ClosureGroup(U,x);
         fi;
     od;
-    return gens;
+    if Size(U) = Size(G) then return gens; fi;
+    TryNextMethod();
 end);
 
 
