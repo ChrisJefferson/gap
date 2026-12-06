@@ -1,4 +1,4 @@
-#@local dict,enum,f,i,v
+#@local dict,enum,f,i,v,copy
 gap> START_TEST("dict.tst");
 gap> dict := NewDictionary(1, false);
 <dictionary>
@@ -90,4 +90,10 @@ gap> AddDictionary(dict, 1, fail);; AddDictionary(dict, 2, false);;
 gap> DoubleHashArraySize(dict);;
 gap> List([1..3], x -> [KnowsDictionary(dict,x), LookupDictionary(dict,x)]);
 [ [ true, fail ], [ true, false ], [ false, fail ] ]
+gap> for dict in [SparseHashTable(), SparseHashTable(x -> -x)] do
+>      AddDictionary(dict, 1, "one");
+>      copy := ShallowCopy(dict);
+>      AddDictionary(copy, 2, "two");
+>      Assert(0, LookupDictionary(copy,1)="one" and not KnowsDictionary(dict,2));
+>    od;
 gap> STOP_TEST("dict.tst");

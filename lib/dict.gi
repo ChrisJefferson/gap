@@ -518,7 +518,7 @@ InstallMethod(ShallowCopy, [IsSparseHashRep and IsCopyable],
               NumberKeys := t!.NumberKeys,
               ProbingDepth := t!.ProbingDepth,
               LengthArrayHalf := t!.LengthArrayHalf);
-    return Objectify( DefaultSparseHashRepType and IsMutable, r);
+    return Objectify( DefaultSparseHashRepType, r);
 end);
 
 InstallMethod(ShallowCopy, [IsSparseHashRep and TableHasIntKeyFun and IsCopyable],
@@ -531,7 +531,7 @@ InstallMethod(ShallowCopy, [IsSparseHashRep and TableHasIntKeyFun and IsCopyable
               ProbingDepth := t!.ProbingDepth,
               intKeyFun := t!.intKeyFun,
               LengthArrayHalf := t!.LengthArrayHalf);
-    return Objectify( DefaultSparseHashWithIKRepType and IsMutable, r);
+    return Objectify( DefaultSparseHashWithIKRepType, r);
 end);
 
 #############################################################################
