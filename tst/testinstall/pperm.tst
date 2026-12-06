@@ -3421,6 +3421,12 @@ infinity
 gap> SmallestImageOfMovedPoint(PartialPerm([1, 2, 4, 7, 9], [1, 2, 7, 4, 9]));
 4
 
+# A fixed point between two moved points can lie outside both moved images.
+gap> SmallestImageOfMovedPoint(PartialPerm([1,2,3],[3,2,4]));
+3
+gap> LargestImageOfMovedPoint(PartialPerm([2,3,4],[1,3,2]));
+2
+
 # PartialPermOp/NC
 gap> f := Transformation([9, 10, 4, 2, 10, 5, 9, 10, 9, 6]);;
 gap> PartialPermOp(f, [6 .. 8], OnPoints);

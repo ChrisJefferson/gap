@@ -69,19 +69,8 @@ InstallMethod(LargestMovedPoint, "for a partial perm",
 InstallMethod(LargestImageOfMovedPoint, "for a partial perm",
 [IsPartialPerm],
 function(f)
-  local max, i;
-
-  if IsOne(f) then
-    return 0;
-  fi;
-
-  max := 0;
-  for i in [SmallestMovedPoint(f) .. LargestMovedPoint(f)] do
-    if i ^ f > max then
-      max := i ^ f;
-    fi;
-  od;
-  return max;
+  if IsOne(f) then return 0; fi;
+  return Maximum(List(MovedPoints(f), i -> i ^ f));
 end);
 
 InstallMethod(SmallestMovedPoint, "for a partial perm",
@@ -99,20 +88,8 @@ end);
 InstallMethod(SmallestImageOfMovedPoint, "for a partial perm",
 [IsPartialPerm],
 function(f)
-  local min, j, i;
-
-  if IsOne(f) then
-    return infinity;
-  fi;
-
-  min := CoDegreeOfPartialPerm(f);
-  for i in [SmallestMovedPoint(f) .. LargestMovedPoint(f)] do
-    j := i ^ f;
-    if j > 0 and j < min then
-      min := j;
-    fi;
-  od;
-  return min;
+  if IsOne(f) then return infinity; fi;
+  return Minimum(List(MovedPoints(f), i -> i ^ f));
 end);
 
 InstallMethod(LeftOne, "for a partial perm",
