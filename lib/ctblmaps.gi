@@ -1865,7 +1865,7 @@ InstallGlobalFunction( Parametrized, function( list )
     for i in [ 1 .. Length( list[1] ) ] do
       if ( IsList( list[1][i] ) and not IsString( list[1][i] ) )
          or list[1][i] = [] then
-        parametrized[i]:= list[1][i];
+        parametrized[i]:= ShallowCopy( list[1][i] );
       else
         parametrized[i]:= [ list[1][i] ];
       fi;
