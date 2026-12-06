@@ -407,7 +407,7 @@ InstallGlobalFunction( RingByStructureConstants, function( arg )
     # Make the generators and the ring.
     SetZero( Fam, ObjByExtRep( Fam, List( [ 1 .. n ], x -> 0 ) ) );
     gens:= Immutable( List( IdentityMat( n, Integers ),
-                            x -> ObjByExtRep( Fam, x ) ) );
+                            x -> ObjByExtRep( Fam, SCRingReducedModuli(moduli,x) ) ) );
     A:= RingByGenerators( gens );
     SetIsWholeFamily(A,true);
 
