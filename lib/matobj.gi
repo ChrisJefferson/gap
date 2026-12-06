@@ -1558,7 +1558,7 @@ InstallMethod( OneMutable,
     end );
 
 InstallMethod( OneSameMutability,
-    [ IsMatrixOrMatrixObj ],
+    [ IsMatrixObj ],
     function( M )
     if IsMutable( M ) then
       return OneMutable( M );
