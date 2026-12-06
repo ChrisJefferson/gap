@@ -800,53 +800,30 @@ static bool FirstOutsidePoint(Obj list, Obj & seen, UInt point)
 
 static Obj FuncRANK_TRANS_LIST(Obj self, Obj f, Obj list)
 {
-    UInt    rank, i, j, len, def;
-    const UInt2 * ptf2;
-    const UInt4 * ptf4;
-    UInt4 * pttmp;
-
     RequireTransformation(SELF_NAME, f);
     RequireSmallList(SELF_NAME, list);
 
-    len = LEN_LIST(list);
-    rank = 0;
-    if (TNUM_OBJ(f) == T_TRANS2) {
-        def = DEG_TRANS2(f);
-        pttmp = ResizeInitTmpTrans(def);
-        ptf2 = CONST_ADDR_TRANS2(f);
-        for (i = 1; i <= len; i++) {
-            j = GetPositiveListEntry("RANK_TRANS_LIST", list, i) - 1;
-            if (j < def) {
-                j = ptf2[j];
-                if (pttmp[j] == 0) {
-                    rank++;
-                    pttmp[j] = 1;
-                }
-            }
-            else {
-                rank++;
+    UInt deg = DEG_TRANS(f);
+    UInt rank = 0;
+    Obj outside = 0;
+    ResizeInitTmpTrans(deg);
+    Int len = LEN_LIST(list);
+    for (Int i = 1; i <= len; ++i) {
+        UInt j = GetPositiveListEntry("RANK_TRANS_LIST", list, i) - 1;
+        if (j >= deg) {
+            if (FirstOutsidePoint(list, outside, j + 1))
+                ++rank;
+        }
+        else {
+            UInt image = TNUM_OBJ(f) == T_TRANS2 ? CONST_ADDR_TRANS2(f)[j]
+                                                 : CONST_ADDR_TRANS4(f)[j];
+            UInt4 * seen = AddrTmpTrans();
+            if (!seen[image]) {
+                seen[image] = 1;
+                ++rank;
             }
         }
     }
-    else {
-        def = DEG_TRANS4(f);
-        pttmp = ResizeInitTmpTrans(def);
-        ptf4 = CONST_ADDR_TRANS4(f);
-        for (i = 1; i <= len; i++) {
-            j = GetPositiveListEntry("RANK_TRANS_LIST", list, i) - 1;
-            if (j < def) {
-                j = ptf4[j];
-                if (pttmp[j] == 0) {
-                    rank++;
-                    pttmp[j] = 1;
-                }
-            }
-            else {
-                rank++;
-            }
-        }
-    }
-
     return INTOBJ_INT(rank);
 }
 
