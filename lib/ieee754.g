@@ -19,17 +19,14 @@ INSTALLFLOATCREATOR("for IsIEEE754FloatRep and integer",
         [ IsIEEE754FloatRep, IsInt ],
         function ( filter, n )
 
-    local  x, b, pow, sgn;
-
-    if n < 0 then n := -n; sgn := -1; else sgn := 1; fi;
-    x := MACFLOAT_INT(0);
-    b := MACFLOAT_INT(65536); pow := MACFLOAT_INT(1);
-    while n > 0 do
-        x   := x + pow * MACFLOAT_INT(n mod 65536);
-        n   := QUO_INT(n,65536);
-        pow := pow * b;
-    od;
-    return MACFLOAT_INT(sgn) * x;
+    local x;
+    x := MACFLOAT_INT(n);
+    if x <> fail then return x; fi;
+    if Log2Int(AbsInt(n)) >= 1024 then
+        return LDEXP_MACFLOAT(MACFLOAT_INT(SignInt(n)), 1024);
+    fi;
+    # The bounded decimal input is rounded once by strtod.
+    return MACFLOAT_STRING(String(n));
 end);
 
 #############################################################################
