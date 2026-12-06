@@ -1,4 +1,4 @@
-#@local F,M,T,m,a,b,e
+#@local F,M,T,m,a,b,e,tree
 gap> START_TEST( "magma.tst" );
 
 #
@@ -96,6 +96,13 @@ gap> ForAll([1..30], i -> Position(e,e[i]) = i);
 true
 gap> a := m.1000 * (m.2 * m.1);; e[Position(e,a)] = a;
 true
+
+# An input tree can be reused after creating an immutable word.
+gap> tree := [[1,2],1];; a := ObjByExtRep(FamilyObj(m.1),tree);;
+gap> tree[1][2] := 1;; ExtRepOfObj(a);
+[ [ 1, 2 ], 1 ]
+gap> IsMutable(ExtRepOfObj(a)[1]);
+false
 
 #
 gap> STOP_TEST( "magma.tst" );

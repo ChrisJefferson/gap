@@ -245,7 +245,7 @@ InstallMethod( ObjByExtRep,
     true,
     [ IsNonassocWordFamily, IsList ], 0,
     function( F, list )
-    return Objectify( F!.defaultType, [ list ] );
+    return Objectify( F!.defaultType, [ Immutable( list ) ] );
     end );
 
 
