@@ -1156,7 +1156,7 @@ BindGlobal( "MakePreImagesInfoLinearMappingByMatrix", function( map )
           B;
 
     ech:= SemiEchelonMatTransformation( map!.matrix );
-    B:= Basis( Range( map ) );
+    B:= map!.basisrange;
     map!.basisimage          := BasisNC( ImagesSource( map ),
                                     List( ech.vectors,
                                       x -> LinearCombination( B, x ) ) );
