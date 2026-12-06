@@ -791,72 +791,37 @@ end);
 ##  'CanonicalRelator'  returns the  canonical  representative  of the  given
 ##  relator.
 ##
-InstallGlobalFunction( CanonicalRelator, function ( Rel )
+InstallGlobalFunction( CanonicalRelator, function ( rel )
+    local largestRotation, n;
+    n := Length( rel );
+    if n = 0 then return []; fi;
 
-    local i, i1, ii, j, j1, jj, k, k1, kk, length, max, min, rel;
-
-    rel := Rel;
-    length := Length( rel );
-    max := Maximum( rel );
-    min := Minimum( rel );
-
-    if max < - min then
-        i := 0;
-    else
-        i := Position( rel, max, 0 );
-        k := i;
-        while k <> false do
-            k := Position( rel, max, k );
-            if k <> false then
-                ii := i;  kk := k;  k1 := k - 1;
-                while kk <> k1 do
-                    if ii = length then ii := 1;  else  ii := ii + 1;  fi;
-                    if kk = length then kk := 1;  else  kk := kk + 1;  fi;
-                    if rel[kk] > rel[ii] then  i := k;  kk := k1;
-                    elif rel[kk] < rel[ii] then  kk := k1;
-                    elif kk = k1 then  k := false;  fi;
-                od;
+    largestRotation := function( word )
+        local i, j, k, a, b, start;
+        i := 0; j := 1; k := 0;
+        while i < n and j < n and k < n do
+            a := word[(i+k) mod n + 1];
+            b := word[(j+k) mod n + 1];
+            if a = b then
+                k := k + 1;
+            else
+                # Each of the k matching suffixes of the losing candidate
+                # loses to the corresponding suffix of the winning one.
+                if a < b then
+                    i := i + k + 1;
+                    if i = j then i := i + 1; fi;
+                else
+                    j := j + k + 1;
+                    if j = i then j := j + 1; fi;
+                fi;
+                k := 0;
             fi;
         od;
-    fi;
+        start := Minimum( i, j );
+        return Concatenation( word{[start+1..n]}, word{[1..start]} );
+    end;
 
-    if - min < max then
-        j := 0;
-    else
-        j := Position( rel, min, 0 );
-        k := j;
-        while k <> false do
-            k := Position( rel, min, k );
-            if k <> false then
-                jj := j;  kk := k;  j1 := j + 1;
-                while jj <> j1 do
-                    if jj = 1 then jj := length;  else  jj := jj - 1;  fi;
-                    if kk = 1 then kk := length;  else  kk := kk - 1;  fi;
-                    if rel[kk] < rel[jj] then  j := k;  jj := j1;
-                    elif rel[kk] > rel[jj] then  jj := j1;
-                    elif jj = j1 then  k := false;  fi;
-                od;
-            fi;
-        od;
-    fi;
-
-    if - min = max then
-        if i = 1 then i1 := length;  else  i1 := i - 1;  fi;
-        ii := i;  jj := j;
-        while ii <> i1 do
-            if ii = length then ii := 1;  else  ii := ii + 1;  fi;
-            if jj = 1 then jj := length;  else  jj := jj - 1;  fi;
-            if - rel[jj] < rel[ii] then  j := 0;  ii := i1;
-            elif - rel[jj] > rel[ii] then  i := 0;  ii := i1;  fi;
-        od;
-    fi;
-
-    if i = 0 then  rel := - Reversed( rel );  i := length + 1 - j;  fi;
-    if i > 1 then  rel := Concatenation(
-        rel{ [i..length] }, rel{ [1..i-1] } );
-    fi;
-
-    return( rel );
+    return Maximum( largestRotation(rel), largestRotation(-Reversed(rel)) );
 end );
 
 

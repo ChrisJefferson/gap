@@ -348,7 +348,8 @@ DeclareOperation("CosetTableBySubgroup",[IsGroup,IsGroup]);
 ##  <Func Name="CanonicalRelator" Arg='rel'/>
 ##
 ##  <Description>
-##  returns the  canonical  representative  of the  given relator <A>rel</A>.
+##  returns the lexicographically largest cyclic rotation of the letter list
+##  <A>rel</A> or its inverse.
 ##  </Description>
 ##  </ManSection>
 ##
