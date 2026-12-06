@@ -346,4 +346,8 @@ gap> WordProductLetterRep([1], [-1], Immutable([2]), [3]);
 gap> f := FreeGroup(IsSyllableWordsFamily, 1);;
 gap> List([1..3], i -> PositionWord(f.1^2, One(f), i));
 [ 1, 2, 3 ]
+gap> f := FreeMonoid(2);;
+gap> List([1..4], i -> SubstitutedWord(f.1^2,One(f),i,f.2))
+>    = [f.2*f.1^2, f.1*f.2*f.1, f.1^2*f.2, fail];
+true
 gap> STOP_TEST("wordrep.tst");

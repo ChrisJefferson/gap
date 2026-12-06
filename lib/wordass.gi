@@ -809,6 +809,10 @@ InstallOtherMethod(SubstitutedWord,
         [IsAssocWord, IsAssocWord, IsPosInt, IsAssocWord], 0,
 function(u,v,k,z)
 local i;
+  if Length(v) = 0 then
+    if k > Length(u)+1 then return fail; fi;
+    return Subword(u,1,k-1) * z * Subword(u,k,Length(u));
+  fi;
   i := PositionWord(u,v,k);
   # if i= fail then it means that v is not a subword of u after position k
   if i= fail then
