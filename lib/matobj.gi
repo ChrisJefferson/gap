@@ -2189,6 +2189,9 @@ InstallMethod( MultMatrixLeft, "for a mutable IsRowListMatrix and a scalar",
 
 InstallMethod(DeterminantMatrix, ["IsMatrixObj"],
 function( mat )
+  if NrRows(mat) = 0 and NrCols(mat) = 0 then
+    return OneOfBaseDomain(mat);
+  fi;
   return DeterminantMat( Unpack( mat ) );
 end);
 
