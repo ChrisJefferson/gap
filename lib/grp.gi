@@ -3453,6 +3453,9 @@ InstallOtherMethod( PCentralSeries, "pGroup", [ IsGroup ], function( G )
   if not IsPGroup(G) then
     Error("<G> must be a p-group if no prime is given");
   fi;
+  if IsTrivial(G) then
+    return [ G ];
+  fi;
   return PCentralSeries(G,PrimePGroup(G));
 end);
 
