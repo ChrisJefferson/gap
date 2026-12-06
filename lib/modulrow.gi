@@ -269,6 +269,20 @@ InstallMethod( Basis,
 ##
 #M  Coefficients( <B>, <v> )  . .  for a canonical basis of a full row module
 ##
+InstallOtherMethod( Coefficients,
+    "for a row module basis and the empty vector",
+    [ IsBasis, IsList and IsEmpty ],
+    function( B, v )
+    local V;
+    V:= UnderlyingLeftModule( B );
+    if not IsRowModule( V ) then
+      TryNextMethod();
+    elif DimensionOfVectors( V ) = 0 then
+      return [];
+    fi;
+    return fail;
+    end );
+
 InstallMethod( Coefficients,
     "for canonical basis of a full row module",
     IsCollsElms,

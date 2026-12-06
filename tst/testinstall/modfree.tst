@@ -187,4 +187,6 @@ gap> ForAll([GF(2), GF(257), Rationals], function(r)
 >          and z in v and Position(Enumerator(v),z) = 1;
 >    end);
 true
+gap> List([0,1], n -> Coefficients(Basis(FullRowModule(GF(3),n)), []));
+[ [  ], fail ]
 gap> STOP_TEST("modfree.tst");
