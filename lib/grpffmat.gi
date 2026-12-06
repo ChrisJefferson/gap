@@ -169,20 +169,21 @@ InstallMethod( FlushCaches, [],
 ##
 #M  NiceMonomorphism( <ffe-mat-grp> )
 ##
+BindGlobal("FieldForFullMatrixGroupAction", function(grp)
+    local rep;
+    rep := Representative(grp);
+    if IsMatrixObj(rep) then return BaseDomain(rep); fi;
+    return FieldOfMatrixGroup(grp);
+end);
+
 InstallGlobalFunction( NicomorphismFFMatGroupOnFullSpace, function( grp )
-    local   rep, filt,  q,  dim,  field,  xset,  nice;
+    local   rep, filt, dim, field, xset, nice;
 
     rep:= Representative( grp );
-    field:= FieldOfMatrixGroup( grp );
-    q:= Size( field );
+    field:= FieldForFullMatrixGroupAction(grp);
     if IsBlockMatrixRep( rep ) then
       # There is no support for these matrices acting on vectors.
       filt:= IsPlistRep;
-    elif q = 2 and Is8BitMatrixRep( rep ) then
-      # We cannot keep both 'field' and 'Is8BitMatrixRep',
-      # the latter does not admit matrices over GF(2).
-      filt:= IsGF2MatrixRep;
-#TODO: How can we get rid of these hacks?
     else
       filt:= ConstructingFilter( rep );
     fi;
@@ -218,7 +219,7 @@ InstallGlobalFunction( NicomorphismFFMatGroupOnFullSpace, function( grp )
     fi;
     # because we act on the full space we are canonical.
     SetIsCanonicalNiceMonomorphism(nice,true);
-    if q^dim > 10^5 then
+    if Size(field)^dim > 10^5 then
       # store only one big one and have it get thrown out quickly
       FULLGLNICOCACHE[1]:= [ field, dim, filt, nice ];
     else
@@ -247,7 +248,7 @@ local tt;
     tt:=Size(grp);
   fi;
   if IsTrivial(grp)
-     or Size(FieldOfMatrixGroup(Parent(grp)))^DimensionOfMatrixGroup(grp)>tt
+     or Size(FieldForFullMatrixGroupAction(Parent(grp)))^DimensionOfMatrixGroup(grp)>tt
          then
     # if the permutation image would be too large, compute the orbit.
     TryNextMethod();
