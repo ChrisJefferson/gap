@@ -3210,4 +3210,8 @@ gap> SetUserPreference("TransformationDisplayLimit", display);;
 gap> SetUserPreference("NotationForTransformations", notation);;
 
 #
+gap> List([[2,1], [1,0], [1,1/2], [1,3], [1,2,1]], IsFlatKernelOfTransformation);
+[ false, false, false, false, true ]
+
+#
 gap> STOP_TEST("trans.tst");

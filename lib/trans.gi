@@ -286,17 +286,15 @@ InstallMethod(IsFlatKernelOfTransformation, "for a homogeneous list",
 [IsHomogeneousList],
 function(ker)
   local m, i;
-  if Length(ker) = 0 or not IsPosInt(ker[1]) then
+  if IsEmpty(ker) then
     return false;
   fi;
-  m := 1;
+  m := 0;
   for i in ker do
-    if i > m then
-      if m + 1 <> i then
-        return false;
-      fi;
-      m := m + 1;
+    if not IsPosInt(i) or i > m + 1 then
+      return false;
     fi;
+    m := Maximum(m, i);
   od;
   return true;
 end);
