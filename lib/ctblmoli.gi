@@ -107,6 +107,19 @@ end );
 InstallGlobalFunction( CoefficientTaylorSeries, function( numer, r, k, l )
     local i, m, u, v, g, coeff, lower, summand, mu;
 
+    if l < 0 then return 0; fi;
+    if k <= 0 then
+      # The quotient is the polynomial numer * (1-z^r)^(-k).
+      coeff := 0;
+      for i in [0 .. Minimum(-k, QuoInt(l,r))] do
+        m := l - i*r + 1;
+        if m <= Length(numer) then
+          coeff := coeff + (-1)^i * Binomial(-k,i) * numer[m];
+        fi;
+      od;
+      return coeff;
+    fi;
+
     m:= Length( numer ) - 1;
     u:= Int( m / r );
     v:= l mod r;
