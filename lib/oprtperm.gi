@@ -942,6 +942,13 @@ InstallMethod( Earns, "G, ints, gens, perms, act", true,
         TryNextMethod();
     fi;
 
+    if NrMovedPoints(G) > n and not IsTrivial(Stabilizer(G,D,OnTuples)) then
+        # A proper nontrivial normal subgroup of a regular subgroup would
+        # act intransitively and nontrivially on the primitive domain.
+        return Filtered(MinimalNormalSubgroups(G), h -> Size(h) = n
+            and IsElementaryAbelian(h) and IsTransitive(h,D));
+    fi;
+
 #    # Try a shortcut for solvable groups (or if a solvable normal subgroup is
 #    # found).
 #    if DefaultStabChainOptions.tryPcgs  then
@@ -958,7 +965,7 @@ InstallMethod( Earns, "G, ints, gens, perms, act", true,
 #    fi;
 
     fac := Factors(Integers, n );  p := fac[ 1 ];  d := Length( fac );
-    alpha := BasePoint( StabChainMutable( G ) );
+    alpha := D[1];
     G1 := Stabilizer( G, alpha );
 
     # If <G> is regular, it must be cyclic of prime order.
