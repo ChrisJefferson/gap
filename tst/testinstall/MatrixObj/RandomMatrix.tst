@@ -5,7 +5,7 @@ gap> START_TEST( "RandomMatrix.tst" );
 gap> Is8BitMatrixRep( RandomMatrix( GF(9), 10, 5 ) );
 true
 gap> RandomMatrix( GF(9), 0, 1 );
-Error, Is8BitMatrixRep with zero rows not yet supported
+<0x1 plist matrix over GF(3^2)>
 gap> IsPlistMatrixRep( RandomMatrix( Integers, 10, 5 ) );
 true
 gap> IsPlistMatrixRep( RandomMatrix( Integers, 0, 0 ) );

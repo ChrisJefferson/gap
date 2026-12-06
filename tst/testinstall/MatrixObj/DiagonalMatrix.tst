@@ -5,7 +5,7 @@ gap> START_TEST( "DiagonalMatrix.tst" );
 gap> Is8BitMatrixRep( DiagonalMatrix( GF(9), [ 1, 2 ] * Z(3)^0 ) );
 true
 gap> DiagonalMatrix( GF(9), [] );
-Error, Is8BitMatrixRep with zero rows not yet supported
+<0x0 plist matrix over GF(3^2)>
 gap> IsPlistMatrixRep( DiagonalMatrix( Integers, [ 1, 2 ] ) );
 true
 gap> IsPlistMatrixRep( DiagonalMatrix( Integers, [] ) );

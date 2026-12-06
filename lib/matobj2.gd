@@ -1483,7 +1483,7 @@ DeclareAttribute( "RowsOfMatrix", IsMatrixOrMatrixObj );
 #############################################################################
 ##
 #F  DefaultVectorRepForBaseDomain( <D> )
-#F  DefaultMatrixRepForBaseDomain( <D> )
+#F  DefaultMatrixRepForBaseDomain( <D>[, <rows>] )
 ##
 ##  currently undocumented
 ##

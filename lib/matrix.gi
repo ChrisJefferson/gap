@@ -3857,7 +3857,7 @@ InstallTagBasedMethod( DiagonalMatrix,
 InstallMethod( DiagonalMatrix,
     [ "IsSemiring", "IsRowVectorOrVectorObj" ],
     function( R, vector )
-    return DiagonalMatrix( DefaultMatrixRepForBaseDomain( R ), R, vector );
+    return DiagonalMatrix( DefaultMatrixRepForBaseDomain( R, Length(vector) ), R, vector );
     end );
 
 InstallMethod( DiagonalMatrix,
@@ -4022,7 +4022,7 @@ InstallTagBasedMethod( RandomInvertibleMatrix,
 InstallMethod( RandomInvertibleMatrix,
     [ IsRandomSource, IsSemiring, IsInt ],
     function( rs, R, m )
-    return RandomInvertibleMatrix( DefaultMatrixRepForBaseDomain( R ), rs, R, m );
+    return RandomInvertibleMatrix( DefaultMatrixRepForBaseDomain( R, m ), rs, R, m );
     end );
 
 InstallMethod( RandomInvertibleMatrix,
@@ -4034,7 +4034,7 @@ InstallMethod( RandomInvertibleMatrix,
 InstallMethod( RandomInvertibleMatrix,
     [ IsSemiring, IsInt ],
     function( R, m )
-    return RandomInvertibleMatrix( DefaultMatrixRepForBaseDomain( R ), GlobalMersenneTwister, R, m );
+    return RandomInvertibleMatrix( DefaultMatrixRepForBaseDomain( R, m ), GlobalMersenneTwister, R, m );
     end );
 
 InstallMethod( RandomInvertibleMatrix,
@@ -4117,7 +4117,7 @@ InstallTagBasedMethod( RandomMatrix,
 InstallMethod( RandomMatrix,
     [ IsRandomSource, IsSemiring, IsInt, IsInt ],
     function( rs, R, m, n )
-    return RandomMatrix( DefaultMatrixRepForBaseDomain( R ), rs, R, m, n );
+    return RandomMatrix( DefaultMatrixRepForBaseDomain( R, m ), rs, R, m, n );
     end );
 
 InstallMethod( RandomMatrix,
@@ -4129,7 +4129,7 @@ InstallMethod( RandomMatrix,
 InstallMethod( RandomMatrix,
     [ IsSemiring, IsInt, IsInt ],
     function( R, m, n )
-    return RandomMatrix( DefaultMatrixRepForBaseDomain( R ), GlobalMersenneTwister, R, m, n );
+    return RandomMatrix( DefaultMatrixRepForBaseDomain( R, m ), GlobalMersenneTwister, R, m, n );
     end );
 
 InstallMethod( RandomMatrix,

@@ -122,7 +122,7 @@ gap> ZeroMatrix(Integers mod 4, 2, 0);
 gap> ZeroMatrix(GF(2), 2, 3);
 <a 2x3 matrix over GF2>
 gap> ZeroMatrix(GF(2), 0, 3);
-Error, IsGF2MatrixRep with zero rows not yet supported
+<0x3 plist matrix over GF(2)>
 gap> ZeroMatrix(GF(2), 2, 0);
 <a 2x0 matrix over GF2>
 
@@ -130,7 +130,7 @@ gap> ZeroMatrix(GF(2), 2, 0);
 gap> ZeroMatrix(GF(3), 2, 3);
 [ [ 0*Z(3), 0*Z(3), 0*Z(3) ], [ 0*Z(3), 0*Z(3), 0*Z(3) ] ]
 gap> ZeroMatrix(GF(3), 0, 3);
-Error, Is8BitMatrixRep with zero rows not yet supported
+<0x3 plist matrix over GF(3)>
 gap> ZeroMatrix(GF(3), 2, 0);
 < mutable compressed matrix 2x0 over GF(3) >
 
@@ -138,7 +138,7 @@ gap> ZeroMatrix(GF(3), 2, 0);
 gap> ZeroMatrix(GF(4), 2, 3);
 [ [ 0*Z(2), 0*Z(2), 0*Z(2) ], [ 0*Z(2), 0*Z(2), 0*Z(2) ] ]
 gap> ZeroMatrix(GF(4), 0, 3);
-Error, Is8BitMatrixRep with zero rows not yet supported
+<0x3 plist matrix over GF(2^2)>
 gap> ZeroMatrix(GF(4), 2, 0);
 < mutable compressed matrix 2x0 over GF(4) >
 

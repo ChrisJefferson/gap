@@ -162,7 +162,11 @@ function( basedomain )
     return IsPlistVectorRep;
 end);
 InstallGlobalFunction( DefaultMatrixRepForBaseDomain,
-function( basedomain )
+function( basedomain, rows... )
+    # Packed finite-field matrices store their column count in the first row.
+    if rows = [0] then
+        return IsPlistMatrixRep;
+    fi;
     if IsFinite(basedomain) and IsField(basedomain) and Size(basedomain) = 2 then
         return IsGF2MatrixRep;
     elif IsFinite(basedomain) and IsField(basedomain) and Size(basedomain) <= 256 and IsFFECollection(basedomain) then
@@ -426,7 +430,7 @@ InstallMethod( Matrix,
 
 InstallMethod( Matrix,
     [ IsSemiring, IsList, IsInt ],
-    { R, list, nrCols } -> NewMatrix( DefaultMatrixRepForBaseDomain( R ),
+    { R, list, nrCols } -> NewMatrix( DefaultMatrixRepForBaseDomain( R, Length(list) ),
                                       R, nrCols, list ) );
 
 InstallMethod( Matrix,
@@ -450,7 +454,7 @@ end );
 
 InstallMethod( Matrix,
     [ IsSemiring, IsMatrixObj ],
-    { R, M } -> NewMatrix( DefaultMatrixRepForBaseDomain( R ),
+    { R, M } -> NewMatrix( DefaultMatrixRepForBaseDomain( R, NrRows(M) ),
                            R, NrCols( M ), Unpack( M ) ) );
 # TODO: can we do better? encourage MatrixObj implementors to overload this?
 
@@ -546,7 +550,7 @@ InstallMethod( ZeroMatrix,
   [IsSemiring, IsInt, IsInt],
   function( basedomain, rows, cols )
     if rows < 0 or cols < 0 then Error("ZeroMatrix: the number of rows and cols must be non-negative"); fi;
-    return NewZeroMatrix( DefaultMatrixRepForBaseDomain(basedomain), basedomain, rows, cols );
+    return NewZeroMatrix( DefaultMatrixRepForBaseDomain(basedomain, rows), basedomain, rows, cols );
   end );
 
 InstallMethod( ZeroMatrix,
@@ -590,7 +594,7 @@ InstallMethod( IdentityMatrix,
   [IsSemiring, IsInt],
   function( basedomain, dim )
     if dim < 0 then Error("IdentityMatrix: the dimension must be non-negative"); fi;
-    return NewIdentityMatrix( DefaultMatrixRepForBaseDomain(basedomain), basedomain, dim );
+    return NewIdentityMatrix( DefaultMatrixRepForBaseDomain(basedomain, dim), basedomain, dim );
   end );
 
 InstallMethod( IdentityMatrix,
