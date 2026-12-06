@@ -1236,8 +1236,8 @@ InstallMethod( NaturalHomomorphismBySubAlgebraModule,
     SetIsSurjective( nathom, true );
 
     # Enter the preimages info.
-    nathom!.basisimage:= Basis( qmod );
     if IsBound(f!.preimagesbasisimage) then
+        nathom!.basisimage:= Basis( qmod );
         nathom!.preimagesbasisimage:= f!.preimagesbasisimage;
     fi;
     SetKernelOfAdditiveGeneralMapping( nathom, W );
