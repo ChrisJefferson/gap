@@ -158,22 +158,26 @@ if IsHPCGAP then
 fi;
 
 InstallMethod(NewFloat, [IsIEEE754FloatRep,IsRat], -1, function(filter,obj)
-    local num, den, extra, N;
+    local num, den, exp, step, scaled, mantissa, rem;
     num := NumeratorRat(obj);
     den := DenominatorRat(obj);
-    extra := QuoInt(num, den);
-    num := RemInt(num, den);
-    N := Log2Int(den);
-    # Avoid overflows in the conversion of numerator and denominator: if they
-    # are too big, shift them down until they (barely) fit. This hardcodes
-    # assumptions about the precision of IsIEEE754FloatRep. It also does not
-    # try to minimize the numerical error of the computation, but it should be
-    # at least reasonably close overall.
-    if N >= 1023 then
-        num := QuoInt(num, 2^(N-1022));
-        den := QuoInt(den, 2^(N-1022));
+    if AbsInt(num) <= 2^53 and den <= 2^53 then
+        return NewFloat(filter, num) / NewFloat(filter, den);
     fi;
-    return NewFloat(filter, extra) + NewFloat(filter, num) / NewFloat(filter, den);
+    exp := Log2Int(AbsInt(num)) - Log2Int(den);
+    if exp > 1024 then return NewFloat(filter, SignInt(num) * 2^1024); fi;
+    if exp < -1075 then return SignInt(num) * NewFloat(filter, 0); fi;
+    if AbsInt(num) < den * 2^exp then exp := exp - 1; fi;
+    # Subnormal numbers use the same spacing as the smallest normal number.
+    step := Maximum(exp - 52, -1074);
+    scaled := AbsInt(num) / (den * 2^step);
+    den := DenominatorRat(scaled);
+    mantissa := QuoInt(NumeratorRat(scaled), den);
+    rem := 2 * RemInt(NumeratorRat(scaled), den);
+    if rem > den or (rem = den and IsOddInt(mantissa)) then
+        mantissa := mantissa + 1;
+    fi;
+    return SignInt(num) * LdExp(NewFloat(filter, mantissa), step);
 end);
 
 InstallMethod(MakeFloat, [IsIEEE754FloatRep,IsRat], -1, function(filter,obj)
