@@ -519,6 +519,7 @@ local   B, S, L, T, i, j;
         Info(InfoCoh,1,"OCOneCoboundaries: group is trivial");
         ocr.oneCoboundaries:=FullRowSpace(ocr.field,0);
         ocr.centralizer:=SubgroupNC(ocr.group,ocr.modulePcgs);
+        OCAddToFunctions(ocr);
         return ocr.oneCoboundaries;
     fi;
 
@@ -1169,6 +1170,13 @@ local   cobounds,cocycles,    # base of one coboundaries and cocycles
     # and  the  cobounds.  If  the 'smallGeneratingSet' is given,get the big
     # matrices and vectors.
     cobounds:=BasisVectors(Basis(OCOneCoboundaries(ocr)));
+    if IsEmpty(ocr.generators) then
+        ocr.complement:=TrivialSubgroup(ocr.group);
+        ocr.complementGens:=[];
+        ocr.oneCocycles:=ocr.oneCoboundaries;
+        OCAddToFunctions(ocr);
+        return ocr.oneCocycles;
+    fi;
 
     # If  we  only want normal complements,the group of cobounds must be
     # trivial,  otherwise  there  are  no  normal  ones  as  the  conjugated
