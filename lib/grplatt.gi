@@ -2408,6 +2408,9 @@ local hom,F,cl,cls,lcl,sub,sel,unsel,i,j,rmNonMax;
   fi;
   hom:=NaturalHomomorphismByNormalSubgroup(G,N);
   F:=Image(hom,G);
+  if IsTrivial(F) then
+    return rec(subgroups:=[], inclusions:=[]);
+  fi;
   unsel:=[1,Size(F)];
   cl:=Filtered(ConjugacyClassesSubgroups(F),
                i->not Size(Representative(i)) in unsel);
