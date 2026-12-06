@@ -567,6 +567,10 @@ local p, j, f, fj, g, q, gj, m, k, i;
     f:=1;
     for j in [1..Length(moduli)] do
       if e[j]<>0 then
+        if moduli[j]=0 then
+          p:=j;
+          break;
+        fi;
         g:=moduli[j]/Gcd(moduli[j],e[j]); # local order
         if g>f then
           f:=g;
