@@ -5189,7 +5189,6 @@ static Obj FuncQUOTREM_COEFFS_VEC8BIT(Obj self, Obj vl, Obj ll, Obj vrshifted)
     Obj  rem, quot, ret, info;
     UInt elts;
     Int  ill, lr;
-    Obj  type;
 
     RequireVec8BitRep(SELF_NAME, vl);
     RequirePlainList(SELF_NAME, vrshifted);
@@ -5210,12 +5209,9 @@ static Obj FuncQUOTREM_COEFFS_VEC8BIT(Obj self, Obj vl, Obj ll, Obj vrshifted)
     ResizeVec8Bit(rem, ill, 0);
     elts = ELS_BYTE_FIELDINFO_8BIT(info);
     lr = INT_INTOBJ(ELM_PLIST(vrshifted, elts + 1));
-    quot = NewWordSizedBag(T_DATOBJ, SIZE_VEC8BIT(ill - lr + 1, elts));
-    type = TypeVec8Bit(q, 1);
-    SetTypeDatObj(quot, type);
-    SET_FIELD_VEC8BIT(quot, q);
-    SET_LEN_VEC8BIT(quot, ill - lr + 1);
-    ReduceCoeffsVec8Bit(rem, vrshifted, quot);
+    quot = ZeroVec8Bit(q, ill < lr ? 0 : ill - lr + 1, 1);
+    if (ill >= lr)
+        ReduceCoeffsVec8Bit(rem, vrshifted, quot);
     ret = NEW_PLIST(T_PLIST_TAB, 2);
     SET_LEN_PLIST(ret, 2);
     SET_ELM_PLIST(ret, 1, quot);

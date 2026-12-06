@@ -3870,8 +3870,9 @@ FuncQUOTREM_COEFFS_GF2VEC(Obj self, Obj vec1, Obj len1, Obj vec2, Obj len2)
     memcpy(BLOCKS_GF2VEC(remv), CONST_BLOCKS_GF2VEC(vec1),
            ((len1a + BIPEB - 1) / BIPEB) * sizeof(UInt));
 
-    NEW_GF2VEC(quotv, TYPE_LIST_GF2VEC, len1a - len2a + 1);
-    ReduceCoeffsGF2Vec(remv, vec2, len2a, quotv);
+    NEW_GF2VEC(quotv, TYPE_LIST_GF2VEC, len1a < len2a ? 0 : len1a - len2a + 1);
+    if (len1a >= len2a)
+        ReduceCoeffsGF2Vec(remv, vec2, len2a, quotv);
 
     ret = NEW_PLIST(T_PLIST_TAB, 2);
     SET_LEN_PLIST(ret, 2);
