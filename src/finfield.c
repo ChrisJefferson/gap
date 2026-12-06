@@ -1166,8 +1166,6 @@ static Obj FiltIS_FFE(Obj self, Obj obj)
 **  'LogFFE'  returns the logarithm of  the nonzero finite  field element <z>
 **  with respect to the root <r> which must lie in the same field like <z>.
 */
-static Obj LOG_FFE_LARGE;
-
 static Obj FuncLOG_FFE_DEFAULT(Obj self, Obj opZ, Obj opR)
 {
     FFV                 vZ, vR;         // value of left, right
@@ -1207,7 +1205,9 @@ static Obj FuncLOG_FFE_DEFAULT(Obj self, Obj opZ, Obj opR)
     }
     else {
         fX = CommonFF( fZ, DegreeFFE(opZ), fR, DegreeFFE(opR) );
-        if ( fX == 0 )  return CALL_2ARGS( LOG_FFE_LARGE, opZ, opR );
+        // Every power of opR belongs to its own small field.
+        if (fX == 0)
+            return Fail;
         qX = SIZE_FF( fX );
         // if ( vZ != 0 )  vZ = (qX-1) / (qZ-1) * (vZ-1) + 1;
         if ( vZ != 0 )  vZ = ((qX-1) * (vZ-1)) / (qZ-1) + 1;
@@ -1467,7 +1467,6 @@ static Int InitKernel (
     ImportFuncFromLibrary( "DIFF_FFE_LARGE", &DIFF_FFE_LARGE );
     ImportFuncFromLibrary( "PROD_FFE_LARGE", &PROD_FFE_LARGE );
     ImportFuncFromLibrary( "QUO_FFE_LARGE",  &QUO_FFE_LARGE  );
-    ImportFuncFromLibrary( "LOG_FFE_LARGE",  &LOG_FFE_LARGE  );
 
     // init filters and functions
     InitHdlrFiltsFromTable( GVarFilts );

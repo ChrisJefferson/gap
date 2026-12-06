@@ -130,18 +130,10 @@ end );
 #O  DIFF_FFE_LARGE
 #O  PROD_FFE_LARGE
 #O  QUO_FFE_LARGE
-#O  LOG_FFE_LARGE
 ##
 ##  If the {\GAP} kernel cannot handle the addition, multiplication etc.
 ##  of internally represented FFEs then it delegates to the library without
 ##  checking the characteristic; therefore this check must be done here.
-##  (Note that `LogFFE' is an operation for which the kernel does not know
-##  a table of methods, so the check for equal characteristic is done by
-##  the method selection.
-#T  Note that `LogFFEHandler' would not need to call `LOG_FFE_DEFAULT';
-#T  if the two arguments <z>, <r> are represented w.r.t. incompatible fields
-#T  then either <z> can be represented in the field of <r> or the logarithm
-#T  does not exist.
 ##
 
 DeclareOperation("SUM_FFE_LARGE", [IsFFE and IsInternalRep,
@@ -192,10 +184,6 @@ InstallOtherMethod(QUO_FFE_LARGE,  [IsFFE and IsInternalRep,
   TryNextMethod();
 end);
 
-
-BIND_GLOBAL( "LOG_FFE_LARGE", function( x, y )
-    Error( "not supported yet -- this should never happen" );
-end );
 
 #############################################################################
 ##
