@@ -707,7 +707,7 @@ InstallMethod( \=,
      0,
 
 function( a, b )
-    return (a![1] = b![1]) and (a![2] = b![2]);
+    return a![2] = b![2] and (a![2] = 0 or a![1] = b![1]);
 end );
 
 
@@ -723,6 +723,12 @@ InstallMethod( \<,
      0,
 
 function( a, b )
+    # Compare every representation of zero at the position of [0,0].
+    if a![2] = 0 then
+        return b![2] <> 0 and b![1] >= 0;
+    elif b![2] = 0 then
+        return a![1] < 0;
+    fi;
     if a![1] = b![1]  then
         return a![2] < b![2];
     else
