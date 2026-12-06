@@ -850,9 +850,14 @@ local aug,w,pres,f,fam,opt;
   f:=FpGroupPresentation(pres,str);
 
   # images for the old primary generators
-  aug.primaryImages:=Immutable(List(
-        TzImagesOldGens(pres){[1..Length(aug.primaryGeneratorWords)]},
-        i->MappedWord(i,GeneratorsOfPresentation(pres),GeneratorsOfGroup(f))));
+  if IsEmpty(GeneratorsOfGroup(f)) then
+    aug.primaryImages:=Immutable(ListWithIdenticalEntries(
+        Length(aug.primaryGeneratorWords),One(f)));
+  else
+    aug.primaryImages:=Immutable(List(
+          TzImagesOldGens(pres){[1..Length(aug.primaryGeneratorWords)]},
+          i->MappedWord(i,GeneratorsOfPresentation(pres),GeneratorsOfGroup(f))));
+  fi;
   TrySecondaryImages(aug);
   # generator numbers of the new generators
   w:=List(TzPreImagesNewGens(pres),
