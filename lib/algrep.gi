@@ -876,7 +876,9 @@ InstallMethod( Basis,
 
      local W;
 
-      if not ForAll( vectors, x -> x in V ) then return fail; fi;
+      if Length(vectors) <> Dimension(V) or not ForAll(vectors, x -> x in V) then
+          return fail;
+      fi;
 
       W:= VectorSpace( LeftActingDomain(V), List( vectors, ExtRepOfObj ) );
       if Dimension( W ) <> Length( vectors ) then return fail; fi;
