@@ -543,12 +543,8 @@ InstallGlobalFunction( RandomIsomorphismTest, function( list, n )
                 found := false;
                 j     := 1;
                 while not found and j <= Length( list ) do
-                    if j <> i then
-                        if code in codes[j] then
-                            found := true;
-                        else
-                            j := j + 1;
-                        fi;
+                    if j <> i and list[i].order = list[j].order and code in codes[j] then
+                        found := true;
                     else
                         j := j + 1;
                     fi;
