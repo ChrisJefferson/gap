@@ -30,6 +30,8 @@ gap> mat:= [[1,2,1],[1,0,1],[2,2,2]];;
 gap> M:= NewMatrix( IsPlistMatrixRep, GF(5), 3, mat*Z(5)^0 );;
 gap> DeterminantMatrix( M );
 0*Z(5)
+gap> DeterminantMatrixDestructive( M );
+0*Z(5)
 
 #
 gap> STOP_TEST( "DeterminantMatrix.tst" );

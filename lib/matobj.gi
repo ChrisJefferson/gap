@@ -2191,3 +2191,9 @@ InstallMethod(DeterminantMatrix, ["IsMatrixObj"],
 function( mat )
   return DeterminantMat( Unpack( mat ) );
 end);
+
+InstallMethod(DeterminantMatrixDestructive, [IsMatrixObj and IsMutable],
+function(mat)
+  if IsMatrix(mat) then TryNextMethod(); fi;
+  return DeterminantMatrix(mat);
+end);

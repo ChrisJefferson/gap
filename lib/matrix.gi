@@ -1620,7 +1620,7 @@ end);
 ##
 InstallMethod( DeterminantMatDestructive,
     "fraction-free method",
-    [ IsMatrixOrMatrixObj and IsMutable],
+    [ IsMatrix and IsMutable ],
     function ( mat )
     local   det, sgn, row, zero, m, i, j, k, mult, row2, piv;
 
@@ -1691,7 +1691,7 @@ end);
 ##  through here also.
 ##
 InstallMethod( DeterminantMatDestructive,"non fraction free",
-    [ IsMatrixOrMatrixObj and IsFFECollColl and IsMutable],
+    [ IsMatrix and IsFFECollColl and IsMutable ],
 function( mat )
     local   m,  zero,  det,  sgn,  k,  j,  row,  l, row2, x;
 
