@@ -2690,7 +2690,9 @@ function(s,l,lsu,inputs,tabuslots)
       Error("inputs must be a list of the same length as the inputs of s");
       return fail;
   fi;
-  tabuslots := Set(tabuslots);
+  # Overwriting one input must preserve any other input mapped to the same slot.
+  tabuslots := Union(tabuslots, List(Filtered(Collected(inputs),
+                                     pair -> pair[2] > 1), pair -> pair[1]));
   trans := ShallowCopy(inputs);   # we start with this translation
   max := nrinps;
   nextnew := FindNextNew(0);

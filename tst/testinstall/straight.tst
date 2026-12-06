@@ -108,5 +108,12 @@ gap> ResultOfStraightLineProgram( RestrictOutputsOfSLP( prg0, [] ), gens );
 gap> ResultOfStraightLineProgram( NewCompositionOfStraightLinePrograms( prg0, prg3 ), gens );
 [  ]
 
+# Two formal inputs can refer to the same original slot.
+gap> over:= StraightLineProgram( [ [ [ 1, 2 ], 1 ], [ 2, 1 ] ], 2 );;
+gap> prg:= NewProductOfStraightLinePrograms( over, [ 1, 1 ],
+>              StraightLineProgram( [ [ 1, 1 ] ], 1 ), [ 2 ], 2 );;
+gap> ResultOfStraightLineProgram( prg, gens );
+x*y
+
 #
 gap> STOP_TEST( "straight.tst" );
