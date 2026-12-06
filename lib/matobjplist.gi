@@ -1336,11 +1336,10 @@ InstallMethod( InverseSameMutability,
 InstallMethod( RankMat,
   [ "IsPlistMatrixRep" ],
   function( M )
-    M:= M![ROWSPOS];
-    if Length( M ) = 0 then
+    if NrRows(M) = 0 or NrCols(M) = 0 then
       return 0;
     fi;
-    return RankMat( List( M, x -> x![ELSPOS] ) );
+    return RankMat( List( M![ROWSPOS], x -> x![ELSPOS] ) );
   end );
 
 InstallMethodWithRandomSource( Randomize,
