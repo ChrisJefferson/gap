@@ -360,10 +360,22 @@ CallFuncList( function()
 
 # Avoid polluting the namespace with these functions of somewhat limited interest.
   local
+    SubgroupByMatrices,
     SylowSubgroupOfWreathProduct,
     MaximalUnipotentSubgroupOfNaturalGL,
     SylowSubgroupOfTorusOfNaturalGL,
     SylowSubgroupOfNaturalGL;
+
+# The constructions below produce list matrices. A natural GL can also be
+# represented by matrix objects with a different element family.
+SubgroupByMatrices := function(gl,gens)
+  local one;
+  one := One(gl);
+  if not IsList(one) then
+    gens := List(gens,x -> Immutable(Matrix(x,one)));
+  fi;
+  return Subgroup(gl,gens);
+end;
 
 # Return a Sylow p-subgroup of Sym(k) wreath Sym(m)
 SylowSubgroupOfWreathProduct := function( k, m, p )
@@ -391,7 +403,7 @@ MaximalUnipotentSubgroupOfNaturalGL := function( gl )
   if IsPosInt(q) then q := GF(q); fi;
   o := One(q);
   z := Zero(q);
-  u := Subgroup( gl,
+  u := SubgroupByMatrices( gl,
     Concatenation(
       List( [1..n-1], r ->
         List( Basis( q ), b ->
@@ -435,7 +447,7 @@ SylowSubgroupOfTorusOfNaturalGL := function( gl, pi, p )
     mat{orb}{orb} := CompanionMat( MinimalPolynomial( gfq, Z(q^k) ) )^( (q^k-1)/p^PadicValuation(q^k-1,p));
     return ImmutableMatrix( gfq, mat, true );
   end );
-  sub := Subgroup( gl, gens );
+  sub := SubgroupByMatrices( gl, gens );
   SetIsAbelian( sub, true );
   SetAbelianInvariants( sub, AbelianInvariantsOfList( List( orbs, orb -> p^PadicValuation(q^Size(orb)-1,p) ) ) );
   SetSize( sub, Product( AbelianInvariants( sub ) ) );
@@ -479,9 +491,9 @@ SylowSubgroupOfNaturalGL := function( gl, p )
       Add( pi, [s+1..s+2^k] );
       s := s+2^k;
     until n = s;
-    syl := Subgroup( gl, Concatenation( List( pi, function( part )
+    syl := SubgroupByMatrices( gl, Concatenation( List( pi, function( part )
       local one, prm;
-      one := One(gl);
+      one := IdentityMat(n,GF(q));
       if Size( part ) = 1
       then return List( GeneratorsOfGroup( syl1 ),
         function( x )
@@ -512,7 +524,7 @@ SylowSubgroupOfNaturalGL := function( gl, p )
     syl := SylowSubgroupOfTorusOfNaturalGL( gl, pi, p );
     if n >= p*k or ( p = 2 and k <= n ) then # non-abelian sylow
       prm := SylowSubgroupOfWreathProduct( k, Int(n/k), p );
-      syl2 := Subgroup( gl, Concatenation( List( GeneratorsOfGroup( prm ), pi -> PermutationMat( pi, n, GF(q) ) ),
+      syl2 := SubgroupByMatrices( gl, Concatenation( List( GeneratorsOfGroup( prm ), pi -> PermutationMat( pi, n, GF(q) ) ),
         GeneratorsOfGroup( syl ) ) );
       SetSize( syl2, Size(prm)*Size(syl) );
       syl := syl2;
