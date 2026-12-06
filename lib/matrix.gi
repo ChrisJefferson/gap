@@ -2512,11 +2512,17 @@ InstallMethod( Eigenvalues,
 #M  Eigenspaces( <F>, <A> )
 ##
 InstallMethod( Eigenspaces,
-    "for a matrix",
-    [ IsField, IsMatrix ],
+    "for a matrix or matrix object",
+    [ IsField, IsMatrixOrMatrixObj ],
     function( F, A )
-        return List( Eigenvalues(F,A), eval ->
-            VectorSpace( F, TriangulizedNullspaceMat(A - eval*One(A)) ) );
+        return List(Eigenvalues(F,A), function(eval)
+            local basis;
+            basis := TriangulizedNullspaceMat(A - eval*One(A));
+            if IsMatrixObj(basis) and not IsMatrix(basis) then
+                basis := RowsOfMatrix(basis);
+            fi;
+            return VectorSpace(F,basis);
+        end);
     end );
 
 #############################################################################
@@ -2524,8 +2530,8 @@ InstallMethod( Eigenspaces,
 #M  Eigenvectors( <F>, <A> )
 ##
 InstallMethod( Eigenvectors,
-    "for a matrix",
-    [ IsField, IsMatrix ],
+    "for a matrix or matrix object",
+    [ IsField, IsMatrixOrMatrixObj ],
     function( F, A )
         return Concatenation( List( Eigenspaces(F,A),
                                     esp -> AsList(Basis(esp)) ) );
