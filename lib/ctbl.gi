@@ -6728,6 +6728,7 @@ InstallGlobalFunction( CharacterTableOfNormalSubgroup,
           chi,            # loop over irreducibles of `tbl'
           char,           # one character values list for `result'
           result,         # result table
+          subtable, subcl, reps, positions,
           inverse,        # inverse map of `classes'
           p;              # loop over primes
 
@@ -6775,6 +6776,16 @@ InstallGlobalFunction( CharacterTableOfNormalSubgroup,
         Add( irreducibles, MakeImmutable( char ) );
       fi;
     od;
+
+    if Length(irreducibles) <> nccl and HasUnderlyingGroup(tbl) then
+      # Some irreducibles occur only with multiplicity in restrictions.
+      subtable:= CharacterTable(NormalSubgroupClasses(tbl,classes));
+      subcl:= ConjugacyClasses(subtable);
+      if Length(subcl) <> nccl then return fail; fi;
+      reps:= List(ConjugacyClasses(tbl){classes},Representative);
+      positions:= List(reps,x->PositionProperty(subcl,c->x in c));
+      irreducibles:= List(Irr(subtable), chi->ValuesOfClassFunction(chi){positions});
+    fi;
 
     if Length( irreducibles ) <> nccl then
       p:= Size( tbl ) / size;
