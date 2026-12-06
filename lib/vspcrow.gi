@@ -1906,7 +1906,9 @@ BindGlobal( "NumberElement_ExtendedVectorsFF", function( enum, elm )
     # We exploit that NumberFFVector is defined by position in a sorted list
     # of all vectors. Therefore, for coefficients v1, ..., vn, we have
     # NumberFFVector([v1,...,vn,1],q) = NumberFFVector([v1,...,vn],q)*q+1
-    return QuoInt( NumberFFVector( elm, enum!.q ), enum!.q ) + 1;
+    elm := NumberFFVector( elm, enum!.q );
+    if elm = fail then return fail; fi;
+    return QuoInt( elm, enum!.q ) + 1;
 end );
 
 BindGlobal( "Length_ExtendedVectors", T -> Length( T!.spaceEnumerator ) );

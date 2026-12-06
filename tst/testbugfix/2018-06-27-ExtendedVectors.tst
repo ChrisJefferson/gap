@@ -24,3 +24,8 @@ gap> Position(A,ImmutableVector(GF(3),[1,0,1]*Z(3)^0));
 2
 gap> Position(A,ImmutableVector(GF(3),[0,1,1]*Z(3)^0));
 fail
+
+# A packed vector can contain an element outside the prime field.
+gap> A:= ExtendedVectors(GF(3)^1);;
+gap> Position(A,ImmutableVector(GF(9),[Z(9),One(GF(9))]));
+fail
