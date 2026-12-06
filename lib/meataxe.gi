@@ -26,6 +26,8 @@ local l,f,dim,m;
     if IsList(mat) and IsEmpty(mat) then
       return Immutable(NewZeroMatrix(IsPlistMatrixRep,f,0,0));
     fi;
+    # The MeatAxe changes basis using ordinary matrices over f.
+    if not IsList(mat) and NrRows(mat)>0 then mat:=Unpack(mat); fi;
     return ImmutableMatrix(f,mat);
   end);
 
