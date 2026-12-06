@@ -28,6 +28,13 @@ DeclareRepresentation( "IsUnsortedPcgsRep", IsPcgsDefaultRep );
 DeclareRepresentation( "IsSortedPcgsRep", IsUnsortedPcgsRep );
 
 
+InstallMethod( IsFamilyPcgs, "compare with the defining pcgs", [ IsPcgs ],
+function( pcgs )
+    local fam;
+    fam := ElementsFamily(FamilyObj(pcgs));
+    return HasDefiningPcgs(fam) and DefiningPcgs(fam) = pcgs;
+end );
+
 #############################################################################
 ##
 #M  PcgsByPcSequenceNC( <fam>, <pcs> )
