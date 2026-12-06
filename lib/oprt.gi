@@ -259,8 +259,8 @@ InstallMethod( Enumerator, "for external subset with home enumerator",
     local   G,  henum,  gens,  acts,  act,  sublist,  pnt,  pos;
 
     henum := HomeEnumerator( xset );
-    if IsPlistRep(henum) and not IsSSortedList(henum) then
-      TryNextMethod(); # there is no reason to use the home enumerator
+    if IsExternalOrbit(xset) and IsPlistRep(henum) and not IsSSortedList(henum) then
+      TryNextMethod(); # a single orbit can be enumerated directly
     fi;
 
     G := ActingDomain( xset );
