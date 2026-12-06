@@ -46,6 +46,16 @@ InstallMethod( GeneratorsOfLeftModule,
 
 #############################################################################
 ##
+#M  GeneratorsOfLeftOperatorRingWithOne( <F> )
+##
+InstallMethod( GeneratorsOfLeftOperatorRingWithOne,
+    "for a finite field",
+    [ IsField and IsFinite ],
+    GeneratorsOfLeftModule );
+
+
+#############################################################################
+##
 #M  Random( <F> ) . . . . . . . . . . . .  random element from a finite field
 ##
 ##  We have special methods for finite prime fields and for fields with
