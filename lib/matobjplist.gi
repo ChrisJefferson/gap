@@ -1133,11 +1133,17 @@ InstallMethod( \*,
 
 InstallMethod( \=,
   [ "IsPlistMatrixRep", "IsPlistMatrixRep" ],
-  { a, b } -> EQ_LIST_LIST_DEFAULT( a![ROWSPOS], b![ROWSPOS] ) );
+  { a, b } -> a![RLPOS] = b![RLPOS] and
+              EQ_LIST_LIST_DEFAULT( a![ROWSPOS], b![ROWSPOS] ) );
 
 InstallMethod( \<,
   [ "IsPlistMatrixRep", "IsPlistMatrixRep" ],
-  { a, b } -> LT_LIST_LIST_DEFAULT( a![ROWSPOS], b![ROWSPOS] ) );
+  function( a, b )
+    if IsEmpty(a![ROWSPOS]) and IsEmpty(b![ROWSPOS]) then
+      return a![RLPOS] < b![RLPOS];
+    fi;
+    return LT_LIST_LIST_DEFAULT( a![ROWSPOS], b![ROWSPOS] );
+  end );
 
 # According to "Mutability Status and List Arithmetic":
 # If the result is mutable then
