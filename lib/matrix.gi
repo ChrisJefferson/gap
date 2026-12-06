@@ -2730,7 +2730,7 @@ BindGlobal("DoSemiEchelonMatTransformationDestructive", function(f, mat )
     vectors := [];
 
     T         := IdentityMat( nrows, f );
-    if IsMatrixObj(mat) then
+    if IsMatrixObj(mat) and nrows > 0 then
       T:=Matrix(f,T);
     fi;
     if not IsMatrix(mat) and not IsRowListMatrix(mat) then
