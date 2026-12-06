@@ -174,19 +174,17 @@ InstallOtherMethod( LeftModuleByGenerators,
       typ:=typ and IsGaussianRowSpace;
     else
       # Replace 'mat' by vector objects with base domain containing 'F'.
-      K:= F;
+      K:= BaseDomain( mat[1] );
+      if not IsSubset( K, F ) then
+        K:= ClosureDivisionRing( F, K );
+      fi;
       for row in mat do
-        K:= ClosureDivisionRing( K, BaseDomain( row ) );
+        if not IsSubset( K, BaseDomain( row ) ) then
+          K:= ClosureDivisionRing( K, BaseDomain( row ) );
+        fi;
       od;
       mat:= List( mat, v -> ChangedBaseDomain( v, K ) );
       typ:=typ and IsVectorSpace and IsRowModule and IsNonGaussianRowSpace;
-#FIXME: Setting the filter 'IsNonGaussianRowSpace' enables the handling
-#       via nice bases, but there is currently no support for that
-#       in the case of vector spaces of 'IsVectorObj' objects.
-#       In particular, the 'else' branch does not work.
-#       See https://github.com/gap-system/gap/issues/5347
-#       and https://github.com/gap-system/gap/discussions/5346
-#       for more information.
     fi;
 
     if Length(mat)>0 and ForAny(mat,x->not IsZero(x)) then
@@ -207,6 +205,7 @@ InstallOtherMethod( LeftModuleByGenerators,
 
     SetLeftActingDomain( V, F );
     SetGeneratorsOfLeftModule( V, AsList( mat ) );
+    SetZero( V, Zero( mat[1] ) );
     SetDimensionOfVectors( V, Length( mat[1] ) );
 
     return V;
@@ -269,7 +268,7 @@ InstallHandlingByNiceBasis( "IsNonGaussianRowSpace", rec(
       vgens:= GeneratorsOfLeftModule( V );
       F:= LeftActingDomain( V );
       if not IsEmpty( vgens ) then
-        K:= ClosureField( F, Concatenation( vgens ) );
+        K:= ClosureField( F, Concatenation( List( vgens, Unpack ) ) );
 #T cheaper way?
         return Basis( AsField( Intersection( K, F ), K ) );
       fi;
@@ -278,7 +277,7 @@ InstallHandlingByNiceBasis( "IsNonGaussianRowSpace", rec(
     NiceVector := function( V, v )
       local list, entry, new;
       list:= [];
-      for entry in v do
+      for entry in Unpack( v ) do
         new:= Coefficients( NiceFreeLeftModuleInfo( V ), entry );
         if new = fail then
           return fail;
@@ -300,6 +299,9 @@ InstallHandlingByNiceBasis( "IsNonGaussianRowSpace", rec(
       for i in [ 1 .. Length( v ) / n ] do
         w[i]:= v{ [ n*(i-1)+1 .. n*i ] } * FB;
       od;
+      if IsVectorObj( GeneratorsOfLeftModule( V )[1] ) then
+        return Vector( w, GeneratorsOfLeftModule( V )[1] );
+      fi;
       return w;
       end ) );
 
