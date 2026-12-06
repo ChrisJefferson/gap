@@ -666,7 +666,7 @@ local   G,  D,  act,  fam,  filter,  hom,  i,blockacttest;
       filter:=arg[1];
     elif IsExternalSetByActorsRep( xset )  then
         filter := filter and IsActionHomomorphismByActors;
-    elif     IsMatrixGroup( G )
+    elif     IsMatrixGroup( G ) and not IsEmpty( D )
          and ( IsScalarList( D[ 1 ] ) or IsVectorObj( D[ 1 ] ) ) then
       if  act in [ OnPoints, OnRight ]  then
         # we act linearly. This might be used to compute preimages by linear
