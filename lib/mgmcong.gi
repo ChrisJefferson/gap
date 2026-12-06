@@ -831,11 +831,10 @@ InstallMethod(MeetMagmaCongruences,
         #     of er
         #
         cong := LR2MagmaCongruenceByGeneratingPairsCAT(Source(c1),
-            Intersection(GeneratingPairsOfMagmaCongruence(c1),
-                      GeneratingPairsOfMagmaCongruence(c2)),
+            GeneratorsOfEquivalenceRelationPartition(er),
             IsMagmaCongruence);
 
-        cong!.EquivalenceRelationPartition := EquivalenceRelationPartition(er);
+        SetEquivalenceRelationPartition(cong, EquivalenceRelationPartition(er));
 
         if HasIsAssociative(Source(c1)) and IsAssociative(Source(c1)) then
             SetIsSemigroupCongruence(cong,true);
