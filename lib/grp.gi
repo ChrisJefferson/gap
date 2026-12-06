@@ -5905,10 +5905,11 @@ end);
 #M  HasElementaryAbelianFactorGroup(<G>,<N>)   test whether G/N is el. abelian
 ##
 InstallGlobalFunction(HasElementaryAbelianFactorGroup,function(G,N)
-local gen,p;
+local gen,ord,p;
   if HasIsElementaryAbelian(G) and IsElementaryAbelian(G) then
     return true;
   fi;
+  if IsTrivial(N) then return IsElementaryAbelian(G); fi;
   if not HasAbelianFactorGroup(G,N) then
     return false;
   fi;
@@ -5916,8 +5917,16 @@ local gen,p;
   if gen = [] then
     return true;
   fi;
-  p:=First([2..Order(gen[1])],i->gen[1]^i in N);
-  return IsPrime(p) and ForAll(gen{[2..Length(gen)]},i->i^p in N);
+  ord:=Order(gen[1]);
+  if ord=infinity then
+    # The order of the coset is the index in its cyclic extension of N.
+    p:=Index(ClosureGroup(N,gen[1]),N);
+    if p=infinity or not IsPrimeInt(p) then return false; fi;
+  else
+    p:=First(PrimeDivisors(ord),q->gen[1]^q in N);
+    if p=fail then return false; fi;
+  fi;
+  return ForAll(gen{[2..Length(gen)]},i->i^p in N);
 end);
 
 
