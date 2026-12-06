@@ -1620,10 +1620,11 @@ end);
 ##
 InstallMethod( DeterminantMatDestructive,
     "fraction-free method",
-    [ IsMatrix and IsMutable ],
+    [ IsMatrixOrMatrixObj and IsMutable ],
     function ( mat )
     local   det, sgn, row, zero, m, i, j, k, mult, row2, piv;
 
+    if not IsMatrix(mat) then TryNextMethod(); fi;
     # check that the argument is a square matrix and get the size
     m := NrRows(mat);
     if m = 0 or not IsRectangularTable(mat) or m <> NrCols(mat)  then
@@ -1691,10 +1692,11 @@ end);
 ##  through here also.
 ##
 InstallMethod( DeterminantMatDestructive,"non fraction free",
-    [ IsMatrix and IsFFECollColl and IsMutable ],
+    [ IsMatrixOrMatrixObj and IsFFECollColl and IsMutable ],
 function( mat )
     local   m,  zero,  det,  sgn,  k,  j,  row,  l, row2, x;
 
+    if not IsMatrix(mat) then TryNextMethod(); fi;
     Info( InfoMatrix, 1, "DeterminantMat called" );
 
     # check that the argument is a square matrix, and get the size
