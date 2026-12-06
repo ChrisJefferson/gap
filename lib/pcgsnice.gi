@@ -36,36 +36,59 @@ AttributeMethodByNiceMonomorphism( Pcgs,
     return pcgs;
 end );
 
+# A solvable factor can have a nonsolvable numerator with no home pcgs.
+InstallNiceMonomorphismMethod( ModuloPcgs, [IsGroup, IsGroup], "quotient pcgs",
+    IsIdenticalObj, [1],
+function(G, N)
+    local nice, image, lifts, pcgs;
+    if HasHomePcgs(G) or Pcgs(G) <> fail then
+        TryNextMethod();
+    fi;
+    nice := NiceMonomorphism(G);
+    image := ModuloPcgs(NiceObject(G), ImagesSet(nice,N));
+    if image = fail then return fail; fi;
+    lifts := List(image, x -> PreImagesRepresentativeNC(nice,x));
+    pcgs := PcgsByPcSequenceCons(IsPcgsDefaultRep,
+        IsModuloPcgs and IsHandledByNiceMonomorphism,
+        ElementsFamily(FamilyObj(G)), lifts,
+        [NiceMonomorphism,nice, NiceObject,image, RelativeOrders,RelativeOrders(image),
+         IsPrimeOrdersPcgs,IsPrimeOrdersPcgs(image), IsFiniteOrdersPcgs,IsFiniteOrdersPcgs(image),
+         GroupOfPcgs,G, NumeratorOfModuloPcgs,GeneratorsOfGroup(G),
+         DenominatorOfModuloPcgs,GeneratorsOfGroup(N)]);
+    SetOneOfPcgs(pcgs,One(G));
+    return pcgs;
+end);
+
 #############################################################################
 ##
 #M  DepthOfPcElement( <pcgs>, <g> [ , <from> ] )  . . . via nice monomorphism
 ##
 AttributeMethodByNiceMonomorphismCollElm( DepthOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse ] );
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse ] );
 
 AttributeMethodByNiceMonomorphismCollElmOther( DepthOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse, IsPosInt ] );
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse, IsPosInt ] );
 
 #############################################################################
 ##
 #M  LeadingExponentOfPcElement( <pcgs>, <g> ) . . . . . via nice monomorphism
 ##
 AttributeMethodByNiceMonomorphismCollElm( LeadingExponentOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse ] );
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse ] );
 
 #############################################################################
 ##
 #M  ExponentsOfPcElement( <pcgs>, <g>[, <poss>] ) . . . via nice monomorphism
 ##
 AttributeMethodByNiceMonomorphismCollElm( ExponentsOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse ] );
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse ] );
 
 AttributeMethodByNiceMonomorphismCollElmOther( ExponentsOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse,
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse,
           IsList and IsCyclotomicCollection ] );
 
 AttributeMethodByNiceMonomorphismCollElmOther( ExponentsOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse,
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse,
           IsList and IsEmpty ],
         { pcgs, g, poss } -> [] );
 
@@ -74,4 +97,4 @@ AttributeMethodByNiceMonomorphismCollElmOther( ExponentsOfPcElement,
 #M  ExponentOfPcElement( <pcgs>, <g>, <pos> ) . . . . . via nice monomorphism
 ##
 AttributeMethodByNiceMonomorphismCollElmOther( ExponentOfPcElement,
-        [ IsPcgs, IsMultiplicativeElementWithInverse, IsPosInt ] );
+        [ IsModuloPcgs, IsMultiplicativeElementWithInverse, IsPosInt ] );

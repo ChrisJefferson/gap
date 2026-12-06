@@ -580,7 +580,7 @@ end);
 InstallMethod( PcElementByExponentsNC,
     "generic method for empty lists",
     true,
-    [ IsPcgs,
+    [ IsModuloPcgs,
       IsList and IsEmpty ],
     0,
 
@@ -646,7 +646,7 @@ local elm,i,a;
   od;
 
   if elm=fail then
-    if IsPcgs(pcgs) then
+    if IsModuloPcgs(pcgs) then
       return OneOfPcgs(pcgs);
     else
       return One(pcgs[1]);
@@ -696,7 +696,7 @@ end);
 #M  PcElementByExponentsNC( <pcgs>, <basis>, <empty-list> )
 ##
 InstallOtherMethod( PcElementByExponentsNC, "generic method for empty lists",
-    true, [ IsPcgs, IsList and IsEmpty, IsList and IsEmpty ], 0,
+    true, [ IsModuloPcgs, IsList and IsEmpty, IsList and IsEmpty ], 0,
 function( pcgs, basis, list )
     return OneOfPcgs(pcgs);
 end );
