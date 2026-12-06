@@ -105,7 +105,7 @@ InstallGlobalFunction(InducedGModule, function(g, h, m)
    hdim:=SMTX.Dimension(m);
    F:=SMTX.Field(m);
    if Characteristic(F)=0 then
-       ghom:=GroupHomomorphismByImagesNC(h,Group(mats),gensh,mats);
+       ghom:=GroupHomomorphismByImagesNC(h,Group(mats,IdentityMat(hdim,F)),gensh,mats);
    else
        ghom:=GroupHomomorphismByImages(h,GL(hdim,F),gensh,mats);
    fi;
@@ -134,7 +134,7 @@ InstallGlobalFunction(InducedGModule, function(g, h, m)
       Add(gensim, genim);
    od;
 
-   return GModuleByMats(gensim, F);
+   return GModuleByMats(gensim, gdim, F);
 
 end);
 
@@ -168,7 +168,7 @@ InstallGlobalFunction(PermutationGModule, function(g, F)
    local gens, deg;
    gens:=GeneratorsOfGroup(g);
    deg:=LargestMovedPoint(gens);
-   return GModuleByMats(List(gens,g->PermutationMat(g,deg,F)),F);
+   return GModuleByMats(List(gens,g->PermutationMat(g,deg,F)),deg,F);
 end);
 
 #############################################################################
@@ -187,7 +187,7 @@ InstallGlobalFunction(TensorProductGModule, function(module1, module2)
    mat1:=SMTX.Generators(module1);
    mat2:=SMTX.Generators(module2);
    gens:=List([1..Length(mat1)], i -> KroneckerProduct(mat1[i], mat2[i]));
-   return GModuleByMats(gens, SMTX.Field(module1));
+   return GModuleByMats(gens, SMTX.Dimension(module1)*SMTX.Dimension(module2), SMTX.Field(module1));
 end);
 
 #############################################################################
@@ -203,7 +203,7 @@ InstallGlobalFunction(DirectSumGModule, function(module1, module2)
    TestModulesFitTogether(module1, module2);
    return GModuleByMats(SMTX.MatrixSum(SMTX.Generators(module1),
                                        SMTX.Generators(module2)),
-                        SMTX.Field(module1));
+                        SMTX.Dimension(module1)+SMTX.Dimension(module2), SMTX.Field(module1));
 end);
 
 #############################################################################
@@ -240,7 +240,7 @@ InstallGlobalFunction(WedgeGModule, function(module)
       Add(gens, newmat);
    od;
 
-   return GModuleByMats(gens, F);
+   return GModuleByMats(gens, Binomial(dim,2), F);
 end);
 
 SMTX.Setter:=function(string)

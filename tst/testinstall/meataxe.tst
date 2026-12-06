@@ -46,6 +46,13 @@ gap> Display(MTX.IsomorphismModules(M,M));
  . . 1
 
 #
+# Constructions on actions with empty generating lists still know their dimensions.
+gap> G:=GroupByGenerators([],());; M:=GModuleByMats([],3,GF(2));;
+gap> List([PermutationGModule(G,GF(2)),WedgeGModule(M),DirectSumGModule(M,M),
+>          TensorProductGModule(M,M),InducedGModule(G,G,TrivialGModule(G,Rationals))],
+>         m->[MTX.Dimension(m),MTX.Generators(m)]);
+[ [ 0, [  ] ], [ 3, [  ] ], [ 6, [  ] ], [ 9, [  ] ], [ 1, [  ] ] ]
+
 # Trivial module
 #
 gap> TrivialGModule( GroupByGenerators( [], () ), GF(2) );;
