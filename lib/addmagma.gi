@@ -131,7 +131,7 @@ InstallGlobalFunction( AdditiveMagma, function( arg )
       return AdditiveMagmaByGenerators( arg[1] );
 
     # family plus list of generators
-    elif Length( arg ) = 2 and IsFamily( arg[1] ) and IsList( arg[1] ) then
+    elif Length( arg ) = 2 and IsFamily( arg[1] ) and IsList( arg[2] ) then
       return AdditiveMagmaByGenerators( arg[1], arg[2] );
 
     # generators
@@ -204,7 +204,7 @@ InstallGlobalFunction( AdditiveMagmaWithZero, function( arg )
       return AdditiveMagmaWithZeroByGenerators( arg[1] );
 
     # family plus list of generators
-    elif Length( arg ) = 2 and IsFamily( arg[1] ) and IsList( arg[1] ) then
+    elif Length( arg ) = 2 and IsFamily( arg[1] ) and IsList( arg[2] ) then
       return AdditiveMagmaWithZeroByGenerators( arg[1], arg[2] );
 
     # generators
@@ -281,7 +281,7 @@ InstallGlobalFunction( AdditiveGroup, function( arg )
       return AdditiveGroupByGenerators( arg[1] );
 
     # family plus list of generators
-    elif Length( arg ) = 2 and IsFamily( arg[1] ) and IsList( arg[1] ) then
+    elif Length( arg ) = 2 and IsFamily( arg[1] ) and IsList( arg[2] ) then
       return AdditiveGroupByGenerators( arg[1], arg[2] );
 
     # generators

@@ -55,4 +55,12 @@ gap> AsSemigroup( F );
 <semigroup of size 6, with 2 generators>
 
 #
+gap> F := FamilyObj(Integers mod 4);;
+gap> List([NearAdditiveMagma, NearAdditiveMagmaWithZero, NearAdditiveGroup],
+>         op -> Size(op(F, [])));
+[ 0, 1, 1 ]
+gap> Size(NearAdditiveGroup(F, [ZmodnZObj(2,4)]));
+2
+
+#
 gap> STOP_TEST( "magma.tst" );
