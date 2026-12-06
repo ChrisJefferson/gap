@@ -59,9 +59,11 @@ extern "C" {
 #include "listfunc.h"
 #include "lists.h"
 #include "modules.h"
+#include "objset.h"
 #include "opers.h"
 #include "permutat.h"
 #include "plist.h"
+#include "range.h"
 #include "saveload.h"
 
 #include <stdio.h>      // for snprintf
@@ -774,6 +776,21 @@ static Obj FuncRANK_TRANS_INT(Obj self, Obj f, Obj n)
         }
     }
     return INTOBJ_INT(rank);
+}
+
+// Use a sparse set for fixed points outside the degree. A point list can
+// contain large labels even when the transformation has degree zero.
+static bool FirstOutsidePoint(Obj list, Obj & seen, UInt point)
+{
+    if (IS_RANGE(list))
+        return true;
+    Obj key = INTOBJ_INT(point);
+    if (!seen)
+        seen = NewObjSet();
+    else if (FindObjSet(seen, key) >= 0)
+        return false;
+    AddObjSet(seen, key);
+    return true;
 }
 
 // Returns the rank of the transformation <f> on the <list>, i.e. the number
@@ -2839,6 +2856,7 @@ static Obj FuncCYCLES_TRANS_LIST(Obj self, Obj f, Obj list)
     UInt4 * seen;
     UInt    deg, i, j, pt, nr;
     Obj     out, comp;
+    Obj     outside = 0;
 
     RequireTransformation(SELF_NAME, f);
     RequireSmallList(SELF_NAME, list);
@@ -2860,6 +2878,8 @@ static Obj FuncCYCLES_TRANS_LIST(Obj self, Obj f, Obj list)
         for (i = 1; i <= (UInt)LEN_LIST(list); i++) {
             j = GetPositiveListEntry("CYCLES_TRANS_LIST", list, i) - 1;
             if (j >= deg) {
+                if (!FirstOutsidePoint(list, outside, j + 1))
+                    continue;
                 comp = NEW_PLIST(T_PLIST_CYC, 1);
                 SET_LEN_PLIST(comp, 1);
                 SET_ELM_PLIST(comp, 1, INTOBJ_INT(j + 1));
@@ -2901,6 +2921,8 @@ static Obj FuncCYCLES_TRANS_LIST(Obj self, Obj f, Obj list)
         for (i = 1; i <= (UInt)LEN_LIST(list); i++) {
             j = GetPositiveListEntry("CYCLES_TRANS_LIST", list, i) - 1;
             if (j >= deg) {
+                if (!FirstOutsidePoint(list, outside, j + 1))
+                    continue;
                 comp = NEW_PLIST(T_PLIST_CYC, 1);
                 SET_LEN_PLIST(comp, 1);
                 SET_ELM_PLIST(comp, 1, INTOBJ_INT(j + 1));
