@@ -89,6 +89,26 @@ InstallMethod( NumberRows,
     B -> Length( BasisVectors( B ) ) );
 
 
+# The rows of a semi-echelonized candidate are independent. Its span equals
+# V if the original generators have coordinates in it and span all coordinates.
+BindGlobal( "CheckSpanOfSemiEchelonBasis", function( V, B )
+    local gens, coords;
+    gens:= GeneratorsOfLeftModule( V );
+    if gens = BasisVectors( B ) then
+      return B;
+    fi;
+    if HasDimension( V ) and Length( B ) <> Dimension( V ) then
+      return fail;
+    fi;
+    coords:= List( gens, v -> Coefficients( B, v ) );
+    if fail in coords then return fail; fi;
+    if HasDimension( V ) or IsEmpty( B ) or
+       ( not IsEmpty( coords ) and RankMat( coords ) = Length( B ) ) then
+      return B;
+    fi;
+    return fail;
+end );
+
 #############################################################################
 ##
 #R  IsRelativeBasisDefaultRep( <obj> )

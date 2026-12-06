@@ -422,8 +422,7 @@ InstallMethod( Basis,
     function( V, gens )
     local dims,
           heads,
-          B,
-          v;
+          B;
 
     # Check whether the entries of `gens' are matrices of the right shape.
     dims:= DimensionOfVectors( V );
@@ -434,9 +433,6 @@ InstallMethod( Basis,
 
     # Test whether the vectors form a semi-echelonized basis.
     # (If not then give up.)
-    if Length( gens ) <> Dimension( V ) then
-      return fail;
-    fi;
     heads:= HeadsInfoOfSemiEchelonizedMats( gens, dims );
     if heads = fail then
       TryNextMethod();
@@ -454,17 +450,7 @@ InstallMethod( Basis,
 
     B!.heads:= heads;
 
-    # The basis vectors are linearly independent since they form
-    # a semi-echelonized matrix.
-    # Hence it is sufficient to check whether they generate the space.
-    for v in GeneratorsOfLeftModule( V ) do
-      if Coefficients( B, v ) = fail then
-        return fail;
-      fi;
-    od;
-
-    # Return the basis.
-    return B;
+    return CheckSpanOfSemiEchelonBasis( V, B );
     end );
 
 InstallMethod( BasisNC,
@@ -531,13 +517,9 @@ InstallMethod( SemiEchelonBasis,
     function( V, gens )
 
     local heads,   # heads info for the basis
-          B,       # the basis, result
-          v;       # loop over vector space generators
+          B;       # the basis, result
 
     # Check that the vectors form a semi-echelonized basis.
-    if Length( gens ) <> Dimension( V ) then
-      return fail;
-    fi;
     heads:= HeadsInfoOfSemiEchelonizedMats( gens, DimensionOfVectors( V ) );
     if heads = fail then
       return fail;
@@ -555,16 +537,7 @@ InstallMethod( SemiEchelonBasis,
 
     B!.heads:= heads;
 
-    # The basis vectors are linearly independent since they form
-    # a semi-echelonized list of matrices.
-    # Hence it is sufficient to check whether they generate the space.
-    for v in GeneratorsOfLeftModule( V ) do
-      if Coefficients( B, v ) = fail then
-        return fail;
-      fi;
-    od;
-
-    return B;
+    return CheckSpanOfSemiEchelonBasis( V, B );
     end );
 
 InstallMethod( SemiEchelonBasisNC,

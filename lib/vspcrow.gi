@@ -605,13 +605,10 @@ InstallMethod( Basis,
     IsIdenticalObj,
     [ IsGaussianRowSpace, IsMatrix ],
     function( V, gens )
-    local heads, B, v;
+    local heads, B;
 
     # Test whether the vectors form a semi-echelonized basis.
     # (If not then give up.)
-    if Length( gens ) <> Dimension( V ) then
-      return fail;
-    fi;
     heads:= HeadsInfoOfSemiEchelonizedMat( gens, DimensionOfVectors( V ) );
     if heads = fail then
       TryNextMethod();
@@ -633,17 +630,7 @@ InstallMethod( Basis,
 
     B!.heads:= heads;
 
-    # The basis vectors are linearly independent since they form
-    # a semi-echelonized matrix.
-    # Hence it is sufficient to check whether they generate the space.
-    for v in GeneratorsOfLeftModule( V ) do
-      if Coefficients( B, v ) = fail then
-        return fail;
-      fi;
-    od;
-
-    # Return the basis.
-    return B;
+    return CheckSpanOfSemiEchelonBasis( V, B );
     end );
 
 InstallMethod( BasisNC,
@@ -723,8 +710,7 @@ InstallOtherMethod( SemiEchelonBasis,
           B,       # the basis, result
           F,       # base domain
           gensi,   # immutable copy
-          flag,
-          v;       # loop over vector space generators
+          flag;
 
     flag:=false;
     if ForAll(gens,x->IsVectorObj(x) and not IsDataObjectRep(x)) then
@@ -736,9 +722,6 @@ InstallOtherMethod( SemiEchelonBasis,
     fi;
 
     # Check that the vectors form a semi-echelonized basis.
-    if Length( gens ) <> Dimension( V ) then
-      return fail;
-    fi;
     heads:= HeadsInfoOfSemiEchelonizedMat( gens, DimensionOfVectors( V ) );
     if heads = fail then
       return fail;
@@ -771,16 +754,7 @@ InstallOtherMethod( SemiEchelonBasis,
 
     B!.heads:= heads;
 
-    # The basis vectors are linearly independent since they form
-    # a semi-echelonized list of matrices.
-    # Hence it is sufficient to check whether they generate the space.
-    for v in GeneratorsOfLeftModule( V ) do
-      if Coefficients( B, v ) = fail then
-        return fail;
-      fi;
-    od;
-
-    return B;
+    return CheckSpanOfSemiEchelonBasis( V, B );
     end );
 
 InstallMethod( SemiEchelonBasisNC,
