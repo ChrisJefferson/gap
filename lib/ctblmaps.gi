@@ -2053,7 +2053,7 @@ end );
 ##  map3[i] ---> map4[ map3[i] ]
 ##
 InstallGlobalFunction( CommutativeDiagram, function( arg )
-    local i, paramap1, paramap2, paramap3, paramap4, imp1, imp2, imp4,
+    local maps, shared, changes, j, i, paramap1, paramap2, paramap3, paramap4, imp1, imp2, imp4,
           globalimp1, globalimp2, globalimp3, globalimp4, newimp1, newimp2,
           newimp4, map2_map1, map4_map3, composition, imp;
 
@@ -2068,6 +2068,8 @@ InstallGlobalFunction( CommutativeDiagram, function( arg )
     paramap2:= arg[2];
     paramap3:= arg[3];
     paramap4:= arg[4];
+    maps:= arg{[1..4]};
+    shared:= ForAny(Combinations([1..4],2), pair -> IsIdenticalObj(maps[pair[1]],maps[pair[2]]));
     if Length( arg ) = 5 then
       imp1:= Union( arg[5].imp1, arg[5].imp3 );
       imp2:= arg[5].imp2;
@@ -2082,6 +2084,7 @@ InstallGlobalFunction( CommutativeDiagram, function( arg )
     globalimp3:= [];
     globalimp4:= [];
     while imp1 <> [] or imp2 <> [] or imp4 <> [] do
+      if shared then imp1:= [1..Length(paramap1)]; fi;
       newimp1:= [];
       newimp2:= [];
       newimp4:= [];
@@ -2112,6 +2115,7 @@ InstallGlobalFunction( CommutativeDiagram, function( arg )
               AddSet( newimp2, imp );
               AddSet( globalimp2, imp );
             fi;
+            if shared and imp <> 0 then continue; fi;
           fi;
           if composition <> map4_map3 then
             imp:= ImproveMaps( paramap4, paramap3, composition, i );
@@ -2129,12 +2133,12 @@ InstallGlobalFunction( CommutativeDiagram, function( arg )
       imp2:= newimp2;
       imp4:= newimp4;
     od;
-    return rec(
-                imp1:= globalimp1,
-                imp2:= globalimp2,
-                imp3:= globalimp3,
-                imp4:= globalimp4
-                                  );
+    changes:= [globalimp1,globalimp2,globalimp3,globalimp4];
+    if shared then
+      changes:= List([1..4], i -> Union(changes{Filtered([1..4], j ->
+                   IsIdenticalObj(maps[i],maps[j]))}));
+    fi;
+    return rec(imp1:=changes[1], imp2:=changes[2], imp3:=changes[3], imp4:=changes[4]);
 end );
 
 
@@ -2277,6 +2281,8 @@ InstallGlobalFunction( TransferDiagram, function( arg )
               AddSet( newimpb, imp );
               AddSet( globalimpb, imp );
             fi;
+            # Both compositions use between. Recompute after changing it.
+            if imp <> 0 then continue; fi;
           fi;
           if composition <> ins2_bet then
             imp:= ImproveMaps( inside2, between, composition, i );
