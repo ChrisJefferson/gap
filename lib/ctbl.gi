@@ -859,17 +859,20 @@ InstallMethod( CommutatorLength,
     nccl:= Length( irr );
     derived:= Intersection( List( LinearCharacters( tbl ),
                                   ClassPositionsOfKernel ) );
+    if Length( derived ) = 1 then
+      return 0;
+    fi;
     commut:= Filtered( [ 1 .. nccl ],
                  i -> Sum( irr, chi -> chi[i] / chi[1] ) <> 0 );
     other:= Difference( derived, commut );
 
     # Loop.
     n:= 1;
-    G_n:= derived;
+    G_n:= ShallowCopy( commut );
     while not IsEmpty( other ) do
       new:= [];
       for i in other do
-        if ForAny( derived, j -> ForAny( G_n,
+        if ForAny( commut, j -> ForAny( G_n,
             k -> ClassMultiplicationCoefficient( tbl, j, k, i ) <> 0 ) ) then
           Add( new, i );
         fi;
