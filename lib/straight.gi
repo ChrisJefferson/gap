@@ -1815,10 +1815,6 @@ local r;
       return false;
     fi;
   fi;
-  if IsBound(slp![1].base) then
-    return ForAll(slp![1].base,i->ImgElmSLP(i,slp,true)=i^perm)
-           and r<=LMPSLPSeed(slp![1]);
-  fi;
   return EvalStraightLineProgElm(slp)=perm;
 end);
 
@@ -1834,10 +1830,6 @@ local r;
       return false;
     fi;
   fi;
-  if IsBound(slp![1].base) then
-    return ForAll(slp![1].base,i->ImgElmSLP(i,slp,true)=i^perm)
-           and r<=LMPSLPSeed(slp![1]);
-  fi;
   return perm=EvalStraightLineProgElm(slp);
 end);
 
@@ -1850,10 +1842,8 @@ local l,m;
   else
     l:=LMPSLPSeed(a![1]);
   fi;
-  if IsBound(a![1].base) and IsBound(b![1].base) then
-    return
-    ForAll(Union(a![1].base,b![1].base),
-           i->ImgElmSLP(i,a,true)=ImgElmSLP(i,b,true));
+  if IsIdenticalObj(a![1],b![1]) and IsBound(a![1].base) then
+    return ForAll(a![1].base,i->ImgElmSLP(i,a,true)=ImgElmSLP(i,b,true));
   fi;
   if l<1000 then
     m:=0;
