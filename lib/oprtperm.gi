@@ -1174,6 +1174,12 @@ InstallMethod( IsSemiRegular, "permgroup on numbers", true,
         return false;
     fi;
 
+    # Checking the induced permutations alone requires a faithful action.
+    if HasSize(G) or not IsIdenticalObj(gens, acts) or not IsPermGroup(G)
+       or not IsSubset(D, MovedPoints(G)) then
+        return Length(orbs[1]) = Size(G);
+    fi;
+
     # initialize the permutations that act like the generators
     used := [];
     perm := [];

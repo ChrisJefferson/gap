@@ -2836,7 +2836,8 @@ InstallMethod( IsSemiRegular,"via ophom",
     local   hom;
 
     hom := ActionHomomorphism( G, D, gens, acts, act );
-    return IsSemiRegular( ImagesSource( hom ), [ 1 .. Length( D ) ] );
+    return IsSemiRegular( ImagesSource( hom ), [ 1 .. Length( D ) ] )
+           and IsInjective(hom);
 end );
 
 InstallMethod( IsSemiRegular,
