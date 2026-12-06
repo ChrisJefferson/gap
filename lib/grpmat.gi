@@ -1235,7 +1235,7 @@ DeclareFilter( "IsBlowUpIsomorphism", IsSPGeneralMapping and IsBijective );
 InstallMethod( ImagesRepresentative,
     "for a blow up isomorphism, and a matrix in the source",
     FamSourceEqFamElm,
-    [ IsBlowUpIsomorphism, IsMatrix ],
+    [ IsBlowUpIsomorphism, IsMatrixOrMatrixObj ],
     function( iso, mat )
     return BlownUpMat( Basis( iso ), mat );
     end );
@@ -1296,6 +1296,9 @@ InstallMethod( PreImagesRepresentativeNC,
       preim[i]:= row;
     od;
 
+    if not IsList(One(Source(iso))) then
+      return Matrix(preim, One(Source(iso)));
+    fi;
     return preim;
     end );
 
@@ -1328,7 +1331,7 @@ InstallGlobalFunction( "BlowUpIsomorphism", function( matgrp, B )
     gens:= GeneratorsOfGroup( matgrp );
     if IsEmpty( gens ) then
       preimgs:= [ One( matgrp ) ];
-      imgs:= [ IdentityMat( Length( preimgs[1] ) * Length( B ),
+      imgs:= [ IdentityMat( NumberRows( preimgs[1] ) * Length( B ),
                    LeftActingDomain( UnderlyingLeftModule( B ) ) ) ];
       range:= GroupByGenerators( [], imgs[1] );
     else
