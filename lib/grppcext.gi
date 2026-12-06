@@ -91,9 +91,25 @@ end);
 ##
 ##  If <c> is zero,  construct the split extension of <G> and <M>
 ##
+# Pc exponents are integers modulo the characteristic. Expand each module
+# coordinate in the same prime-field basis for the action and the tails.
+BindGlobal( "PcExtensionOverPrimeField", function(M, c)
+    local F, B, mats;
+    F := PrimeField(M.field);
+    B := Basis(AsField(F, M.field));
+    mats := List(M.generators, mat -> BlownUpMat(B, mat));
+    if not IsInt(c) then c := BlownUpVector(B, c); fi;
+    return [GModuleByMats(mats, M.dimension * Length(B), F), c];
+end );
+
 InstallGlobalFunction( ExtensionSQ, function( C, G, M, c )
     local field, d, n, rels, i, j, w, p, k, l, v, F, m, relators, H, orders,
           Mgens;
+
+    if not IsPrimeField(M.field) then
+        v := PcExtensionOverPrimeField(M,c);
+        M := v[1]; c := v[2];
+    fi;
 
     # construct module generators
     field := M.field;
@@ -204,6 +220,11 @@ BindGlobal( "FastExtSQ", function( G, M, c,check )
           Mgens,pcgs,z,fam,col,exp;
 
     pcgs:=Pcgs(G);
+
+    if not IsPrimeField(M.field) then
+        v := PcExtensionOverPrimeField(M,c);
+        M := v[1]; c := v[2];
+    fi;
 
     # construct module generators
     field := M.field;
@@ -995,7 +1016,7 @@ end );
 ##
 BindGlobal( "MatrixOperationOfCPGroup", function( cc, gens  )
     local mats, base, pcgs, ords, imgs, n, d, fpgens, fprels, H, pcgsH,
-    l, g, imgl, k, i, j, rel, tail, m, tails, prei, h,field;
+    l, g, imgl, k, i, j, rel, tail, m, tails, prei, h,field,B,degree;
 
 
     mats := List( gens, x -> [] );
@@ -1009,6 +1030,8 @@ BindGlobal( "MatrixOperationOfCPGroup", function( cc, gens  )
     n := Length( pcgs );
     d := cc.module.dimension;
     field:=cc.module.field;
+    B:=Basis(AsField(PrimeField(field),field));
+    degree:=Length(B);
 
     fpgens := GeneratorsOfGroup( cc.presentation.group );
     fprels := cc.presentation.relators;
@@ -1046,7 +1069,11 @@ BindGlobal( "MatrixOperationOfCPGroup", function( cc, gens  )
                             fi;
                             tail := tail^m;
                         fi;
-                        tail := ExponentsOfPcElement(pcgsH,tail,[n+1..n+d]);
+                        tail := ExponentsOfPcElement(pcgsH,tail,[n+1..n+d*degree]);
+                        if degree > 1 then
+                            tail := List([0..d-1], j -> LinearCombination(B,
+                                tail{[j*degree+1..(j+1)*degree]} * One(field)));
+                        fi;
                         tail := tail * g[2];
                         # convert tail to compressed format ...
                         if IsHPCGAP then
