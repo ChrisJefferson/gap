@@ -1186,9 +1186,10 @@ InstallGlobalFunction( LenstraBase, function( n, stabilizer, supergroup, m )
           if ForAny( zumb, x -> ( ( x - pnt * rep ) * d ) mod n = 0 ) then
             Append( orbits, List( neworbits,
                               x -> List( x, y -> (y*rep) mod n ) ) );
-            for ppnt in Last(orbits) do
+            # The class can contribute no basis vectors and still be touched.
+            for ppnt in orb do
               SubtractSet( zumb, List( [ 0..d-1 ],
-                              k -> ( ppnt + k * n / d ) mod n ) );
+                              k -> ( ppnt * rep + k * n / d ) mod n ) );
             od;
           fi;
         od;
