@@ -180,4 +180,11 @@ gap> Coefficients( c, [ 1, 2, 3, 4 ] );
 [ 1, 2, 3, 4 ]
 gap> Basis( Integers^2 );
 CanonicalBasis( ( Integers^2 ) )
+gap> ForAll([GF(2), GF(257), Rationals], function(r)
+>      local v, z;
+>      v := FullRowModule(r,0); z := Zero(v);
+>      return FamilyObj(z) = ElementsFamily(FamilyObj(v))
+>          and z in v and Position(Enumerator(v),z) = 1;
+>    end);
+true
 gap> STOP_TEST("modfree.tst");

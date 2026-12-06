@@ -22,7 +22,7 @@
 #F  FullRowModule( <R>, <n> )
 ##
 InstallGlobalFunction( FullRowModule, function( R, n )
-local M,typ;   # the free module record, result
+local M,typ,fam;   # the free module record, result
 
     if not ( IsRing( R ) and IsInt( n ) and 0 <= n ) then
       Error( "usage: FullRowModule( <R>, <n> ) for ring <R>" );
@@ -37,8 +37,10 @@ local M,typ;   # the free module record, result
 
     if n=0 then
       typ:=typ and IsTrivial;
+      fam:=CollectionsFamily( FamilyObj( [] ) );
     else
       typ:=typ and IsNonTrivial;
+      fam:=CollectionsFamily( FamilyObj( R ) );
     fi;
 
     if n<>infinity and HasIsFinite(R) and IsFinite(R) then
@@ -48,8 +50,7 @@ local M,typ;   # the free module record, result
     fi;
 
 
-    M:= Objectify( NewType( CollectionsFamily( FamilyObj( R ) ),
-                            typ ),
+    M:= Objectify( NewType( fam, typ ),
                     rec() );
 
     SetLeftActingDomain( M, R );
@@ -538,7 +539,9 @@ InstallMethod( EnumeratorByBasis,
     V:= UnderlyingLeftModule( B );
     F:= LeftActingDomain( V );
 
-    if IsFinite( F ) then
+    if Dimension( V ) = 0 then
+      return Immutable( [ Zero( V ) ] );
+    elif IsFinite( F ) then
 
       enum:= EnumeratorByFunctions( V, rec(
                  ElementNumber := ElementNumber_FiniteFullRowModule,
