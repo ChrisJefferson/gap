@@ -108,5 +108,12 @@ gap> rm:= MagmaRingModuloSpanOfZero(Rationals,Group(()),());;
 gap> [Dimension(rm),IsFinite(rm),Size(rm)];
 [ 0, true, 1 ]
 
+# A coefficient ring can itself be a proper subring with a parent.
+gap> r:= Subring(GF(4),[One(GF(4))]);; rm:= GroupRing(r,Group((1,2)));;
+gap> Image(Embedding(r,rm),One(r)) = One(rm);
+true
+gap> rm:= GroupRing(GF(4),Group(()));; Image(Embedding(GF(2),rm),One(GF(2))) = One(rm);
+true
+
 #
 gap> STOP_TEST("mgmring.tst");

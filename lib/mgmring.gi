@@ -1231,7 +1231,7 @@ InstallMethod( Embedding,
     local   emb;
 
     # Check that this is the right method.
-    if Parent( R ) <> LeftActingDomain( RM ) then
+    if not IsSubset( LeftActingDomain( RM ), R ) then
       TryNextMethod();
     elif One( UnderlyingMagma( RM ) ) = fail then
       return fail;
