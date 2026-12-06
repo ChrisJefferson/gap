@@ -2140,50 +2140,30 @@ static Obj FuncLARGEST_MOVED_PT_TRANS(Obj self, Obj f)
     return INTOBJ_INT(i);
 }
 
-// Returns the largest value in [(1)f .. (n)f] where n = LargestMovedPoint(f).
-
-static Obj FuncLARGEST_IMAGE_PT(Obj self, Obj f)
+// Return the largest image of a moved point, or zero for the identity.
+template <typename T>
+static Obj LargestImageOfMovedPoint(Obj f)
 {
-    const UInt2 * ptf2;
-    const UInt4 * ptf4;
-    UInt    i, max, def;
-
-    RequireTransformation(SELF_NAME, f);
-    max = 0;
-    if (TNUM_OBJ(f) == T_TRANS2) {
-        def = DEG_TRANS2(f);
-        ptf2 = CONST_ADDR_TRANS2(f);
-        for (i = DEG_TRANS2(f); 1 <= i; i--) {
-            if (ptf2[i - 1] != i - 1) {
+    const UInt deg = DEG_TRANS<T>(f);
+    const T * images = CONST_ADDR_TRANS<T>(f);
+    UInt max = 0;
+    for (UInt i = 0; i < deg; i++) {
+        const UInt image = images[i];
+        if (image != i && image + 1 > max) {
+            max = image + 1;
+            if (max == deg)
                 break;
-            }
-        }
-        for (; 1 <= i; i--) {
-            if (ptf2[i - 1] + 1 > max) {
-                max = ptf2[i - 1] + 1;
-                if (max == def) {
-                    break;
-                }
-            }
-        }
-    }
-    else {
-        def = DEG_TRANS4(f);
-        ptf4 = CONST_ADDR_TRANS4(f);
-        for (i = DEG_TRANS4(f); 1 <= i; i--) {
-            if (ptf4[i - 1] != i - 1) {
-                break;
-            }
-        }
-        for (; 1 <= i; i--) {
-            if (ptf4[i - 1] + 1 > max) {
-                max = ptf4[i - 1] + 1;
-                if (max == def)
-                    break;
-            }
         }
     }
     return INTOBJ_INT(max);
+}
+
+static Obj FuncLARGEST_IMAGE_PT(Obj self, Obj f)
+{
+    RequireTransformation(SELF_NAME, f);
+    if (TNUM_OBJ(f) == T_TRANS2)
+        return LargestImageOfMovedPoint<UInt2>(f);
+    return LargestImageOfMovedPoint<UInt4>(f);
 }
 
 // Returns the smallest value <i> such that (i)f <> i if it exists, and Fail

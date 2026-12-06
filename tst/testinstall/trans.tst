@@ -155,9 +155,9 @@ g))
 gap> LARGEST_IMAGE_PT(IdentityTransformation);
 0
 gap> LARGEST_IMAGE_PT(Transformation([1, 2, 1, 4, 5]));
-2
+1
 gap> LARGEST_IMAGE_PT(Transformation([65537], [1]));
-65536
+1
 gap> LARGEST_IMAGE_PT("a");
 Error, LARGEST_IMAGE_PT: <f> must be a transformation (not a list (string))
 
@@ -2885,6 +2885,10 @@ gap> SmallestMovedPoint(Transformation([1 .. 5]));
 infinity
 gap> SmallestMovedPoint(Transformation([1, 2, 1]));
 3
+
+# A fixed point between moved points is excluded from the maximum.
+gap> LargestImageOfMovedPoint(Transformation([1,1,3,2]));
+2
 
 # SmallestImagePoint
 gap> SmallestImageOfMovedPoint(IdentityTransformation);
