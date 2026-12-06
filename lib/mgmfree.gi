@@ -196,20 +196,60 @@ InstallMethod( Enumerator,
     "for a free magma",
     [ IsWordCollection and IsWholeFamily and IsMagma ],
     function( M )
+    local fam, withOne, rank, unrank, enum;
 
     # A free associative structure needs another method.
     if IsAssocWordCollection( M ) then
       TryNextMethod();
     fi;
 
-    return EnumeratorByFunctions( M, rec(
-               ElementNumber := ElementNumber_FreeMagma,
-               NumberElement := NumberElement_FreeMagma,
+    fam := ElementsFamily( FamilyObj( M ) );
+    withOne := IsNonassocWordWithOneCollection( M );
+    if IsFinite( fam!.names ) then
+      return EnumeratorByFunctions( M, rec(
+                 ElementNumber := ElementNumber_FreeMagma,
+                 NumberElement := NumberElement_FreeMagma,
+                 family := fam, withOne := withOne,
+                 nrgenerators := Length( fam!.names ) ) );
+    fi;
 
-               family       := ElementsFamily( FamilyObj( M ) ),
-               withOne      := IsNonassocWordWithOneCollection( M ),
-               nrgenerators := Length( ElementsFamily(
-                                           FamilyObj( M ) )!.names ) ) );
+    # Odd positions are letters; even positions are Cantor pairs of subwords.
+    rank := function( word )
+      local a, b;
+      if IsInt( word ) then
+        return 2 * word - 1;
+      fi;
+      a := rank( word[1] ) - 1;
+      b := rank( word[2] ) - 1;
+      return (a+b) * (a+b+1) + 2*b + 2;
+    end;
+    unrank := function( n )
+      local pair, diagonal, b;
+      if IsOddInt( n ) then
+        return (n+1)/2;
+      fi;
+      pair := n/2-1;
+      diagonal := QuoInt( RootInt( 8*pair+1 )-1, 2 );
+      b := pair - diagonal*(diagonal+1)/2;
+      return [ unrank( diagonal-b+1 ), unrank( b+1 ) ];
+    end;
+    enum := rec(
+      ElementNumber := function( enum, n )
+        if withOne then
+          if n = 1 then return ObjByExtRep( fam, 0 ); fi;
+          n := n-1;
+        fi;
+        return ObjByExtRep( fam, unrank( n ) );
+      end,
+      NumberElement := function( enum, x )
+        if not IsIdenticalObj( FamilyObj( x ), fam ) then return fail; fi;
+        if withOne then
+          if IsOne( x ) then return 1; fi;
+          return rank( ExtRepOfObj( x ) ) + 1;
+        fi;
+        return rank( ExtRepOfObj( x ) );
+      end );
+    return EnumeratorByFunctions( M, enum );
     end );
 
 

@@ -90,5 +90,12 @@ gap> List(e{[1..5]}, ExtRepOfObj);
 gap> List(e{[1..5]}, x -> Position(e,x));
 [ 1, 2, 3, 4, 5 ]
 
+# Infinite alphabets enumerate both generators and bracketed products.
+gap> m := FreeMagma(infinity);; e := Enumerator(m);;
+gap> ForAll([1..30], i -> Position(e,e[i]) = i);
+true
+gap> a := m.1000 * (m.2 * m.1);; e[Position(e,a)] = a;
+true
+
 #
 gap> STOP_TEST( "magma.tst" );
