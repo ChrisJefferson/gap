@@ -92,5 +92,10 @@ gap> prg:= NewProductOfStraightLinePrograms( over, [ 3, 4 ],
 gap> ResultOfStraightLineProgram( prg, GeneratorsOfGroup( f4 ) );
 c^2*d*a
 
+# Intermediate slots include unmodified inputs.
+gap> prg:= StraightLineProgram( [ [ 1, 2 ] ], 2 );;
+gap> List( [ 1 .. 3 ], i -> ResultOfStraightLineProgram( IntermediateResultOfSLP( prg, i ), gens ) );
+[ x, y, x^2 ]
+
 #
 gap> STOP_TEST( "straight.tst" );

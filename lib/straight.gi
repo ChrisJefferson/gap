@@ -2438,7 +2438,9 @@ InstallGlobalFunction( IntermediateResultOfSLP,
         i := i - 1;
     fi;
     SLPOnlyNeededLinesBackward(l,i,nrinps,changes,needed,slotsused,ll);
-    if Length(ll) = 0 or not(k in slotsused) then
+    if IsEmpty(ll) and k <= nrinps then
+        return StraightLineProgramNC([[k,1]], nrinps);
+    elif not(k in slotsused) then
         # the slot was never assigned!
         Error("Slot not used in SLP!");
     fi;
