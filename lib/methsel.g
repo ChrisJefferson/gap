@@ -148,7 +148,7 @@ BIND_GLOBAL( "_METHODS_TAG_BASED_DEFAULTS", OBJ_MAP() );
 
 BIND_GLOBAL( "NewTagBasedOperation",
     function( name, requirements )
-    local oper, methods;
+    local oper, methods, defaultdata;
 
     # get the operation
     if ISBOUND_GLOBAL( name ) then
@@ -164,7 +164,8 @@ BIND_GLOBAL( "NewTagBasedOperation",
     fi;
     methods:= OBJ_MAP();
     ADD_OBJ_MAP( _METHODS_TAG_BASED, oper, methods );
-    ADD_OBJ_MAP( _METHODS_TAG_BASED_DEFAULTS, oper, requirements );
+    defaultdata:= rec(arity:= LENGTH(requirements), method:= fail);
+    ADD_OBJ_MAP( _METHODS_TAG_BASED_DEFAULTS, oper, defaultdata );
 
     # install the method for 'oper' that uses the tag handling
     if LENGTH( requirements ) = 1 then
@@ -176,11 +177,7 @@ BIND_GLOBAL( "NewTagBasedOperation",
           TryNextMethod();
         fi;
 
-        method:= FIND_OBJ_MAP( methods, req1, fail );
-        if method = fail then
-          # Take the default method if there is one.
-          method:= FIND_OBJ_MAP( methods, IS_OBJECT, fail );
-        fi;
+        method:= FIND_OBJ_MAP( methods, req1, defaultdata.method );
         if method = fail then
           Error( "no default installed for tag based operation <oper>" );
         fi;
@@ -197,11 +194,7 @@ BIND_GLOBAL( "NewTagBasedOperation",
           TryNextMethod();
         fi;
 
-        method:= FIND_OBJ_MAP( methods, req1, fail );
-        if method = fail then
-          # Take the default method if there is one.
-          method:= FIND_OBJ_MAP( methods, IS_OBJECT, fail );
-        fi;
+        method:= FIND_OBJ_MAP( methods, req1, defaultdata.method );
         if method = fail then
           Error( "no default installed for tag based operation <oper>" );
         fi;
@@ -219,11 +212,7 @@ BIND_GLOBAL( "NewTagBasedOperation",
           TryNextMethod();
         fi;
 
-        method:= FIND_OBJ_MAP( methods, req1, fail );
-        if method = fail then
-          # Take the default method if there is one.
-          method:= FIND_OBJ_MAP( methods, IS_OBJECT, fail );
-        fi;
+        method:= FIND_OBJ_MAP( methods, req1, defaultdata.method );
         if method = fail then
           Error( "no default installed for tag based operation <oper>" );
         fi;
@@ -242,11 +231,7 @@ BIND_GLOBAL( "NewTagBasedOperation",
           TryNextMethod();
         fi;
 
-        method:= FIND_OBJ_MAP( methods, req1, fail );
-        if method = fail then
-          # Take the default method if there is one.
-          method:= FIND_OBJ_MAP( methods, IS_OBJECT, fail );
-        fi;
+        method:= FIND_OBJ_MAP( methods, req1, defaultdata.method );
         if method = fail then
           Error( "no default installed for tag based operation <oper>" );
         fi;
@@ -266,11 +251,7 @@ BIND_GLOBAL( "NewTagBasedOperation",
           TryNextMethod();
         fi;
 
-        method:= FIND_OBJ_MAP( methods, req1, fail );
-        if method = fail then
-          # Take the default method if there is one.
-          method:= FIND_OBJ_MAP( methods, IS_OBJECT, fail );
-        fi;
+        method:= FIND_OBJ_MAP( methods, req1, defaultdata.method );
         if method = fail then
           Error( "no default installed for tag based operation <oper>" );
         fi;
@@ -296,7 +277,7 @@ BIND_GLOBAL( "DeclareTagBasedOperation",
 end );
 
 BIND_GLOBAL( "InstallTagBasedMethod", function( oper, meth... )
-    local dict, defaultdata, tag, n;
+    local dict, defaultdata, tag, n, isDefault;
 
     dict:= FIND_OBJ_MAP( _METHODS_TAG_BASED, oper, fail );
     if dict = fail then
@@ -307,8 +288,8 @@ BIND_GLOBAL( "InstallTagBasedMethod", function( oper, meth... )
       Error( "this should not happen" );
     fi;
 
-    if LENGTH( meth ) = 1 then
-      tag:= IS_OBJECT;
+    isDefault:= LENGTH(meth) = 1;
+    if isDefault then
       meth:= meth[1];
     elif LENGTH( meth ) = 2 then
       tag:= meth[1];
@@ -317,15 +298,20 @@ BIND_GLOBAL( "InstallTagBasedMethod", function( oper, meth... )
       Error( "usage: InstallTagBasedMethod( oper[, tag], meth )" );
     fi;
 
-    if not REREADING and FIND_OBJ_MAP( dict, tag, fail ) <> fail then
+    if not REREADING and ((isDefault and defaultdata.method <> fail) or
+        (not isDefault and FIND_OBJ_MAP(dict, tag, fail) <> fail)) then
       Error( "<tag> has already been set in <dict>" );
     elif not IS_FUNCTION( meth ) then
       Error( "<meth> must be a function" );
     fi;
     n:= NARG_FUNC( meth );
-    if n > 0 and n <> LENGTH( defaultdata ) then
-      Error( "<meth> must take ", LENGTH( defaultdata ), " arguments" );
+    if n > 0 and n <> defaultdata.arity then
+      Error( "<meth> must take ", defaultdata.arity, " arguments" );
     fi;
 
-    ADD_OBJ_MAP( dict, tag, meth );
+    if isDefault then
+      defaultdata.method:= meth;
+    else
+      ADD_OBJ_MAP( dict, tag, meth );
+    fi;
 end );
