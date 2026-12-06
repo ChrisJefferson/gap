@@ -3998,7 +3998,7 @@ InstallMethod( IsRectangularTable, "generic",
       return false;
     fi;
     lenl := Length(l);
-    if lenl = 1 then
+    if lenl <= 1 then
         return true;
     fi;
     len := Length(l[1]);
