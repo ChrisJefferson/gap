@@ -1911,7 +1911,8 @@ InstallOtherMethod( EquivalenceClasses, "for a generic equivalence relation",
             od;
             ## Get the singletons
             ##
-            if Sum(List(EquivalenceRelationPartition(E),Length))<>Size(D) then
+            if not IsIdenticalObj(D, Source(E)) or
+               Sum(List(EquivalenceRelationPartition(E),Length))<>Size(D) then
                 d := Difference(AsSet(D), Concatenation(EquivalenceRelationPartition(E)));
                 for p in d do
                     Add(classes, EquivalenceClassOfElementNC(E,p));
