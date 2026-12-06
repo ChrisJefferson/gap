@@ -448,6 +448,12 @@ InstallGlobalFunction( ConjugacyClassesForSolvableGroup,
   return cls;
 end );
 
+InstallMethod( ConjugacyClasses, "determine finiteness", [ IsGroup ],
+function(G)
+  if HasIsFinite(G) or not IsFinite(G) then TryNextMethod(); fi;
+  return ConjugacyClasses(G);
+end);
+
 InstallMethod( ConjugacyClasses, "for groups: try solvable method and random search",
   [ IsGroup and IsFinite ],
 function(G)
