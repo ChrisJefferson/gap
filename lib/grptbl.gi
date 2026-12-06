@@ -294,8 +294,8 @@ InstallGlobalFunction( MagmaWithInversesByMultiplicationTable, function( A )
     # Check that `A' admits inverses.
     inv:= [];
     for i in [ 1 .. n ] do
-      invpos:= Position( A[i], onepos );
-      if invpos = fail or A[ invpos ][i] <> onepos then
+      invpos:= First( [1..n], j -> A[i][j] = onepos and A[j][i] = onepos );
+      if invpos = fail then
         return fail;
       fi;
       inv[i]:= invpos;
