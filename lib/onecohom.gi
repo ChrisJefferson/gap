@@ -106,7 +106,7 @@ local   gens;
 end );
 
 BindGlobal( "OCAddGeneratorsGeneral", function(ocr)
-local  hom,fg,fpi,fpg,nt,fam;
+local  hom,fg,fpi,fpg,nt,fam,lifts;
 
   if IsBound(ocr.normalIn)  then
       Error("normalizing subgroup not allowed in general case");
@@ -167,24 +167,16 @@ local  hom,fg,fpi,fpg,nt,fam;
 
     elif IsBound(ocr.generators) then
       Info(InfoCoh,1,"using group representation");
-      fpi:=IsomorphismFpGroupByGeneratorsNC(ocr.group,ocr.generators,"f");
-#      else # old code
-#       fpi:=IsomorphismFpGroup(ocr.group:noshort:=true);
-#       ocr.generators:=List(MappingGeneratorsImages(fpi)[2],
-#                           i->PreImagesRepresentativeNC(fpi,i));
-#      fi;
+      # The lifts generate the quotient but can generate a proper subgroup of G.
+      lifts:=Group(ocr.generators,One(ocr.group));
+      fpi:=IsomorphismFpGroupByGeneratorsNC(lifts,ocr.generators,"f");
       fpg:=FreeGeneratorsOfFpGroup(Range(fpi));
       ocr.factorpres:=[fpg,RelatorsOfFpGroup(Range(fpi))];
-
-      # add generating system for ocr.module to obtain a presentation of the
-      # factor group
-
-      fpi:= GroupHomomorphismByImagesNC(ocr.group,
-                                        FreeGroupOfFpGroup(Range(fpi)),
-                                        ocr.generators,fpg);
+      fpi:=GroupHomomorphismByImagesNC(lifts,FreeGroupOfFpGroup(Range(fpi)),
+                                       ocr.generators,fpg);
       ocr.factorpres[2]:=Union(ocr.factorpres[2],
-                      List(NumeratorOfModuloPcgs(ocr.modulePcgs),
-                            i->ImagesRepresentative(fpi,i:noshort:=true)));
+          List(GeneratorsOfGroup(Intersection(lifts,nt)),
+               i->ImagesRepresentative(fpi,i:noshort:=true)));
     else
       # build suitable pres for factor
       Info(InfoCoh,1,"using group rep and series for factor");
