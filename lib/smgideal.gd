@@ -55,6 +55,8 @@ DeclareProperty("IsSemigroupIdeal", IsMagmaIdeal );
 InstallTrueMethod(IsLeftMagmaIdeal, IsLeftSemigroupIdeal);
 InstallTrueMethod(IsRightMagmaIdeal, IsRightSemigroupIdeal);
 InstallTrueMethod(IsMagmaIdeal, IsSemigroupIdeal);
+InstallTrueMethod(IsLeftSemigroupIdeal, IsSemigroupIdeal);
+InstallTrueMethod(IsRightSemigroupIdeal, IsSemigroupIdeal);
 
 
 #############################################################################

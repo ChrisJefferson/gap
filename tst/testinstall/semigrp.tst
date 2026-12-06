@@ -90,6 +90,8 @@ gap> IsTransformationMonoid(M);
 true
 gap> K := MagmaIdealByGenerators(M, [b]);;
 gap> L := SemigroupIdealByGenerators(M,[b]);;
+gap> [ IsLeftSemigroupIdeal(L), IsRightSemigroupIdeal(L) ];
+[ true, true ]
 gap> K = L;
 true
 gap> ########################
