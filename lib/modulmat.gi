@@ -318,6 +318,17 @@ InstallMethod( Basis,
 ##
 #M  Coefficients( <B>, <m> )  . for a canonical basis of a full matrix module
 ##
+InstallOtherMethod( Coefficients,
+    "for canonical basis of a full matrix module of dimension zero",
+    IsCollsElms, [ IsBasis and IsCanonicalBasisFullMatrixModule, IsObject ],
+    function(B, mat)
+    local V;
+    V := UnderlyingLeftModule(B);
+    if not 0 in DimensionOfVectors(V) then TryNextMethod(); fi;
+    if mat = Zero(V) then return []; fi;
+    return fail;
+    end );
+
 InstallMethod( Coefficients,
     "for canonical basis of a full matrix module",
     IsCollsElms,
