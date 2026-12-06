@@ -658,6 +658,7 @@ function( l1, n1, l2, n2 )
             fi;
         od;
         n1 := l;
+        while n1 > 0 and l1[n1] = zero do n1 := n1 - 1; od;
     od;
     return n1;
 end );
