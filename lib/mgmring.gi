@@ -1291,7 +1291,7 @@ InstallMethod( PreImagesElm,
       return [ Zero( Source( emb ) ) ];
     elif   Length( extrep ) = 2
        and extrep[1] = One( UnderlyingMagma( R ) )
-       and extrep[2] in LeftActingDomain( R ) then
+       and extrep[2] in Source( emb ) then
       # 'elm' is in the image of 'emb'; do not call 'Image( emb )'
       return [ extrep[2] ];
     elif elm in Range( emb ) then
@@ -1323,7 +1323,7 @@ InstallMethod( PreImagesRepresentative,
       return Zero( Source( emb ) );
     elif   Length( extrep ) = 2
        and extrep[1] = One( UnderlyingMagma( R ) )
-       and extrep[2] in LeftActingDomain( R ) then
+       and extrep[2] in Source( emb ) then
       # 'elm' is in the image of 'emb'; do not call 'Image( emb )'
       return extrep[2];
     elif elm in Range( emb ) then
@@ -1422,7 +1422,7 @@ InstallMethod( PreImagesElm,
     R:= Range( emb );
     extrep:= CoefficientsAndMagmaElements( elm );
     if     Length( extrep ) = 2
-       and extrep[1] in UnderlyingMagma( R )
+       and extrep[1] in Source( emb )
        and extrep[2] = One( LeftActingDomain( R ) ) then
       # 'elm' is in the image of 'emb'; do not call 'Image( emb )'
       return [ extrep[1] ];
@@ -1451,7 +1451,7 @@ InstallMethod( PreImagesRepresentative,
     R:= Range( emb );
     extrep:= CoefficientsAndMagmaElements( elm );
     if     Length( extrep ) = 2
-       and extrep[1] in UnderlyingMagma( R )
+       and extrep[1] in Source( emb )
        and extrep[2] = One( LeftActingDomain( R ) ) then
       # 'elm' is in the image of 'emb'; do not call 'Image( emb )'
       return extrep[1];

@@ -1,4 +1,4 @@
-#@local centre,img,m,membrm,r,rembrm,rm,M,rmgens,preimgs,elm,meth
+#@local centre,img,m,membrm,r,rembrm,rm,M,rmgens,preimgs,elm,meth,sub
 gap> START_TEST("mgmring.tst");
 
 #
@@ -93,6 +93,15 @@ gap> PreImagesRepresentative( rembrm, elm );
 Error, <elm> is not in the range of the mapping <emb>
 gap> PreImagesElm( rembrm, elm );
 Error, <elm> is not in the range of mapping <emb>
+
+#
+gap> r:= GF(4);; m:= SymmetricGroup(3);; rm:= GroupRing(r,m);;
+gap> sub:= Embedding(Group((1,2)),rm);; elm:= Image(Embedding(m,rm),(1,3));;
+gap> [PreImagesElm(sub,elm),PreImagesRepresentative(sub,elm)];
+[ [  ], fail ]
+gap> sub:= Embedding(Subring(r,[One(r)]),rm);; elm:= Z(4)*One(rm);;
+gap> [PreImagesElm(sub,elm),PreImagesRepresentative(sub,elm)];
+[ [  ], fail ]
 
 #
 gap> STOP_TEST("mgmring.tst");
