@@ -505,4 +505,10 @@ gap> Subsemigroup(S, []);
 <empty partial perm semigroup>
 
 #
+gap> M := MonoidByMultiplicationTable([[1,2,3],[2,3,1],[3,1,2]]);;
+gap> el := AsSSortedList(M);;
+gap> [ AsMonoid(el)=M, AsMonoid(el{[1,2]})=fail ];
+[ true, true ]
+
+#
 gap> STOP_TEST("semigrp.tst");

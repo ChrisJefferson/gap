@@ -200,7 +200,7 @@ InstallMethod( AsMonoid,
     if Length( AsSSortedList( M ) ) <> Length( D )  then
         return fail;
     fi;
-    M := MonoidByGenerators( GeneratorsOfMonoid( M ), One( D[1] ) );
+    M := MonoidByGenerators( GeneratorsOfMagma( M ), One( D[1] ) );
     SetAsSSortedList( M, D );
     SetIsFinite( M, true );
     SetSize( M, Length( D ) );
