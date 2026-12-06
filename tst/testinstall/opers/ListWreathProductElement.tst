@@ -263,5 +263,14 @@ gap> l:= [One(K),K.1,H.1];; w:= WreathProductElementList(W,l);;
 gap> [ ListWreathProductElement(W,w)=l, Image(Projection(W),w)=H.1, w in W ];
 [ true, true, true ]
 
+# Base coordinates use the original moved points.
+gap> K:= Group((2,4,6));; H:= Group((1,2));;
+gap> ForAll([WreathProductImprimitiveAction,WreathProductProductAction],function(construct)
+>      local w,parts;
+>      w:=construct(K,H); parts:=[K.1,One(K),H.1];
+>      return ListWreathProductElement(w,WreathProductElementList(w,parts))=parts;
+>    end);
+true
+
 #
 gap> STOP_TEST("ListWreathProductElement.tst");

@@ -973,7 +973,7 @@ end);
 InstallMethod( ListWreathProductElementNC, "perm wreath product", true,
  [ IsPermGroup and HasWreathProductInfo, IsObject, IsBool ], 0,
 function(G, x, testDecomposition)
-  local info, list, h, hIm, f, degK, i, j, constPoints, imageComponents, comp, restPerm;
+  local info, list, h, hIm, f, degK, i, j, constPoints, imageComponents, comp, restPerm, domG, relabel;
 
   info := WreathProductInfo(G);
   # The top group element
@@ -997,12 +997,14 @@ function(G, x, testDecomposition)
         if restPerm = fail then
           return fail;
         fi;
-        list[i] := restPerm ^ info.perms[i];
+        list[i] := restPerm ^ (info.perms[i]^-1);
     od;
   # Primitive Action, tuple (t_1, ..., t_degI) corresponds
   # to point Sum_{i=1}^degI t_i * degK ^ (i - 1)
   elif IsBound(info.productType) and info.productType then
-    degK := NrMovedPoints(info.groups[1]);
+    if IsBound(info.domG) then domG := info.domG; else domG := MovedPoints(info.groups[1]); fi;
+    degK := Length(domG);
+    relabel := MappingPermListList([1..degK], domG);
     # constPoints correspond to [1, 1, 1, ...], [2, 2, 2, ...], ...
     constPoints := List([0 .. degK - 1], i -> Sum([0 .. info.degI - 1],
                                                   j -> i * degK ^ j)) + 1;
@@ -1025,6 +1027,7 @@ function(G, x, testDecomposition)
       if list[j] = fail then
         return fail;
       fi;
+      list[j] := list[j] ^ relabel;
     od;
   else
     ErrorNoReturn("Error: cannot determine which action ",
@@ -1142,6 +1145,7 @@ InstallGlobalFunction( WreathProductProductAction, function( G, H )
       I      := I,
       degI   := degI,
       productType:=true,
+      domG := domG,
       basegens := basegens,
       base   := SubgroupNC(W,Flat(basegens)),
       hgens  := hgens,
