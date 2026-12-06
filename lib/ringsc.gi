@@ -932,10 +932,46 @@ local ids, tup, first, i, G, gens, g, new, D;
   return D;
 end );
 
+# A Hermite basis need not split the additive group as a direct product.
+# Diagonalize its relations when a multiple of one generator involves another.
+BindGlobal("SCRingDirectSumBasis",function(r)
+  local std,moduli,gens,orders,relations,coupled,i,p,o,v,snf,keep,coords;
+  std:=StandardGeneratorsSubringSCRing(r);
+  gens:=std[3];
+  moduli:=FamilyObj(Zero(r))!.moduli;
+  orders:=[];
+  relations:=[];
+  coupled:=false;
+  for i in [1..Length(gens)] do
+    p:=PositionNonZero(std[1][i]);
+    o:=moduli[p]/std[1][i][p];
+    Add(orders,o);
+    if o<>0 then
+      v:=-SCRingDecompositionStandardGens(std,o*gens[i]);
+      if not IsZero(v) then coupled:=true; fi;
+      v[i]:=v[i]+o;
+      Add(relations,v);
+    fi;
+  od;
+  coords:=x->SCRingDecompositionStandardGens(std,x);
+  if not coupled then
+    return rec(gens:=gens,orders:=orders,coords:=coords);
+  fi;
+
+  snf:=SmithNormalFormIntegerMatTransforms(relations);
+  orders:=List([1..Length(gens)],i->0);
+  for i in [1..snf.rank] do orders[i]:=snf.normal[i][i]; od;
+  keep:=Filtered([1..Length(gens)],i->orders[i]<>1);
+  gens:=(Inverse(snf.coltrans)*gens){keep};
+  orders:=orders{keep};
+  return rec(gens:=gens,orders:=orders,
+             coords:=x->SCRingReducedModuli(orders,(coords(x)*snf.coltrans){keep}));
+end);
+
 InstallMethod( DirectSumOp, "for SC Rings", true,
     [ IsList, IsSubringSCRing ], 0,
 function( list, gp )
-local ones,s, moduli, orders, offsets, o, p, newmod, t, nams, gens, e, f, D, i, j, k, ii;
+local ones,s, offsets, o, newmod, t, nams, gens, e, f, D, i, j, k, ii;
 
   # Check the arguments.
   if IsEmpty( list ) then
@@ -944,45 +980,32 @@ local ones,s, moduli, orders, offsets, o, p, newmod, t, nams, gens, e, f, D, i, 
     TryNextMethod();
   fi;
 
-  # get respective standard generators
-  s:=List(list,StandardGeneratorsSubringSCRing);
-  moduli:=List(list,i->ElementsFamily(FamilyObj(i))!.moduli);
-  orders:=[];
+  s:=List(list,SCRingDirectSumBasis);
   offsets:=[0];
   ones:=[];
   for i in [1..Length(list)] do
-    o:=[];
-    for j in [1..Length(s[i][1])] do
-      p:=PositionNonZero(s[i][1][j]);
-      if moduli[i][p]=0 then
-        Add(o,0);
-      else
-        Add(o,moduli[i][p]/s[i][1][j][p]);
-      fi;
-    od;
-    Add(orders,o);
-    offsets[i+1]:=Sum(List(orders,Length));
+    offsets[i+1]:=offsets[i]+Length(s[i].gens);
     if (HasOne(list[i]) or (HasIsFinite(list[i]) and Size(list[i])<10^5 ))
       and One(list[i])<>fail then
       o:=One(list[i]);
-      o:=SCRingDecompositionStandardGens(s[i],o);
+      o:=s[i].coords(o);
       Add(ones,o);
     else
       Add(ones,fail);
     fi;
   od;
 
-  newmod:=Concatenation(orders);
+  newmod:=Concatenation(List(s,b->b.orders));
   t:=EmptySCTable(Length(newmod),0);
   nams:=[];
   for i in [1..Length(list)] do
-    gens:=s[i][3];
+    gens:=s[i].gens;
     Append(nams,List([1..Length(gens)],j->[CHARS_UALPHA[i],CHARS_LALPHA[j]]));
     for j in [1..Length(gens)] do
       for k in [1..Length(gens)] do
         e:=gens[j]*gens[k];
         if not IsZero(e) then
-          e:=SCRingDecompositionStandardGens(s[i],e);
+          e:=s[i].coords(e);
           f:=[];
           for ii in [1..Length(e)] do
             if e[ii]<>0 then
@@ -1007,6 +1030,7 @@ local ones,s, moduli, orders, offsets, o, p, newmod, t, nams, gens, e, f, D, i, 
 
   SetDirectSumInfo( D, rec( rings := list,
                             first  := offsets,
+                            factorGens := List(s,b->b.gens),
                             embeddings := [],
                             projections := [] ) );
 
@@ -1033,7 +1057,8 @@ InstallMethod( Embedding, "ring direct sum and integer",
     fi;
     # compute embedding
     R := info.rings[i];
-    gens := StandardGeneratorsSubringSCRing( R )[3];
+    if IsBound(info.factorGens) then gens:=info.factorGens[i];
+    else gens:=StandardGeneratorsSubringSCRing(R)[3]; fi;
     imgs := GeneratorsOfRing( D ){[first[i]+1 .. first[i+1]]};
     map := RingHomomorphismByImages( R, D, gens, imgs );
     SetIsInjective( map, true );
@@ -1064,7 +1089,8 @@ InstallMethod( Projection, "ring direct sum and integer",
     # compute projection
     R := infoD.rings[i];
     zR := Zero( R );
-    genR := StandardGeneratorsSubringSCRing( R )[3];
+    if IsBound(infoD.factorGens) then genR:=infoD.factorGens[i];
+    else genR:=StandardGeneratorsSubringSCRing(R)[3]; fi;
     genD := GeneratorsOfRing( D );
     imgs := ListWithIdenticalEntries( Length(genD), zR );
     j := first[i];
