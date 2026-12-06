@@ -127,6 +127,9 @@ gensA, relsA, gensG, imgs, prei, i, j, k, l, norm, index, diag, n,genu;
   if IsFpGroup(F) then
     gens := GeneratorsOfGroup( FreeGroupOfFpGroup( F ) );
     ng   := Length( gens );
+    if ng = 0 then
+      return rec(source := F, image := TrivialGroup(IsPcGroup), imgs := [], prei := []);
+    fi;
     genu:=List(gens,i->GeneratorSyllable(i,1));
     genu:=List([1..Maximum(genu)],i->Position(genu,i));
     rels := RelatorsOfFpGroup( F );
