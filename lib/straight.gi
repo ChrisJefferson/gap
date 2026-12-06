@@ -78,7 +78,7 @@ InstallGlobalFunction( StraightLineProgramNC, function( arg )
     prog:= rec();
     ObjectifyWithAttributes( prog, StraightLineProgramsDefaultType,
                              LinesOfStraightLineProgram, lines );
-    if IsBound( nrgens ) and IsPosInt( nrgens ) then
+    if IsBound( nrgens ) and IsInt( nrgens ) and nrgens >= 0 then
       SetNrInputsOfStraightLineProgram( prog, nrgens );
     fi;
 
