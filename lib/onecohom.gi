@@ -1414,7 +1414,7 @@ local ocr;
   if IsGroup(G) then
     ocr.group:=G;
   else
-    ocr.group:= GroupByGenerators(G);
+    ocr.group:=Group(Concatenation(G,NumeratorOfModuloPcgs(M)),OneOfPcgs(M));
     ocr.generators:=G;
   fi;
 
@@ -1447,7 +1447,7 @@ local   ocr,erg;
   if IsGroup(G) then
     ocr.group:=G;
   else
-    ocr.group:= GroupByGenerators(G);
+    ocr.group:=Group(Concatenation(G,NumeratorOfModuloPcgs(M)),OneOfPcgs(M));
     ocr.generators:=G;
   fi;
 
