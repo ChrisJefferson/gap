@@ -162,6 +162,7 @@ InstallMethodWithRandomSource( Random,
     function( rs, M )
     local random;
     random:= DimensionOfVectors( M );
+    if 0 in random then return Zero(M); fi;
     random:= RandomMat( rs, random[1], random[2],
                         LeftActingDomain( M ) );
     if IsLieObjectCollection( M ) then

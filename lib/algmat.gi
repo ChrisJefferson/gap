@@ -1243,6 +1243,19 @@ InstallGlobalFunction( FullMatrixFLMLOR, function( R, n )
           one,    # the identity of the field
           A;      # algebra, result
 
+    if n = 0 then
+      # A matrix object retains the base ring and its two empty dimensions.
+      one := Immutable(NewZeroMatrix(IsPlistMatrixRep, R, 0, 0));
+      A := AlgebraWithOneByGenerators(R, [one]);
+      SetZero(A, one);
+      SetOne(A, one);
+      SetRepresentative(A, one);
+      SetIsTrivial(A, true);
+      SetDimensionOfVectors(A, [0, 0]);
+      SetIsFullMatrixModule(A, true);
+      SetRadicalOfAlgebra(A, A);
+      return A;
+    fi;
     gens:= NullMat( n, n, R );
     gens:= [ gens, MutableCopyMatrix( gens ) ];
     one:= One( R );
