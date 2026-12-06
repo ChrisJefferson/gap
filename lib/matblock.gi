@@ -246,7 +246,7 @@ InstallOtherMethod( TransposedMat,
 InstallMethod( MatrixByBlockMatrix,
     [ IsMatrix ],
     function( blockmat )
-    local mat, block, i, j;
+    local mat, block, entries, i, j;
 
     if not IsOrdinaryMatrix( blockmat ) then
       Error( "<blockmat> must be an ordinary matrix" );
@@ -260,9 +260,14 @@ InstallMethod( MatrixByBlockMatrix,
       for block in blockmat!.blocks do
         i:= block[1];
         j:= block[2];
+        if IsMatrixObj(block[3]) and not IsMatrix(block[3]) then
+          entries := Unpack(block[3]);
+        else
+          entries := MatrixByBlockMatrix(block[3]);
+        fi;
         mat{ [ (i-1)*blockmat!.rpb+1 .. i*blockmat!.rpb ] }{
              [ (j-1)*blockmat!.cpb+1 .. j*blockmat!.cpb ] }:=
-              MatrixByBlockMatrix( block[3] );
+              entries;
       od;
 
     fi;
