@@ -4520,7 +4520,7 @@ function( bvec, obj )
   n:=Length(obj); # acting dimension
   mat:=[];
   a:=1;
-  while a<Length(bvec) do
+  while a<=Length(bvec) do
     r:=bvec{[a..a+n-1]}*obj;
     if not IsMutable(r) then r:=ShallowCopy(r);fi;
     Add(mat,r);
