@@ -1933,7 +1933,9 @@ BindGlobal( "ExtendedVectors", function( V )
                len             := Length( Zero( V ) ) + 1 ) );
 
     enum!.q:= Size( LeftActingDomain( V ) );
-    if     IsFinite( LeftActingDomain( V ) )
+    if     IsFullRowModule( V )
+       and HasIsSSortedList( enum!.spaceEnumerator ) and IsSSortedList( enum!.spaceEnumerator )
+       and IsFinite( LeftActingDomain( V ) )
        and IsPrimeInt( Size( LeftActingDomain( V ) ) )
        and Size( LeftActingDomain( V ) ) < 256
        and IsInternalRep( One( LeftActingDomain( V ) ) ) then

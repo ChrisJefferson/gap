@@ -17,3 +17,10 @@ gap> Enumerator(V);
 [ [  ] ]
 gap> ExtendedVectors(V);
 A( ( GF(3)^0 ) )
+
+# A proper subspace has its own ordering and omits some ambient vectors.
+gap> V:= Subspace(GF(3)^2,[[Z(3)^0,0*Z(3)]]);; A:= ExtendedVectors(V);;
+gap> Position(A,ImmutableVector(GF(3),[1,0,1]*Z(3)^0));
+2
+gap> Position(A,ImmutableVector(GF(3),[0,1,1]*Z(3)^0));
+fail
