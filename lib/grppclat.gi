@@ -106,22 +106,17 @@ local g,op,a,pcgs,ma,mat,d,f,i,j,new,newmat,id,p,dodim,compldim,compl,dims,nm;
   if not IsElementaryAbelian(g) then
     Error("<g> must be a vector space");
   fi;
-  if IsTrivial(g) then
-    return [g];
-  fi;
   pcgs:=Pcgs(g);
   d:=Length(pcgs);
+  dims:=[0..d];
+  if Length(arg)>2 then
+    if IsInt(arg[3]) then dims:=Intersection(dims,[arg[3]]);
+    else dims:=Intersection(dims,arg[3]); fi;
+  fi;
+  if IsEmpty(dims) then return []; fi;
+  if d=0 then return [g]; fi;
   p:=RelativeOrderOfPcElement(pcgs,pcgs[1]);
   f:=GF(p);
-  if Length(arg)=2 then
-    dims:=[0..d];
-  else
-    dims:=arg[3];
-  fi;
-
-  if Length(dims)=0 then
-    return [];
-  fi;
 
   if Length(op)=0 then
 
@@ -233,7 +228,7 @@ local g,op,a,pcgs,ma,mat,d,f,i,j,new,newmat,id,p,dodim,compldim,compl,dims,nm;
     od;
 
     ma:=GModuleByMats(ma,f);
-    mat:=MTX.BasesSubmodules(ma);
+    mat:=Filtered(MTX.BasesSubmodules(ma),basis->Length(basis) in dims);
 
     ma:=[];
     for i in mat do
