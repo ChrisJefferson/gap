@@ -1122,7 +1122,7 @@ function( G, M, C )
     # catch the trivial case
     if Dimension(Image(cc.cohom)) = 0 then
         return [ExtensionSQ( cc.collector, G, M, 0 )];
-    elif Dimension( Image(cc.cohom)) = 1 then
+    elif Dimension( Image(cc.cohom)) = 1 and Size(M.field) = 2 then
         c := Basis(Image(cc.cohom))[1];
         c := PreImagesRepresentativeNC(cc.cohom, c);
         return [ExtensionSQ( cc.collector, G, M, 0 ),
@@ -1132,7 +1132,7 @@ function( G, M, C )
     mats := MatrixOperationOfCPGroup( cc, GeneratorsOfGroup( C ) );
 
     # compute orbit of mats on H^2( G, M )
-    Mgrp := GroupByGenerators( mats );
+    Mgrp := GroupByGenerators( mats, IdentityMat(Dimension(Image(cc.cohom)),M.field) );
     orbs := OrbitsDomain( Mgrp, Image(cc.cohom), OnRight );
     orbs := List( orbs, x -> PreImagesRepresentativeNC( cc.cohom, x[1] ) );
     ext  := List( orbs, x -> ExtensionSQ( cc.collector, G, M, x ) );
