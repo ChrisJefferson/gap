@@ -547,7 +547,8 @@ InstallMethod( AsSemigroup,
     S := Submagma( SemigroupByGenerators( D ), [] );
     SubtractSet( L, AsSSortedList( S ) );
     while not IsEmpty(L)  do
-        S := ClosureMagmaDefault( S, L[1] );
+        S := ClosureMagmaDefault( S, L[1], Length(D) );
+        if S = fail then return fail; fi;
         SubtractSet( L, AsSSortedList( S ) );
     od;
     if Length( AsSSortedList( S ) ) <> Length( D )  then

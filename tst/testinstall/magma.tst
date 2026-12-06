@@ -69,4 +69,10 @@ gap> ViewObj(NearAdditiveGroup([ZmodnZObj(2,4)])); Print("\n");
 <additive magma-with-inverses with 1 generator>
 
 #
+gap> List([AsMagma, AsSemigroup, AsMonoid], op -> op([1,2]));
+[ fail, fail, fail ]
+gap> List([AsMagma, AsSemigroup, AsMonoid], op -> Size(op([-1,1])));
+[ 2, 2, 2 ]
+
+#
 gap> STOP_TEST( "magma.tst" );
