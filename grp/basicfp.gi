@@ -232,10 +232,11 @@ InstallMethod( FreeAbelianGroupCons,
     "fp group",
     true,
     [ IsFpGroup and IsAbelian,
-      IsInt and IsPosRat ],
+      IsInt ],
     0,
 
 function( filter, rank )
+    if rank < 0 then TryNextMethod(); fi;
     return AbelianGroupCons( filter, ListWithIdenticalEntries(rank, 0) );
     # TODO: Add the following if it ever moves from Polycyclic to the GAP core:
     #SetIsFreeAbelian( G, true );
