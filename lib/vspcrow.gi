@@ -913,7 +913,7 @@ InstallMethod( AsLeftModule,
     function( F, vectors )
     local m;
 
-    if not IsPrimePowerInt( Length( vectors ) ) then
+    if Length(vectors) <> 1 and not IsPrimePowerInt( Length( vectors ) ) then
       return fail;
     elif ForAll( vectors, v -> IsSubset( F, v ) ) then
 #T other check!
