@@ -3548,12 +3548,14 @@ gap> RankOfPartialPermCollection(coll);
 7
 gap> ImageOfPartialPermCollection(coll);
 [ 1, 3, 4, 5, 7, 8, 9 ]
+gap> FixedPointsOfPartialPerm([PartialPerm([1,2],[1,2]), PartialPerm([2,3],[2,3])]);
+[ 2 ]
 gap> FixedPointsOfPartialPerm(coll);
-[ 1, 9 ]
+[  ]
 gap> MovedPoints(coll);
 [ 1, 2, 4, 5, 6, 7 ]
 gap> NrFixedPoints(coll);
-2
+0
 gap> NrMovedPoints(coll);
 6
 gap> LargestMovedPoint(coll);

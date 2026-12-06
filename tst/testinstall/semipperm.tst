@@ -112,11 +112,11 @@ gap> S := Semigroup(PartialPerm([1, 2, 3, 4, 6, 7, 10], [10, 8, 4, 6, 5, 3, 2]),
 >              PartialPerm([1, 2, 3, 4, 6, 8], [5, 1, 10, 7, 8, 9]));
 <partial perm semigroup of rank 10 with 4 generators>
 gap> FixedPointsOfPartialPerm(S);
-[ 9 ]
+[  ]
 gap> MovedPoints(S);
 [ 1, 2, 3, 4, 5, 6, 7, 8, 10 ]
 gap> NrFixedPoints(S);
-1
+0
 gap> NrMovedPoints(S);
 9
 gap> LargestMovedPoint(S);
