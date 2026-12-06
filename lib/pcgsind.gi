@@ -57,7 +57,7 @@ function( pcgs, pcs )
                IsPcgsDefaultRep,
                IsPcgs and IsInducedPcgs and IsInducedPcgsRep,
                efam,
-               pcs,[] );
+               pcs,[OneOfPcgs, OneOfPcgs(pcgs)] );
 
     # we know the relative orders
     SetIsPrimeOrdersPcgs( igs, true );

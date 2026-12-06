@@ -175,7 +175,7 @@ local   wd,  filter,  new,  i;
               IsPcgsDefaultRep,
               filter,
               FamilyObj(OneOfPcgs(home)),
-              factor,[]);
+              factor,[OneOfPcgs, OneOfPcgs(home)]);
 
   SetRelativeOrders(new,RelativeOrders(home){wd});
   # store other useful information
@@ -307,7 +307,8 @@ function( home, list, modulo )
                filter,
                FamilyObj(OneOfPcgs(pcgs)),
                pcs,
-               [DenominatorOfModuloPcgs, modulo,
+               [OneOfPcgs, OneOfPcgs(pcgs),
+                DenominatorOfModuloPcgs, modulo,
                 NumeratorOfModuloPcgs, pcgs ]);
 
     SetRelativeOrders(new,RelativeOrders(pcgs){wd});
