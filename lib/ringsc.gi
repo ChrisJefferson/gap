@@ -613,7 +613,7 @@ local p, j, f, fj, g, q, gj, m, k, i;
       #Print("Set l[",j,"]:=",f," at ",p,"\n");
       l[j]:=f;
       if imgs<>false then
-        imgs[j]:=f;
+        imgs[j]:=fj;
       fi;
       # clean out above
       for i in [1..j-1] do
