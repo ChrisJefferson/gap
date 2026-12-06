@@ -105,6 +105,8 @@ gap> List([-8..8], PrevPrimeInt);
 #
 gap> PrimePowersInt(180);
 [ 2, 2, 3, 2, 5, 1 ]
+gap> List([-1,-2,-4], PrimePowersInt);
+[ [  ], [ 2, 1 ], [ 2, 2 ] ]
 gap> PrimePowersInt(1);
 [  ]
 gap> PrimePowersInt(2);

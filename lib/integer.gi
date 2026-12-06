@@ -1096,12 +1096,11 @@ end);
 #F  PrimePowerInt( <n> )  . . . . . . . . . . . . . . . . prime powers of <n>
 ##
 InstallGlobalFunction(PrimePowersInt,function( n )
+    n := AbsInt(n);
     if n = 1  then
         return [];
     elif n = 0  then
         Error( "<n> must be non zero" );
-    elif n < 0  then
-        n := -1 * n;
     fi;
     return Flat(Collected(Factors(Integers,n)));
 
