@@ -151,15 +151,8 @@ end );
 
 InstallGlobalFunction( SubfieldNC, function( F, gens )
     local S;
-    if IsEmpty( gens ) then
-      S:= Objectify( NewType( FamilyObj( F ),
-                              IsDivisionRing and IsAttributeStoringRep ),
-                     rec() );
-      SetLeftActingDomain( S, F );
-      SetGeneratorsOfDivisionRing( S, AsList( gens ) );
-    else
-      S:= DivisionRingByGenerators( LeftActingDomain( F ), gens );
-    fi;
+    if IsEmpty( gens ) then return PrimeField( F ); fi;
+    S:= DivisionRingByGenerators( LeftActingDomain( F ), gens );
     SetParent( S, F );
     return S;
 end );
