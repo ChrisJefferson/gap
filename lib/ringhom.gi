@@ -237,7 +237,10 @@ InstallMethod( ImagesSource,
     "for a ring g.m.b.i.",
     [ IsRingGeneralMapping and IsRingGeneralMappingByImagesDefaultRep ],
 function( map )
-  return Subring(Range(map),MappingGeneratorsImages(map)[2]);
+  local gens;
+  gens:=MappingGeneratorsImages(map)[2];
+  if IsEmpty(gens) then gens:=[Zero(Range(map))]; fi;
+  return Subring(Range(map),gens);
 end );
 
 #############################################################################
@@ -248,7 +251,10 @@ InstallMethod( PreImagesRange,
     "for a ring g.m.b.i.",
     [ IsGeneralMapping and IsRingGeneralMappingByImagesDefaultRep ],
 function( map )
-  return Subring(Source(map),MappingGeneratorsImages(map)[1]);
+  local gens;
+  gens:=MappingGeneratorsImages(map)[1];
+  if IsEmpty(gens) then gens:=[Zero(Source(map))]; fi;
+  return Subring(Source(map),gens);
 end );
 
 #############################################################################
