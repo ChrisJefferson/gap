@@ -215,7 +215,7 @@ local field, dict, acts, start, j, zerov, zero, dim, base, partbas, heads,
   elif act=OnLines then
     j:=One(G);
     start:=Concatenation(List(BasisVectorsForMatrixAction(G),
-            x->OnLines(x,j)),j);
+            x->OnLines(x,j)),RowsOfMatrix(j));
   else
     Error("illegal action");
   fi;
