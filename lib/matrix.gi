@@ -2901,11 +2901,11 @@ end);
 ##
 InstallMethod( IsMonomialMatrix,
     "generic method for matrices",
-    [ IsMatrix ],
+    [ IsMatrixOrMatrixObj ],
     function( M )
     local len,   # length of rows
           found, # store positions of nonzero elements
-          row,   # loop over rows
+          i,     # row index
           j;     # position of first non-zero element
 
     len:= NrCols( M );
@@ -2913,12 +2913,12 @@ InstallMethod( IsMonomialMatrix,
         return false;
     fi;
     found:= ListWithIdenticalEntries( len, false );
-    for row  in M  do
-        j := PositionNonZero( row );
+    for i in [1..len] do
+        j := PositionNonZeroInRow(M, i);
         if len < j or found[j]  then
             return false;
         fi;
-        if PositionNonZero( row, j ) <= len  then
+        if PositionNonZeroInRow(M, i, j) <= len then
             return false;
         fi;
         found[j] := true;
