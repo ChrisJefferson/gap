@@ -18,6 +18,7 @@
 #define _GNU_SOURCE
 #endif
 
+#include <limits.h>
 #include <math.h>
 
 #include "macfloat.h"
@@ -499,7 +500,20 @@ static Obj FuncSTRING_DIGITS_MACFLOAT(Obj self, Obj gapprec, Obj f)
 
 static Obj FuncLDEXP_MACFLOAT(Obj self, Obj f, Obj i)
 {
-  return NEW_MACFLOAT(ldexp(VAL_MACFLOAT(f),INT_INTOBJ(i)));
+    RequireMacFloat(SELF_NAME, f);
+    RequireInt(SELF_NAME, i);
+    Int exp;
+    if (IS_INTOBJ(i)) {
+        exp = INT_INTOBJ(i);
+        if (exp > INT_MAX)
+            exp = INT_MAX;
+        else if (exp < INT_MIN)
+            exp = INT_MIN;
+    }
+    else {
+        exp = IS_NEG_INT(i) ? INT_MIN : INT_MAX;
+    }
+    return NEW_MACFLOAT(ldexp(VAL_MACFLOAT(f), (int)exp));
 }
 
 static Obj FuncFREXP_MACFLOAT(Obj self, Obj f)
