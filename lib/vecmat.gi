@@ -870,6 +870,8 @@ InstallMethod( InverseSameMutability,
     inv := INV_PLIST_GF2VECS_DESTRUCTIVE(List(m, ShallowCopy));
     if inv = TRY_NEXT_METHOD then
         TryNextMethod();
+    elif inv = fail then
+        return fail;
     fi;
     if IsMutable(m) then
         if not IsMutable(m[1]) then
