@@ -160,6 +160,9 @@ InstallGlobalFunction( SLPOfElms,
   function(elms)
     # Returns a straight line program to write elms as in the original
     # generators.
+    if IsEmpty(elms) then
+        return StraightLineProgramNC([[]]);
+    fi;
     if ForAny(elms{[2..Length(elms)]}, x -> not IsIdenticalObj(elms[1]!.slp, x!.slp)) then
         ErrorNoReturn("SLPOfElms: the slp components of all elements must be identical");
     fi;
