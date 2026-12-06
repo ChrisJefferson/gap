@@ -1089,6 +1089,7 @@ end );
 InstallMethod(WeightVecFFE,"generic",true,[IsList],0,
 function(v)
 local z,i,n;
+  if IsEmpty(v) then return 0; fi;
   z:=Zero(v[1]);
   n:=0;
   for i in [1..Length(v)] do
