@@ -335,14 +335,7 @@ local field, dict, acts, start, j, zerov, zero, dim, base, partbas, heads,
         if v<>zerov then
           Add(base,orb[i]);
           Add(partbas,ShallowCopy(orb[i]));
-          # filter for vector objects, not compressed FF vectors
-          if ForAny(partbas,x->IsVectorObj(x) and not IsDataObjectRep(x)) then
-            partbas:=Matrix(BaseDomain(partbas[1]),partbas);
-          fi;
           TriangulizeMat(partbas);
-          if IsMatrixObj(partbas) then
-            partbas:=ShallowCopy(RowsOfMatrix(partbas));
-          fi;
           heads:=List(partbas,PositionNonZero);
           if Length(partbas)>=dim then
             # full dimension reached
@@ -432,7 +425,11 @@ local field, dict, acts, start, j, zerov, zero, dim, base, partbas, heads,
   if act=OnRight or act=OnPoints then
     # only store for action on right. projective action needs is own call to
     # `LinearActionBase' as this will set other needed parameters.
-    base:=ImmutableMatrix(field,base);
+    if ForAny(base, v -> not IsList(v)) then
+      base:=Immutable(base);
+    else
+      base:=ImmutableMatrix(field,base);
+    fi;
     SetLinearActionBasis(hom,base);
   fi;
 
