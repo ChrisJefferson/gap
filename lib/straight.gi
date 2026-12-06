@@ -2453,7 +2453,7 @@ InstallGlobalFunction( IntermediateResultOfSLP,
 InstallGlobalFunction( IntermediateResultsOfSLPWithoutOverwriteInner,
   function(slp,k)
     # Only used internally.
-    local i,invtab,j,kk,kl,l,line,ll,lll,m,needed,nrinps,nrslotsused,slotsused;
+    local i,invtab,j,kk,kl,l,line,ll,lll,needed,nrinps,nrslotsused,slotsused;
 
     if IsStraightLineProgram(slp) then
         l := LinesOfStraightLineProgram( slp );
@@ -2462,7 +2462,6 @@ InstallGlobalFunction( IntermediateResultsOfSLPWithoutOverwriteInner,
         l := slp[1];
         nrinps := slp[2];
     fi;
-    m := Maximum(k);
     needed := Set(k);
               # here we note the needed entries for the rest of the prog.
     ll := [];   # Here we collect the lines of the result, but reversed
