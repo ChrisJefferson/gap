@@ -235,6 +235,10 @@ function(f, n)
   deg := Maximum(n, LargestMovedPoint(f) + 1, LargestImageOfMovedPoint(f) + 1);
   out := ListWithIdenticalEntries(deg, n);
   for i in DomainOfPartialPerm(f) do
+    # Fixed points above deg are implicit in the transformation.
+    if i > deg then
+      break;
+    fi;
     out[i] := i ^ f;
   od;
 
