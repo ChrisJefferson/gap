@@ -3151,6 +3151,10 @@ gap> AsPermutation(f);
 fail
 gap> AsTransformation(f);
 <transformation: 6,2,5,10,4,7,8,9,10>
+gap> AsTransformation(PartialPerm([5],[5])) = IdentityTransformation;
+true
+gap> AsTransformation(PartialPerm([1,7],[2,7])) = Transformation([2,3,3]);
+true
 gap> AsTransformation(f, 12);
 <transformation: 6,2,5,12,4,7,8,9,12,10,12>
 gap> f;
