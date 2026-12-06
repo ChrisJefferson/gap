@@ -63,8 +63,12 @@ InstallMethod( Alpha,
     od;
 
     # Initialize
-    alpha:= [ 1 ];
-    max:= 1;
+    if Number(irr, chi -> chi[1] = 1) = 1 then
+      max := 0;
+    else
+      max := 1;
+    fi;
+    alpha := [max];
 
     # Compute kernels (as position lists)
     kernels:= List( chars, x -> Set( x, ClassPositionsOfKernel ) );
