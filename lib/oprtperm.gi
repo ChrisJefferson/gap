@@ -126,8 +126,7 @@ InstallMethod( BlocksOp, "permgroup on integers",
           IsList and IsPermCollection,
           IsFunction ],
     function( G, D, noseed, gens, acts, act )
-    local   one,        # identity of `G'
-            blocks,     # block system of <G>, result
+    local   blocks,     # block system of <G>, result
             orbit,      # orbit of 1 under <G>
             trans,      # factored inverse transversal for <orbit>
             eql,        # '<i> = <eql>[<k>]' means $\beta(i)  = \beta(k)$,
@@ -157,10 +156,9 @@ InstallMethod( BlocksOp, "permgroup on integers",
     fi;
 
     # compute the orbit of $G$ and a factored transversal
-    one:= One( G );
     orbit := [ D[1] ];
     trans := [];
-    trans[ D[1] ] := one;
+    trans[ D[1] ] := ();
     for pnt  in orbit  do
         for gen  in acts  do
             if not IsBound( trans[ pnt / gen ] )  then
@@ -201,7 +199,7 @@ InstallMethod( BlocksOp, "permgroup on integers",
     # repeat until we have a block system
     changed := 0;
     cur := orbit[2];
-    rnd := one;
+    rnd := ();
     repeat
 
         # compute such an $H$ by taking random  Schreier generators  of $G_1$
