@@ -695,47 +695,20 @@ InstallMethod(SmallGeneratingSet,"using minimal generating set",true,
 ##
 #M  GeneratorsSmallest(<pcgrp>)
 ##
-InstallMethod(GeneratorsSmallest,"group of pc words which is full family",
-  true, [IsGroup and HasFamilyPcgs],0,
+InstallMethod(GeneratorsSmallest, "whole pc group", [IsPcGroup and IsWholeFamily],
 function(G)
-local pcgs,gens,U,e,i,j,pa,ros,smallpcgs,exp;
+    local gens, U, x;
 
-  # the smallest generating system is obtained from the
-  # family pcgs by throwing out redundant generators.
-  pcgs:=InducedPcgsWrtFamilyPcgs(G);
-
-  # normalize leading exponent to one
-  pa  := ParentPcgs(pcgs);
-  ros := RelativeOrders(pcgs);
-  smallpcgs := [];
-  for i  in [ 1 .. Length(pcgs) ]  do
-      exp := LeadingExponentOfPcElement( pa, pcgs[i] );
-      smallpcgs[i] := pcgs[i] ^ (1/exp mod ros[i]);
-  od;
-
-
-  # make entry 1 above the diagonal
-  for i  in [ 1 .. Length(smallpcgs)-1 ]  do
-      for j  in [ i+1 .. Length(smallpcgs) ]  do
-          exp := ExponentOfPcElement( pa, smallpcgs[i], DepthOfPcElement(
-              pa, smallpcgs[j] ) );
-          if exp <> 1  then
-              smallpcgs[i]:=smallpcgs[i]*smallpcgs[j]^(ros[j]-exp+1);
-          fi;
-      od;
-  od;
-
-  gens:=[];
-  U:=TrivialSubgroup(G);
-  for i in [1..Length(smallpcgs)] do
-    e:=Product(smallpcgs{[1..i]});
-    if not e in U then
-      Add(gens,e);
-      U:=ClosureGroup(U,e);
-    fi;
-  od;
-  return gens;
-
+    # The one-letter family generators precede every longer collected word.
+    gens := [];
+    U := TrivialSubgroup(G);
+    for x in FamilyPcgs(G) do
+        if not x in U then
+            Add(gens,x);
+            U := ClosureGroup(U,x);
+        fi;
+    od;
+    return gens;
 end);
 
 
