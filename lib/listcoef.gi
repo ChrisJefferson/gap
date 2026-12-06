@@ -700,7 +700,7 @@ function( l1, n1, l2, n2, p )
     if 0 = n2  then
         Error( "<l2> must be non-zero" );
     elif 0 = n1  then
-        return l1;
+        return 0;
     fi;
     zero := Zero(l1[1]);
     while 0 < n2 and l2[n2] = zero  do
@@ -759,7 +759,7 @@ function( l1, n1, p )
 
     # catch trivial cases
     if 0 = n1  then
-        return l1;
+        return 0;
     fi;
     zero := Zero(l1[1]);
 
