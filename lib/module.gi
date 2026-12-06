@@ -47,7 +47,8 @@ InstallMethod( LeftModuleByGenerators,
     SetLeftActingDomain( V, R );
     SetGeneratorsOfLeftModule( V, AsList( gens ) );
     SetZero( V, zero );
-    if IsEmpty( gens ) then
+    if IsEmpty( gens ) or (IsPlistRep(gens) and ForAll(gens, v -> v = zero)) then
+      SetIsTrivial( V, true );
       SetDimension( V, 0 );
     fi;
 
