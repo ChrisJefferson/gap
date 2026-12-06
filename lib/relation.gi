@@ -1112,11 +1112,11 @@ InstallOtherMethod( \*, "for transformation and binary relation on points", true
          IsBinaryRelation and IsBinaryRelationOnPointsRep], 0,
     function( t, rel )
 
-        if DegreeOfTransformation(t)<>DegreeOfBinaryRelation(rel) then
-            Error("Transformation and binary relation must have the same degree");
+        if DegreeOfTransformation(t)>DegreeOfBinaryRelation(rel) then
+            Error("Transformation degree exceeds the degree of the binary relation");
         fi;
         return BinaryRelationOnPoints(
-            List([1..DegreeOfTransformation(t)],i->
+            List([1..DegreeOfBinaryRelation(rel)],i->
                  Successors(rel)[i^t]));
     end);
 
@@ -1124,7 +1124,11 @@ InstallOtherMethod( \*, "for binary relation on points and transformation", true
         [IsBinaryRelation and
          IsBinaryRelationOnPointsRep, IsTransformation], 0,
     function( rel, t )
-        return rel * BinaryRelationTransformation(t);
+        if DegreeOfTransformation(t)>DegreeOfBinaryRelation(rel) then
+            Error("Transformation degree exceeds the degree of the binary relation");
+        fi;
+        return BinaryRelationOnPointsNC(List(Successors(rel),
+            row -> Set(row, i -> i^t)));
     end);
 
 InstallOtherMethod( \*, "for binary relation on points and permutation", true,
