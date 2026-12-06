@@ -1056,16 +1056,17 @@ InstallMethod( Enumerator,
 
 #############################################################################
 ##
-#F  ClosureMagmaDefault( <M>, <elm> ) . . . . . closure of magma with element
+#F  ClosureMagmaDefault( <M>, <elm>[, <sizeLimit>] )
 ##
-BindGlobal( "ClosureMagmaDefault", function( M, elm )
+BindGlobal( "ClosureMagmaDefault", function( M, elm, limit... )
 
     local   C,          # closure of `M' with `obj', result
             gens,       # generators of `M'
             gen,        # generator of `M' or `C'
             Celements,  # intermediate list of elements
-            len;        # current number of elements
+            bound, len;        # current number of elements
 
+    if IsEmpty(limit) then bound := infinity; else bound := limit[1]; fi;
     gens:= GeneratorsOfMagma( M );
 
     # try to avoid adding an element to a magma that already contains it
@@ -1093,6 +1094,8 @@ BindGlobal( "ClosureMagmaDefault", function( M, elm )
         repeat
             len:= Length( Celements );
             for gen in Celements do
+                # A finite candidate collection cannot contain a larger closure.
+                if Length(Celements) > bound then return fail; fi;
                 UniteSet( Celements, Celements * gen );
                 UniteSet( Celements, gen * Celements );
             od;
@@ -1260,7 +1263,8 @@ InstallMethod( AsMagma,
     M := Submagma( MagmaByGenerators( D ), [] );
     SubtractSet( L, AsSSortedList( M ) );
     while not IsEmpty(L)  do
-        M := ClosureMagmaDefault( M, L[1] );
+        M := ClosureMagmaDefault( M, L[1], Length(D) );
+        if M = fail then return fail; fi;
         SubtractSet( L, AsSSortedList( M ) );
     od;
     if Length( AsSSortedList( M ) ) <> Length( D )  then

@@ -44,6 +44,12 @@ gap> Filtered(Combinations(Elements(M)), x -> Size(x) > 0 and IsCommutative(x));
   [ m2 ], [ m2, m3 ], [ m2, m4 ], [ m2, m5 ], [ m3 ], [ m4 ], [ m5 ] ]
 
 #
+gap> List([AsMagma, AsSemigroup, AsMonoid], op -> op([1,2]));
+[ fail, fail, fail ]
+gap> List([AsMagma, AsSemigroup, AsMonoid], op -> Size(op([-1,1])));
+[ 2, 2, 2 ]
+
+#
 gap> F := Elements( GL(2,2) );;
 gap> IsAssociative( F );
 true

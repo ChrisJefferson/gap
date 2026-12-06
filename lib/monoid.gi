@@ -194,7 +194,8 @@ InstallMethod( AsMonoid,
     M := TrivialSubmagmaWithOne( MonoidByGenerators( D ) );
     SubtractSet( L, AsSSortedList( M ) );
     while not IsEmpty(L)  do
-        M := ClosureMagmaDefault( M, L[1] );
+        M := ClosureMagmaDefault( M, L[1], Length(D) );
+        if M = fail then return fail; fi;
         SubtractSet( L, AsSSortedList( M ) );
     od;
     if Length( AsSSortedList( M ) ) <> Length( D )  then
