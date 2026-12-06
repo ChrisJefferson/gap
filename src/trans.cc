@@ -3912,6 +3912,7 @@ Obj OnTuplesTrans(Obj tup, Obj f)
 
     // copy the list into a mutable plist, which we will then modify in place
     res = PLAIN_LIST_COPY(tup);
+    RESET_FILT_LIST(res, FN_IS_SSORT);
     RESET_FILT_LIST(res, FN_IS_NSORT);
     const UInt len = LEN_PLIST(res);
 
