@@ -199,7 +199,7 @@ function( G )
     fi;
 
     # return fail if no invariant lattice exists
-    gen := GeneratorsOfGroup( G );
+    gen := List( GeneratorsOfGroup( G ), Unpack );
     if ForAny( gen, x -> not IsInt( TraceMat( x ) ) ) then
          return fail;
     fi;
