@@ -3786,7 +3786,7 @@ local p,n,f,o,v,ran,exp,H,phi,alpha;
   exp:=ListWithIdenticalEntries(n,0);
   f:=Size(f);
   phi:=LinearActionLayer(G,p);
-  H:=Group(phi);
+  H:=Group(phi,ImmutableMatrix(f,IdentityMat(n,GF(f)),true));
   UseFactorRelation(G,fail,H);
   phi:=GroupHomomorphismByImagesNC(G,H,GeneratorsOfGroup(G),phi);
 
