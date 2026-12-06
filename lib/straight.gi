@@ -969,7 +969,7 @@ local sr;
     sr:=seeds;
     seeds:=sr.seeds;
   else
-    sr:=rec(seeds:=seeds);
+    sr:=rec(seeds:=Immutable(seeds));
   fi;
   return Objectify(StraightLineProgElmType(FamilyObj(seeds[1])),[sr,prog]);
 end);
@@ -989,10 +989,10 @@ end);
 InstallGlobalFunction(StraightLineProgGens,function(arg)
 local gens,sgens,seed;
   gens:=arg[1];
-  sgens:=Set(gens);
+  sgens:=Immutable(Set(gens));
   seed:=rec(seeds:=sgens);
   if Length(arg)>1 and IsList(arg[2]) then
-    seed.base:=arg[2];
+    seed.base:=Immutable(arg[2]);
   fi;
   return List([1..Length(gens)],i->StraightLineProgElm(seed,
      StraightLineProgramNC([[Position(sgens,gens[i]),1]],Length(sgens))));
