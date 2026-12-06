@@ -300,11 +300,7 @@ local f,n,m,Agens,Bgens,emb,i,j,a,g,dim,rans,range,orbs;
     od;
     emb[j]:=Agens;
   od;
-  orbs := OrbitsDomain(B);
-  # force trivial top group to act on one point
-  if IsEmpty(orbs) then
-    orbs := [[1]];
-  fi;
+  orbs := OrbitsDomain(B, [1..m]);
   # generators for the cases where one component is trivial
   if IsTrivial(A) and IsTrivial(B) then
     g := Group([], One(A));
