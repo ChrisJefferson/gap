@@ -5867,6 +5867,30 @@ InstallMethod( IndependentGeneratorsOfAbelianGroup,
   [ IsFpGroup and IsAbelian ],
   IndependentGeneratorsOfMaximalAbelianQuotientOfFpGroup );
 
+InstallMethod( IndependentGeneratorExponents, "for infinite abelian fp groups",
+  IsCollsElms, [ IsFpGroup and IsAbelian, IsMultiplicativeElementWithInverse ],
+function(G,elm)
+  local orders, free, sums, gens, rels, transform, exps, i;
+  if HasIsFinite(G) and IsFinite(G) then TryNextMethod(); fi;
+  orders := AbelianInvariants(G);
+  if not 0 in orders then TryNextMethod(); fi;
+  free := FreeGeneratorsOfFpGroup(G);
+  sums := w -> List(free,x -> ExponentSumWord(UnderlyingElement(w),x));
+  if not IsBound(G!.indGenExponentMatrix) then
+    gens := List(IndependentGeneratorsOfAbelianGroup(G),sums);
+    rels := BaseIntMat(List(RelatorsOfFpGroup(G),sums));
+    # These rows span Z^n. The first n rows of the Hermite transform
+    # express the presentation generators in the independent basis modulo relators.
+    transform := NormalFormIntMat(Concatenation(gens,rels),6).rowtrans;
+    G!.indGenExponentMatrix := transform{[1..Length(free)]}{[1..Length(gens)]};
+  fi;
+  exps := sums(elm) * G!.indGenExponentMatrix;
+  for i in [1..Length(orders)] do
+    if orders[i]<>0 then exps[i] := exps[i] mod orders[i]; fi;
+  od;
+  return exps;
+end);
+
 BindGlobal( "TRIVIAL_FP_GROUP", FreeGroup(0) / [] );
 
 
