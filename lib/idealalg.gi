@@ -478,7 +478,7 @@ InstallMethod( AsLeftIdeal,
 InstallMethod( AsRightIdeal,
     "for two FLMLORs",
     IsIdenticalObj,
-    [ IsRing, IsRing ], 0,
+    [ IsFLMLOR, IsFLMLOR ], 0,
     function( R, S )
     local I, gens;
     if not IsRightIdeal( R, S ) then
@@ -494,7 +494,7 @@ InstallMethod( AsRightIdeal,
 InstallMethod( AsTwoSidedIdeal,
     "for two FLMLORs",
     IsIdenticalObj,
-    [ IsRing, IsRing ], 0,
+    [ IsFLMLOR, IsFLMLOR ], 0,
     function( R, S )
     local I, gens;
     if not IsTwoSidedIdeal( R, S ) then

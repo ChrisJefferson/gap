@@ -36,6 +36,8 @@ gap> residues := Integers mod 6;;
 gap> even := Subring(residues, [2*One(residues)]);;
 gap> [IsLeftIdeal(residues,even), IsRightIdeal(residues,even), IsTwoSidedIdeal(residues,even)];
 [ true, true, true ]
+gap> List([AsLeftIdeal, AsRightIdeal, AsTwoSidedIdeal], op -> op(residues,even) = even);
+[ true, true, true ]
 gap> IsRightIdeal(even,residues);
 false
 
