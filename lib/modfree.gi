@@ -192,8 +192,14 @@ BindGlobal( "AsListOfFreeLeftModule_internal", function( F, base, zero )
 end );
 
 BindGlobal( "AsListOfFreeLeftModule",
-    V -> AsListOfFreeLeftModule_internal( LeftActingDomain( V ),
-             BasisVectors( Basis( V ) ), Zero( V ) ) );
+    function(V)
+    local F;
+    F := LeftActingDomain(V);
+    if IsIdenticalObj(V,F) and IsFFECollection(V) then
+        return AsSSortedList(Enumerator(V));
+    fi;
+    return AsListOfFreeLeftModule_internal(F, BasisVectors(Basis(V)), Zero(V));
+    end );
 
 InstallMethod( AsList,
     "for a free left module",
