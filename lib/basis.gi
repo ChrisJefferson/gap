@@ -1310,7 +1310,7 @@ InstallMethod( Basis,
     local B;
 
     if not IsTrivial( V ) then
-      Error( "<V> is not trivial" );
+      return fail;
     fi;
 
     # Construct an empty basis.
@@ -1352,7 +1352,7 @@ InstallMethod( SemiEchelonBasis,
     local B;
 
     if not IsTrivial( V ) then
-      Error( "<V> is not trivial" );
+      return fail;
     fi;
 
     # Construct an empty basis.
