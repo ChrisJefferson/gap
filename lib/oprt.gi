@@ -1822,6 +1822,10 @@ InstallGlobalFunction(DoSparseActionHomomorphism,
 function(G,start,gens,acts,act,sort)
 local dict,p,i,img,imgs,hom,permimg,orb,imgn,ran,D,xset;
 
+  if IsEmpty(start) then
+    return ActionHomomorphism(G, [], gens, acts, act, "surjective");
+  fi;
+
   # get a dictionary
 
   if IsMatrix(start) and Length(start)>0 and Length(start)=Length(start[1]) then
