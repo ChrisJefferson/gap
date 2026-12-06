@@ -3845,7 +3845,7 @@ InstallMethod( NormalizedElementOfMagmaRingModuloRelations,
 # of remembering which trees were dealt with before.
 
          while i+1 <= Length(descr[2]) do
-           Add( todo, [ false, descr[2][i+1], ExtRepOfObj( descr[2][i] ) ] );
+           Add( todo, [ false, descr[2][i+1], Dcopy( ExtRepOfObj( descr[2][i] ) ) ] );
            i:= i+2;
          od;
 

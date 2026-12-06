@@ -1,4 +1,4 @@
-#@local L,T,U,g,so3,b2,h3,dec,F,R,Fam,a,b,ma,mb,descr
+#@local L,T,U,g,so3,b2,h3,dec,F,R,Fam,a,b,ma,mb,descr,word
 gap> START_TEST("alglie.tst");
 
 # universal enveloping algebra
@@ -104,8 +104,11 @@ gap> mb:= CoefficientsAndMagmaElements( b )[1];;
 gap> descr:= [ 0, CoefficientsAndMagmaElements( a + a*b ) ];;
 gap> NormalizedElementOfMagmaRingModuloRelations( Fam, descr ) = descr;
 true
-gap> NormalizedElementOfMagmaRingModuloRelations( Fam, [ 0, [ mb*ma, 1 ] ] )
+gap> word:= mb*ma;;
+gap> NormalizedElementOfMagmaRingModuloRelations( Fam, [ 0, [ word, 1 ] ] )
 >    = [ 0, CoefficientsAndMagmaElements( b*a ) ];
+true
+gap> word = mb*ma;
 true
 gap> NormalizedElementOfMagmaRingModuloRelations( Fam, [ 0, [ ma*ma, 1 ] ] );
 [ 0, [  ] ]
