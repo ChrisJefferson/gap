@@ -692,7 +692,7 @@ local G, M, Mgrp, oper, A, B, D, translate, gens, genimgs, triso, K, K1,
           Info( InfoCompPairs, 1, "    CompP: compute aut group");
           A:=AutomorphismGroup(G);
         fi;
-        B := GL( M.dimension, Characteristic( M.field ) );
+        B := GL( M.dimension, M.field );
         D := DirectProduct( A, B );
     else
         D := arg[3];
