@@ -222,8 +222,8 @@ local field, dict, acts, start, j, zerov, zero, dim, base, partbas, heads,
   if IsList(One(G)) then
     start:=List(start,x->ImmutableVector(field,x));
   else
-    j:=CompatibleVectorFilter(One(G));
-    start:=List(start,x->Immutable(Vector(j,field,Unpack(x))));
+    j:=CompatibleVector(One(G));
+    start:=List(start,x->Immutable(Vector(Unpack(x),j)));
   fi;
 
   zerov:=Zero(start[1]);
