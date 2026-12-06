@@ -27,6 +27,40 @@ DeclareRepresentation( "IsSCRingGeneralMappingByImagesDefaultRep",
     IsRingGeneralMappingByImagesDefaultRep);
 
 
+DeclareRepresentation("IsFiniteRingMappingByImagesRep",
+    IsNonSPGeneralMapping and IsRingGeneralMapping and RespectsZero and IsAttributeStoringRep);
+
+# Build the finite graph on demand so constructing a mapping does not
+# enumerate the source or range.
+InstallMethod(UnderlyingRelation, [IsFiniteRingMappingByImagesRep], function(map)
+  local pairs,gens,graph,rel;
+  pairs:=MappingGeneratorsImages(map);
+  gens:=List([1..Length(pairs[1])],i->DirectProductElement([pairs[1][i],pairs[2][i]]));
+  if IsEmpty(gens) then
+    Add(gens,DirectProductElement([Zero(Source(map)),Zero(Range(map))]));
+  fi;
+  graph:=RingByGenerators(gens);
+  rel:=DomainByGenerators(FamilyObj(gens[1]),AsSSortedList(graph));
+  SetUnderlyingGeneralMapping(rel,map);
+  return rel;
+end);
+
+InstallMethod(ImagesElm,FamSourceEqFamElm,[IsFiniteRingMappingByImagesRep,IsObject],
+  function(map,x)
+    return Set(Filtered(AsList(UnderlyingRelation(map)),p->p[1]=x),p->p[2]);
+  end);
+
+InstallMethod(PreImagesElmNC,FamRangeEqFamElm,[IsFiniteRingMappingByImagesRep,IsObject],
+  function(map,y)
+    return Set(Filtered(AsList(UnderlyingRelation(map)),p->p[2]=y),p->p[1]);
+  end);
+
+InstallMethod(CoKernelOfAdditiveGeneralMapping,[IsFiniteRingMappingByImagesRep],
+  map->Subring(Range(map),ImagesElm(map,Zero(Source(map)))));
+
+InstallMethod(KernelOfAdditiveGeneralMapping,[IsFiniteRingMappingByImagesRep],
+  map->Subring(Source(map),PreImagesElmNC(map,Zero(Range(map)))));
+
 #############################################################################
 ##
 #M  RingGeneralMappingByImages( <S>, <R>, <gens>, <imgs> )
@@ -49,6 +83,8 @@ function( S, R, gens, imgs )
 
   if IsSubringSCRing(S) then
     filter:=filter and IsSCRingGeneralMappingByImagesDefaultRep;
+  elif HasIsFinite(S) and IsFinite(S) and HasIsFinite(R) and IsFinite(R) then
+    filter:=IsFiniteRingMappingByImagesRep;
   fi;
 
   # Make the general mapping.
@@ -84,6 +120,7 @@ InstallGlobalFunction( RingHomomorphismByImages,
     local hom;
     hom:= RingGeneralMappingByImages( S, R, gens, imgs );
     if IsMapping( hom ) then
+      if IsFiniteRingMappingByImagesRep(hom) then return hom; fi;
       return RingHomomorphismByImagesNC( S, R, gens, imgs );
     else
       return fail;
@@ -221,29 +258,26 @@ end);
 ##
 #M  ImagesSource( <map> ) . . . . . . . . . . . . . . .  for ring g.m.b.i.
 ##
-InstallMethod( ImagesSource,
-    "for a ring g.m.b.i.",
-    [ IsRingGeneralMapping and IsRingGeneralMappingByImagesDefaultRep ],
-function( map )
-  local gens;
-  gens:=MappingGeneratorsImages(map)[2];
-  if IsEmpty(gens) then gens:=[Zero(Range(map))]; fi;
-  return Subring(Range(map),gens);
-end );
+BindGlobal("RingMappingProjection",function(ring,gens)
+  if IsEmpty(gens) then gens:=[Zero(ring)]; fi;
+  return Subring(ring,gens);
+end);
+
+InstallMethod(ImagesSource,[IsFiniteRingMappingByImagesRep],
+  map->RingMappingProjection(Range(map),MappingGeneratorsImages(map)[2]));
+
+InstallMethod(ImagesSource,[IsRingGeneralMappingByImagesDefaultRep],
+  map->RingMappingProjection(Range(map),MappingGeneratorsImages(map)[2]));
 
 #############################################################################
 ##
 #M  PreImagesRange( <map> ) . . . . . . . . . . . . . .  for ring g.m.b.i.
 ##
-InstallMethod( PreImagesRange,
-    "for a ring g.m.b.i.",
-    [ IsGeneralMapping and IsRingGeneralMappingByImagesDefaultRep ],
-function( map )
-  local gens;
-  gens:=MappingGeneratorsImages(map)[1];
-  if IsEmpty(gens) then gens:=[Zero(Source(map))]; fi;
-  return Subring(Source(map),gens);
-end );
+InstallMethod(PreImagesRange,[IsFiniteRingMappingByImagesRep],
+  map->RingMappingProjection(Source(map),MappingGeneratorsImages(map)[1]));
+
+InstallMethod(PreImagesRange,[IsRingGeneralMappingByImagesDefaultRep],
+  map->RingMappingProjection(Source(map),MappingGeneratorsImages(map)[1]));
 
 #############################################################################
 ##
