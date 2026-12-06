@@ -1029,7 +1029,8 @@ function(R, I, U, J)
 
   P:=Matrix(R);   type:=TypeReesMatrixSemigroupElements(R);
 
-  if IsGroup(U) then
+  if IsGroup(U) and (IsIdenticalObj(U, UnderlyingSemigroup(R))
+      or ForAll(J, j -> ForAll(I, i -> P[j][i] in U))) then
     i:=I[1];   j:=J[1];
     if IsTrivial(U) then
       gens:=[Objectify(type, [i, P[j][i]^-1, j, P])];
@@ -1076,7 +1077,9 @@ function(R, I, U, J)
   P:=Matrix(R);   type:=TypeReesMatrixSemigroupElements(R);
   i:=I[1];        j:=First(J, j-> P[j][i]<>0);
 
-  if IsGroup(U) and IsRegularSemigroup(R) and not j=fail then
+  if IsGroup(U) and IsRegularSemigroup(R) and j<>fail
+      and (IsIdenticalObj(U, UnderlyingSemigroup(R)) or
+           ForAll(J, col -> ForAll(I, row -> P[col][row]=0 or P[col][row] in U))) then
     if IsTrivial(U) then
       gens:=[Objectify(type, [i, P[j][i]^-1, j, P])];
     else
