@@ -182,13 +182,12 @@ local ffs,cache,rest,ker,k,r;
     rest:=ffs.factorhom;
     ker:=ffs.radical;
     k:=ffs.pcgs;
-    r:=[1..Length(k)];
     r:=rec(parentffs:=ffs,
               rest:=rest,
               radical:=ker,
               ker:=ker,
               pcgs:=k,
-              serdepths:=List(ffs.depths,y->First([1..Length(r)],x->r[x]>=y))
+              serdepths:=ShallowCopy(ffs.depths)
               );
   else
     r:=DoFFSS(G,U);
