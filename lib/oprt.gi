@@ -1797,7 +1797,6 @@ local   list,  ps,  p,  i,  gen,  img,  pos,  imgs,  hom,orb,ran,xset;
   od;
   imgs := List( list, PermList );
   xset := ExternalSet( G, D{orb}, gens, acts, act);
-  SetBaseOfGroup( xset, start );
   PushOptions( rec( Run_In_GGMBI:= true ) ); # no niceomorphism translation here
   hom := ActionHomomorphism(xset,"surjective" );
     ran:= Group( imgs, () );  # `imgs' has been created with `PermList'
@@ -1806,10 +1805,7 @@ local   list,  ps,  p,  i,  gen,  img,  pos,  imgs,  hom,orb,ran,xset;
   SetAsGroupGeneralMappingByImages( hom, GroupHomomorphismByImagesNC
           ( G, ran, gens, imgs ) );
 
-  # We know that the points corresponding to `start' give a base. We can use
-  # this to get images quickly, using a stabilizer chain in the permutation
-  # group
-  SetFilterObj( hom, IsActionHomomorphismByBase );
+  SetMappingGeneratorsImages( hom, [gens, imgs] );
   PopOptions();
   return hom;
 end );
