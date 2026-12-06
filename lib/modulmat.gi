@@ -34,7 +34,7 @@
 ##
 InstallGlobalFunction( FullMatrixModule, function( R, m, n )
 
-    local M;   # the free module record, result
+    local M, fam, zero;
 
     if not ( IsRing( R ) and IsInt( m ) and 0 <= m
                          and IsInt( n ) and 0 <= n ) then
@@ -43,17 +43,21 @@ InstallGlobalFunction( FullMatrixModule, function( R, m, n )
       return FullMatrixFLMLOR( R, m );
     fi;
 
+    if m = 0 or n = 0 then
+      zero := Immutable(NullMat(m, n, R));
+      fam := CollectionsFamily(FamilyObj(zero));
+    else
+      fam := CollectionsFamily(CollectionsFamily(FamilyObj(R)));
+    fi;
     if IsDivisionRing( R ) then
-      M:= Objectify( NewType( CollectionsFamily( CollectionsFamily(
-                                                     FamilyObj( R ) ) ),
+      M:= Objectify( NewType( fam,
                                   IsFreeLeftModule
                               and IsGaussianSpace
                               and IsFullMatrixModule
                               and IsAttributeStoringRep ),
                      rec() );
     else
-      M:= Objectify( NewType( CollectionsFamily( CollectionsFamily(
-                                                     FamilyObj( R ) ) ),
+      M:= Objectify( NewType( fam,
                                   IsFreeLeftModule
                               and IsFullMatrixModule
                               and IsAttributeStoringRep ),
@@ -61,6 +65,10 @@ InstallGlobalFunction( FullMatrixModule, function( R, m, n )
     fi;
     SetLeftActingDomain( M, R );
     SetDimensionOfVectors( M, [ m, n ] );
+    if m = 0 or n = 0 then
+      SetZero(M, zero);
+      SetIsTrivial(M, true);
+    fi;
 
     return M;
 end );
@@ -258,6 +266,7 @@ InstallMethod( \in,
     [ IsObject,
       IsFreeLeftModule and IsFullMatrixModule ],
     function( mat, M )
+    if 0 in DimensionOfVectors(M) then return mat = Zero(M); fi;
     return     IsMatrix( mat )
            and IsRectangularTable( mat )
            and DimensionsMat( mat ) = DimensionOfVectors( M )
