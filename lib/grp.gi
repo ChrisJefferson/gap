@@ -4781,6 +4781,7 @@ InstallGlobalFunction( AllSmallNonabelianSimpleGroups,
     if   not IsList(orders) or not ForAll(orders,IsPosInt)
     then Error("usage: AllSmallNonabelianSimpleGroups( <orders> )"); fi;
 
+    if IsEmpty(orders) then return []; fi;
     min:=Minimum(orders);
     max:=Maximum(orders);
     if max> SIMPLE_GROUPS_ITERATOR_RANGE then
