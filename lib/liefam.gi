@@ -379,6 +379,11 @@ InstallOtherMethod( Length,
     [ IsLieMatrix and IsPackedElementDefaultRep ],
     mat -> NumberRows( mat![1] ) );
 
+InstallMethod( NumberColumns,
+    "for Lie matrix in default representation",
+    [ IsLieMatrix and IsPackedElementDefaultRep ],
+    mat -> NumberColumns( mat![1] ) );
+
 InstallMethod( IsBound\[\],
     "for Lie matrix in default representation, and integer",
     [ IsLieMatrix and IsPackedElementDefaultRep, IsPosInt ],
