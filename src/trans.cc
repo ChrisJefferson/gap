@@ -1360,63 +1360,43 @@ static Obj FuncSMALLEST_IDEM_POW_TRANS(Obj self, Obj f)
 
 static Obj FuncIsInjectiveListTrans(Obj self, Obj list, Obj obj)
 {
-    UInt    n, i, j;
-    const UInt2 * ptt2;
-    const UInt4 * ptt4;
-    UInt4 * pttmp = 0;
-
     RequireSmallList(SELF_NAME, list);
     if (!IS_TRANS(obj) && !IS_LIST(obj)) {
         RequireArgument(SELF_NAME, obj, "must be a transformation or a list");
     }
-    // init buffer
-    n = (IS_TRANS(obj) ? DEG_TRANS(obj) : LEN_LIST(obj));
-    pttmp = ResizeInitTmpTrans(n);
 
-    if (TNUM_OBJ(obj) == T_TRANS2) {
-        ptt2 = CONST_ADDR_TRANS2(obj);
-        for (i = LEN_LIST(list); i >= 1; i--) {
-            j = GetPositiveListEntry("IsInjectiveListTrans", list, i);
-            if (j <= n) {
-                if (pttmp[ptt2[j - 1]] != 0) {
-                    return False;
-                }
-                pttmp[ptt2[j - 1]] = 1;
-            }
-        }
-    }
-    else if (TNUM_OBJ(obj) == T_TRANS4) {
-        ptt4 = CONST_ADDR_TRANS4(obj);
-        for (i = LEN_LIST(list); i >= 1; i--) {
-            j = GetPositiveListEntry("IsInjectiveListTrans", list, i);
-            if (j <= n) {
-                if (pttmp[ptt4[j - 1]] != 0) {
-                    return False;
-                }
-                pttmp[ptt4[j - 1]] = 1;
-            }
-        }
-    }
-    else {
-        // obj is a list, first we check it describes a transformation
-        for (i = 1; i <= n; i++) {
-            j = GetPositiveListEntry("IsInjectiveListTrans", obj, i);
-            if (j > n) {
+    UInt n = IS_TRANS(obj) ? DEG_TRANS(obj) : LEN_LIST(obj);
+    if (!IS_TRANS(obj)) {
+        for (UInt i = 1; i <= n; i++) {
+            if ((UInt)GetPositiveListEntry("IsInjectiveListTrans", obj, i) > n) {
                 ErrorQuit(
                     "<obj> must be a list of positive small integers "
                     "in the range [1 .. %d]",
                     (Int)n, 0);
             }
         }
-        for (i = LEN_LIST(list); i >= 1; i--) {
-            j = GetPositiveListEntry("IsInjectiveListTrans", list, i);
-            if (j <= n) {
-                if (pttmp[INT_INTOBJ(ELM_LIST(obj, j)) - 1] != 0) {
-                    return False;
-                }
-                pttmp[INT_INTOBJ(ELM_LIST(obj, j)) - 1] = 1;
-            }
+    }
+
+    ResizeInitTmpTrans(n);
+    Obj outside = 0;
+    for (Int i = LEN_LIST(list); i >= 1; --i) {
+        UInt j = GetPositiveListEntry("IsInjectiveListTrans", list, i);
+        if (j > n) {
+            if (!FirstOutsidePoint(list, outside, j))
+                return False;
+            continue;
         }
+        UInt image;
+        if (TNUM_OBJ(obj) == T_TRANS2)
+            image = CONST_ADDR_TRANS2(obj)[j - 1];
+        else if (TNUM_OBJ(obj) == T_TRANS4)
+            image = CONST_ADDR_TRANS4(obj)[j - 1];
+        else
+            image = INT_INTOBJ(ELM_LIST(obj, j)) - 1;
+        UInt4 * seen = AddrTmpTrans();
+        if (seen[image])
+            return False;
+        seen[image] = 1;
     }
     return True;
 }
