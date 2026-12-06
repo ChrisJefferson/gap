@@ -40,6 +40,9 @@ DeclareRepresentation(
     IsSubsetInducedPcgsRep );
 
 
+InstallMethod( IsParentPcgsFamilyPcgs, "check the parent pcgs", [ IsInducedPcgs ],
+    pcgs -> IsFamilyPcgs(ParentPcgs(pcgs)) );
+
 #############################################################################
 ##
 #M  InducedPcgsByPcSequenceNC( <pcgs>, <empty-list> )
