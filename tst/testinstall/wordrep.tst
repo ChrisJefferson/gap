@@ -343,4 +343,7 @@ gap> WordProductLetterRep([1], [-1], Immutable([2]), [3]);
 [ 2, 3 ]
 
 #
+gap> f := FreeGroup(IsSyllableWordsFamily, 1);;
+gap> List([1..3], i -> PositionWord(f.1^2, One(f), i));
+[ 1, 2, 3 ]
 gap> STOP_TEST("wordrep.tst");

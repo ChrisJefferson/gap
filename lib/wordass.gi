@@ -660,12 +660,13 @@ InstallMethod( PositionWord,
 function( w, sub, from )
 local i,j,m,n,l,s,e,f,li,nomatch;
 
+  m:=NumberSyllables(sub);
+  if m=0 then return from; fi;
   from:=from-1; # make skip number from `from'
 
   i:=1; #syllableindex in w
   j:=1; #syllableindex in sub
   n:=NumberSyllables(w);
-  m:=NumberSyllables(sub);
 
 
   # skip `from' letters
