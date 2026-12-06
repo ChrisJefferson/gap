@@ -1982,6 +1982,9 @@ InstallMethod( Omega,
     local known;
 
     # <G> must be a <p>-group
+    if IsTrivial(G) and IsPrimeInt(p) then
+      return G;
+    fi;
     if not IsPGroup(G) or PrimePGroup(G)<>p then
       Error( "Omega: <G> must be a p-group" );
     fi;
