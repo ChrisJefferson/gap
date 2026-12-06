@@ -537,6 +537,12 @@ local hom;
 end);
 
 # action on lists of subgroups
+InstallOtherMethod(FactorCosetAction, "for an empty list of subgroups",
+  [IsGroup, IsList and IsEmpty],
+  function(G,L)
+    return ActionHomomorphism(G,[],OnPoints,"surjective");
+  end);
+
 InstallOtherMethod(FactorCosetAction,
   "On cosets of list of groups",IsElmsColls,
   [IsGroup,IsList],0,
