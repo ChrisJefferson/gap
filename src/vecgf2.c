@@ -998,19 +998,6 @@ static Obj InverseGF2Mat(Obj mat, UInt mut)
     // make a structural copy of <mat> as list of GF2 vectors
     len = LEN_GF2MAT(mat);
 
-    // special routes for very small matrices
-    if (len == 0) {
-        return CopyObj(mat, 1);
-    }
-    if (len == 1) {
-        row = ELM_GF2MAT(mat, 1);
-        if (CONST_BLOCKS_GF2VEC(row)[0] & 1) {
-            return CopyObj(mat, 1);
-        }
-        else
-            return Fail;
-    }
-
     tmp = NEW_PLIST(T_PLIST, len);
     for (i = len; 0 < i; i--) {
         old = ELM_GF2MAT(mat, i);
@@ -1029,7 +1016,7 @@ static Obj InverseGF2Mat(Obj mat, UInt mut)
 
     // convert list <inv> into a matrix
     ResizeBag(inv, SIZE_PLEN_GF2MAT(len));
-    if (mut == 2 || (mut == 1 && IS_MUTABLE_OBJ(mat) &&
+    if (mut == 2 || (mut == 1 && len && IS_MUTABLE_OBJ(mat) &&
                      IS_MUTABLE_OBJ(ELM_GF2MAT(mat, 1))))
         rtype = TYPE_LIST_GF2VEC_LOCKED;
     else
