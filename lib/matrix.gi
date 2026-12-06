@@ -1817,9 +1817,10 @@ InstallMethod( DeterminantMatDivFree,
 
         # check that the argument is a square matrix and set the size
         n := NumberRows( M );
-        if not n = NumberColumns( M ) or not IsRectangularTable(M)  then
+        if not IsSquareMatrix(M) then
             Error("DeterminantMatDivFree: <mat> must be a square matrix");
         fi;
+        if n = 0 then return OneOfBaseDomain(M); fi;
 
         ## initialize the final sum, the vertex set, initial parity
         ## and level indexes

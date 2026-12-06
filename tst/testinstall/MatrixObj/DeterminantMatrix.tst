@@ -1,5 +1,11 @@
 #@local M, mat
 gap> START_TEST( "DeterminantMatrix.tst" );
+gap> M := NewMatrix(IsPlistMatrixRep, Integers mod 6, 2,
+>                   [[2,1],[3,2]] * One(Integers mod 6));;
+gap> DeterminantMatDivFree(M) = One(Integers mod 6);
+true
+gap> DeterminantMatDivFree(NewZeroMatrix(IsPlistMatrixRep, GF(3), 0, 0)) = One(GF(3));
+true
 
 # nonsquare matrix
 gap> mat:= [[1,2,1,2],[1,0,1,0],[2,2,2,2]];;
