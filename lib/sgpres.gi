@@ -858,7 +858,11 @@ InstallGlobalFunction( CheckCosetTableFpGroup, function ( G, table )
 
     # check the columns to be permutations of equal degree.
     index := IndexCosetTab( table );
-    perms := [ ]; perms[ngens] := 0;
+    if ngens = 0 then
+        # The empty table describes the unique coset of the trivial group.
+        return;
+    fi;
+    perms := [ ];
     for i in [ 1 .. ngens ] do
         if Length( table[2*i-1] ) <> index then
             Error( "table has columns of different length" );
@@ -2026,6 +2030,7 @@ InstallGlobalFunction( SpanningTree, function ( cosTable )
     local done, i, j, k, numcols, numrows, span1, span2;
 
     # check the given argument to be a coset table.
+    if cosTable = [] then return [ [0], [0] ]; fi;
     if not ( IsList( cosTable ) and IsList( cosTable[1] ) ) then
         Error( "argument must be a coset table" );
     fi;
