@@ -261,7 +261,7 @@ local P,g,op,act,a,pcgs,ma,mat,d,f,i,j,new,newmat,id,p,dodim,compldim,compl,
   P:=arg[1];
   if IsModuloPcgs(arg[2]) then
     pcgs:=arg[2];
-    g:=Group(NumeratorOfModuloPcgs(pcgs));
+    g:=Group(NumeratorOfModuloPcgs(pcgs),One(P));
     if not IsSubset(Parent(P),g) then # for matrix groups we need a parent here.
       par:=ClosureGroup(Parent(P),g);
     else
@@ -278,26 +278,23 @@ local P,g,op,act,a,pcgs,ma,mat,d,f,i,j,new,newmat,id,p,dodim,compldim,compl,
     if not IsElementaryAbelian(g) then
       Error("<g> must be a vector space");
     fi;
-    if IsTrivial(g) then
-      return [g];
-    fi;
 
     pcgs:=Pcgs(g);
   fi;
 
   d:=Length(pcgs);
+  dims:=[0..d];
+  if Length(arg)>2 then
+    if IsInt(arg[3]) then dims:=Intersection(dims,[arg[3]]);
+    else dims:=Filtered(Unique(arg[3]),i->i in dims); fi;
+  fi;
+  if IsEmpty(dims) or d=0 then
+    if IsEmpty(dims) then new:=[]; else new:=[g]; fi;
+    return [new,ActionHomomorphism(P,new,OnPoints,"surjective")];
+  fi;
   p:=RelativeOrderOfPcElement(pcgs,pcgs[1]);
   f:=GF(p);
   one:=One(f);
-  if Length(arg)=2 then
-    dims:=[0..d];
-  else
-    dims:=arg[3];
-  fi;
-
-  if Length(dims)=0 then
-    return [];
-  fi;
 
   # find representatives generating the acting factor
   Pgens:=[];
