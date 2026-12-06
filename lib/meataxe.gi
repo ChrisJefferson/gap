@@ -531,7 +531,7 @@ local module, sub, typ, matrices, dim, subdim, F,
       s, c, q, leadpos, zero, zerov, smatrices, newg, im, newim, k, subi,
       qmats, smats, nmats, sr, qr, g, h, erg, i, j;
 
-  if Length(arg) = 3 then
+  if Length(arg) in [3,4] then
     # module,sub,typ
     module:=arg[1];
     sub:=arg[2];
@@ -602,7 +602,11 @@ local module, sub, typ, matrices, dim, subdim, F,
 
     # first extend the basis
     sub:=List(sub);
-    Append(sub,List(One(matrices[1])){Difference([1..dim],leadpos)});
+    if Length(arg) = 4 then
+      Append(sub,arg[4]);
+    else
+      Append(sub,List(One(matrices[1])){Difference([1..dim],leadpos)});
+    fi;
     sub:=ImmutableMatrix(F,sub);
     subi:=sub^-1;
     qmats:=[];
@@ -742,17 +746,10 @@ local ans;
       return List(module.generators,i->[[]]);
    fi;
 
-   ans:=SMTX.SubQuotActions(module,sub,2);
+   ans:=CallFuncList(SMTX.SubQuotActions,Concatenation([module,sub,2],compl));
 
    if ans=fail then
      return fail;
-   fi;
-
-   if Length(compl)=1 then
-     # compute basechange
-     sub:=Concatenation(sub,compl[1]);
-     sub:=sub*Inverse(ans.nbasis);
-     ans.qmatrices:=List(ans.qmatrices,i->i^sub);
    fi;
 
    return SMTX._NewGModule(module, ans.qmatrices);
@@ -902,17 +899,10 @@ local module, ans;
       return [];
    fi;
 
-   ans:=SMTX.SubQuotActions(module,sub,2);
+   ans:=CallFuncList(SMTX.SubQuotActions,Concatenation([module,sub,2],compl));
 
    if ans=fail then
      return fail;
-   fi;
-
-   if Length(compl)=1 then
-     # compute basechange
-     sub:=Concatenation(sub,compl[1]);
-     sub:=sub*Inverse(ans.nbasis);
-     ans.qmatrices:=List(ans.qmatrices,i->i^sub);
    fi;
 
    return ans.qmatrices[1];
