@@ -1837,9 +1837,12 @@ local dict,p,i,img,imgs,hom,permimg,orb,imgn,ran,D,xset;
   fi;
   dict:=NewDictionary(start[1],true,D);
 
-  orb:=List(start,x->x); # do force list rep.
-  for i in [1..Length(orb)] do
-    AddDictionary(dict,orb[i],i);
+  orb:=[];
+  for img in start do
+    if LookupDictionary(dict,img)=fail then
+      Add(orb,img);
+      AddDictionary(dict,img,Length(orb));
+    fi;
   od;
 
   permimg:=List(acts,i->[]);
