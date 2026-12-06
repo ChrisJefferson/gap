@@ -6423,11 +6423,10 @@ InstallMethod(Factorization,"generic method", true,
   GenericFactorizationGroup);
 
 InstallMethod(GrowthFunctionOfGroup,"finite groups",[IsGroup and
-  HasGeneratorsOfGroup and IsFinite],0,
+  HasGeneratorsOfGroup],0,
 function(G)
-local s;
-  s:=GenericFactorizationGroup(G,fail);
-  return s;
+  if not IsFinite(G) then TryNextMethod(); fi;
+  return GenericFactorizationGroup(G,fail);
 end);
 
 InstallMethod(GrowthFunctionOfGroup,"groups and orders",
