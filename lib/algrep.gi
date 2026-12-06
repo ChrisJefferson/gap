@@ -133,7 +133,7 @@ BindGlobal( "BasisOfAlgebraModule",
     else
         vecs:= List( vectors, ExtRepOfObj );
         delmod:= VectorSpace( LeftActingDomain(V), vecs, "basis" );
-        B!.delegateBasis:= Basis( delmod, vecs );
+        B!.delegateBasis:= BasisNC( delmod, vecs );
     fi;
     return B;
     end );
