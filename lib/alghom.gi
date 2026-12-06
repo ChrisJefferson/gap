@@ -322,6 +322,7 @@ InstallMethod( AsLeftModuleGeneralMappingByImages,
           i, j,            # loop variables
           gen,             # loop over generators
           prod,            #
+          B, coker, ideal, basis,
           result;          #
 
     A:=MappingGeneratorsImages(alg_gen_map);
@@ -409,9 +410,21 @@ InstallMethod( AsLeftModuleGeneralMappingByImages,
       od;
     fi;
 
-    # Construct the left module (general) mapping.
-    result := LeftModuleGeneralMappingByImages( A, Range( alg_gen_map ),
-               generators, genimages );
+    B := Range( alg_gen_map );
+    result := LeftModuleGeneralMappingByImages( A, B, generators, genimages );
+    if not (HasIsSingleValued(alg_gen_map) and IsSingleValued(alg_gen_map))
+       and not IsSingleValued(result) and IsFiniteDimensional(B) then
+      # The images of zero form a two-sided ideal of the image algebra.
+      coker := CoKernelOfAdditiveGeneralMapping(result);
+      ideal := TwoSidedIdeal(SubalgebraNC(B, origgenimages),
+                             BasisVectors(Basis(coker)));
+      if Dimension(ideal) > Dimension(coker) then
+        basis := BasisVectors(Basis(ideal));
+        result := LeftModuleGeneralMappingByImages(A, B,
+                      Concatenation(generators, List(basis, x -> Zero(A))),
+                      Concatenation(genimages, basis));
+      fi;
+    fi;
 
     # Transfer properties of alg_gen_map to result (in particular whether this is
     # a homomorphism).
