@@ -42,4 +42,10 @@ gap> IsRightIdeal(even,residues);
 false
 
 #
+gap> List(Associates(residues,2*One(residues)), Int);
+[ 2, 4 ]
+gap> Associates(GF(5), Zero(GF(5))) = [Zero(GF(5))];
+true
+
+#
 gap> STOP_TEST( "ring.tst" );

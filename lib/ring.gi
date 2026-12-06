@@ -1028,7 +1028,7 @@ InstallMethod( Associates,
     IsCollsElms,
     [ IsRing, IsRingElement ], 0,
     function( R, r )
-    return AsSSortedList( Enumerator( Units( R ) ) * r );
+    return Set( Units(R), u -> r * u );
     end );
 
 
