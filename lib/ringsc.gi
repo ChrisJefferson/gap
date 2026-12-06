@@ -357,7 +357,7 @@ InstallGlobalFunction( RingByStructureConstants, function( arg )
              "RingByStructureConstants([<moduli>,<sctable>,<name1>,...])" );
     fi;
 
-    moduli := arg[1];
+    moduli := Immutable(arg[1]);
     n:=Length(moduli);
     T    := Immutable(arg[2]);
 
