@@ -511,4 +511,14 @@ gap> [ AsMonoid(el)=M, AsMonoid(el{[1,2]})=fail ];
 [ true, true ]
 
 #
+gap> S := SemigroupByMultiplicationTable([[1,2],[2,1]]);;
+gap> MultiplicativeNeutralElement(S);;
+gap> IsZeroSimpleSemigroup(S);
+false
+gap> S := SemigroupByMultiplicationTable([[1,1],[1,2]]);;
+gap> MultiplicativeNeutralElement(S);;
+gap> IsZeroSimpleSemigroup(S);
+true
+
+#
 gap> STOP_TEST("semigrp.tst");

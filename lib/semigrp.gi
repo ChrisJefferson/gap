@@ -965,6 +965,8 @@ function(s)
         i,# loop variable
         neutral;    # the MultiplicativeNeutralElement of s
 
+  zero:=MultiplicativeZero(s);
+  if zero=fail then return false; fi;
   e:=Enumerator(s);
 
    # the trivial semigroup is not 0-simple
@@ -979,7 +981,6 @@ function(s)
     fi;
 
   neutral:=MultiplicativeNeutralElement(s);
-    zero:=MultiplicativeZero(s);
   J:=GreensJRelation(s);
   jn:=EquivalenceClassOfElementNC(J,neutral);
     i:=1;
@@ -1032,6 +1033,7 @@ InstallMethod( IsZeroSimpleSemigroup,
   # the enumerator and the multiplicative zero of s
   e:=Enumerator(s);
     zero:=MultiplicativeZero(s);
+  if zero=fail then return false; fi;
 
   # the trivial semigroup is not 0-simple
   if not(IsBound(e[2])) then
