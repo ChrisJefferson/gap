@@ -164,13 +164,22 @@ local mapi;
   fi;
 end);
 
-# A redundant generator can prescribe a different image from its expression
-# in the standard generators.
-BindGlobal("SCRingGeneratorImageDifferences", function(map)
-  local pairs;
+BindGlobal("SCRingAdditiveRelationImages",function(map)
+  local pairs,differences,std,moduli,i,p,o;
   pairs:=MappingGeneratorsImages(map);
-  return List([1..Length(pairs[1])],
+  differences:=List([1..Length(pairs[1])],
               i->pairs[2][i]-ImagesRepresentative(map,pairs[1][i]));
+  std:=map!.stdgens;
+  moduli:=FamilyObj(Zero(Source(map)))!.moduli;
+  for i in [1..Length(std[3])] do
+    p:=PositionNonZero(std[1][i]);
+    if moduli[p]<>0 then
+      # The relative order at a pivot can leave a nonzero multiple in later rows.
+      o:=moduli[p]/std[1][i][p];
+      Add(differences,o*std[4][i]-ImagesRepresentative(map,o*std[3][i]));
+    fi;
+  od;
+  return differences;
 end);
 
 #############################################################################
@@ -181,34 +190,13 @@ InstallMethod( IsSingleValued,
     "for sc ring g.m.b.i.",
     [ IsGeneralMapping and IsSCRingGeneralMappingByImagesDefaultRep ],
 function(map)
-  local r, moduli, std, stdi, sel, o, elm, elmi, i, j, k;
-  r:=Source(map);
-  moduli:=FamilyObj(Zero(r))!.moduli;
-
+  local std, elm, elmi, i, j, k;
   MakeSCRingMapping(map);
   std:=map!.stdgens;
-  if not ForAll(SCRingGeneratorImageDifferences(map),IsZero) then
+  if not ForAll(SCRingAdditiveRelationImages(map),IsZero) then
+    Info(InfoRingHom,2,"Additive relations failed");
     return false;
   fi;
-  # check additive relations
-  for i in [1..Length(std[4])] do
-    stdi:=std[1][i];
-    sel:=Filtered([1..Length(stdi)],x->stdi[x]<>0);
-    if not 0 in moduli{sel} then
-      o:=1;
-      for j in sel do
-        o:=Lcm(o,moduli[j]/Gcd(stdi[j],moduli[j]));
-      od;
-      if not IsZero(o*std[4][i]) then
-        Info(InfoRingHom,2,"Additive order ",o," of generator ",i," failed");
-        return false;
-      else
-        Info(InfoRingHom,3,"Additive order ",o," of generator ",i," OK");
-      fi;
-    else
-      Info(InfoRingHom,3,"Generator ",i,": ",std[1][i]," has order infinity");
-    fi;
-  od;
 
   # check multiplicative relations
   for i in [1..Length(std[4])] do
@@ -363,25 +351,10 @@ InstallMethod( CoKernelOfAdditiveGeneralMapping,
     "for ring g.m.b.i.",
     [ IsGeneralMapping and IsRingGeneralMappingByImagesDefaultRep ],
 function(map)
-local r, moduli, std, gens, stdi, sel, o, elm, elmi, i, j, k;
-  r:=Source(map);
-  moduli:=FamilyObj(Zero(r))!.moduli;
-
+  local std, gens, elm, elmi, i, j, k;
   MakeSCRingMapping(map);
   std:=map!.stdgens;
-  gens:=SCRingGeneratorImageDifferences(map);
-  # run through additive relations
-  for i in [1..Length(std[4])] do
-    stdi:=std[1][i];
-    sel:=Filtered([1..Length(stdi)],x->stdi[x]<>0);
-    if not 0 in moduli{sel} then
-      o:=1;
-      for j in sel do
-        o:=Lcm(o,moduli[j]/Gcd(stdi[j],moduli[j]));
-      od;
-      Add(gens,o*std[4][i]);
-    fi;
-  od;
+  gens:=SCRingAdditiveRelationImages(map);
 
   # check multiplicative relations
   for i in [1..Length(std[4])] do
