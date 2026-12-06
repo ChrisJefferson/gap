@@ -96,7 +96,7 @@ InstallOtherMethod( DicyclicGroupCons,
     0,
 
 function( filter, fld, n )
-  local bas, grp, cyc, one;
+  local bas, grp, cyc, one, ext;
   if 0 <> n mod 4 then TryNextMethod(); fi;
   if n = 4 then return CyclicGroup( filter, fld, n ); fi;
   if Characteristic( fld ) = 0 and IsAbelianNumberField( fld )
@@ -115,8 +115,9 @@ function( filter, fld, n )
     # XXX: If OrderMod( Size( fld ), n/2 ) is large, then this asks GAP
     # XXX: to compute a large conway polynomial, rather than just using
     # XXX: a companion polynomial directly.
-    bas := CanonicalBasis( GF( Size( fld ), OrderMod( Size( fld ), n/2 ) ) );
-    cyc := Z( Size( Field( bas ) ) )^( ( Size( Field( bas ) ) - 1 ) / (n/2) );
+    ext := GF( fld, OrderMod( Size( fld ), n/2 ) );
+    bas := CanonicalBasis( ext );
+    cyc := PrimitiveRoot( ext )^( ( Size( ext ) - 1 ) / (n/2) );
     one := One( fld );
   else
     bas := CanonicalBasis( GF( Characteristic( fld ), OrderMod( Characteristic( fld ), n/2 ) ) );
