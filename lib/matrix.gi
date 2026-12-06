@@ -4495,6 +4495,7 @@ end );
 ##
 InstallGlobalFunction(OnSubspacesByCanonicalBasis,function( mat, obj )
     local row;
+    if mat = [] then return []; fi;
     mat:=mat*obj;
     if not IsMutable(mat) then
         mat := MutableCopyMatrix(mat);
