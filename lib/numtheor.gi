@@ -999,41 +999,48 @@ end );
 #F  LogMod( <n>, <r>, <m> ) . . . . . .  discrete logarithm modulo an integer
 ##
 InstallGlobalFunction( LogModShanks,function(b,a,n)
-local ai, m, m2, am, l, g, c, p, i;
+local ai, m, m2, am, l, g, c, p, i, offset;
   b:=b mod n;
   a:=a mod n;
   ai:=Gcdex(a,n);
-  if ai.gcd=1 then
-    # coprime case -- use Shanks's method
-    # don't make the list longer than 5 million entries
-    m:=Minimum(RootInt(n,2)+1,5*10^6);
-    m2:=QuoInt(n,m)+1; # remaining part
-    # calculate a^m mod n once
-    am:=PowerMod(a,m,n);
-    l:=[0..m-1];
-    g:=[];
-    c:=1;
-    # create powers of a^m
-    for i in l do
-      Add(g,c);
-      c:=c*am mod n;
-    od;
-    # dort the list (we'll potentially have to search often)
-    SortParallel(g,l);
-    c:=b;
-    ai:=ai.coeff1;
-    for i in [0..m2] do
-      p:=PositionSorted(g,c);
-      # positionsorted gives position to insert -- so we have to check
-      if p<=m and g[p]=c then
-        return l[p]*m+i;
-      fi;
-      c:=c*ai mod n;
-    od;
-    return fail;
-  else
-    Error("not coprime");
-  fi;
+  offset:=0;
+  # For a positive exponent, cancel gcd(a,n) from a * a^(e-1) = b.
+  while ai.gcd > 1 do
+    if b = 1 then return offset; fi;
+    if b mod ai.gcd <> 0 then return fail; fi;
+    n:=QuoInt(n,ai.gcd);
+    b:=(QuoInt(b,ai.gcd)*ai.coeff1) mod n;
+    offset:=offset+1;
+    ai:=Gcdex(a,n);
+  od;
+  if n = 1 then return offset; fi;
+  # coprime case -- use Shanks's method
+  # don't make the list longer than 5 million entries
+  m:=Minimum(RootInt(n,2)+1,5*10^6);
+  m2:=QuoInt(n,m)+1; # remaining part
+  # calculate a^m mod n once
+  am:=PowerMod(a,m,n);
+  l:=[0..m-1];
+  g:=[];
+  c:=1;
+  # create powers of a^m
+  for i in l do
+    Add(g,c);
+    c:=c*am mod n;
+  od;
+  # sort the list (we'll potentially have to search often)
+  SortParallel(g,l);
+  c:=b;
+  ai:=ai.coeff1;
+  for i in [0..m2] do
+    p:=PositionSorted(g,c);
+    # positionsorted gives position to insert -- so we have to check
+    if p<=m and g[p]=c then
+      return offset+l[p]*m+i;
+    fi;
+    c:=c*ai mod n;
+  od;
+  return fail;
 end);
 
 # Pollard Rho method for Index.
