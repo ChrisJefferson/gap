@@ -544,7 +544,8 @@ InstallMethod( PossiblePowerMaps,
 #F  ElementOrdersPowerMap( <powermap> )
 ##
 InstallGlobalFunction( ElementOrdersPowerMap, function( powermap )
-    local i, primes, elementorders, nccl, bound, newbound, map, pos;
+    local i, primes, elementorders, nccl, bound, newbound, map, pos,
+          regular, images, cycles, target, order;
 
     if IsEmpty( powermap ) then
       Error( "<powermap> must be nonempty" );
@@ -568,16 +569,41 @@ InstallGlobalFunction( ElementOrdersPowerMap, function( powermap )
 
     elementorders:= [ 1 ];
     bound:= [ 1 ];
+    regular:= [];
+    for i in primes do
+      # A cycle of the p-th power map consists of p-regular classes.
+      # Send undetermined images to an extra point outside the table.
+      map:= powermap[i];
+      images:= ListWithIdenticalEntries(nccl+1,nccl+1);
+      for pos in [1..nccl] do
+        if IsInt(map[pos]) then images[pos]:= map[pos]; fi;
+      od;
+      cycles:= CyclesOfTransformation(Transformation(images),[1..nccl]);
+      regular[i]:= BlistList([1..nccl],Concatenation(cycles));
+    od;
 
     while bound <> [] do
       newbound:= [];
       for i in primes do
         map:= powermap[i];
         for pos in [ 1 .. nccl ] do
-          if IsInt( map[ pos ] ) and map[ pos ] in bound
-             and IsBound( elementorders[ map[ pos ] ] )
-             and not IsBound( elementorders[ pos ] ) then
-            elementorders[ pos ]:= i * elementorders[ map[ pos ] ];
+          target:= map[pos];
+          if not IsInt(target) then continue; fi;
+          if pos in bound and not IsBound(elementorders[target]) then
+            order:= elementorders[pos];
+            elementorders[target]:= order / GcdInt(order,i);
+            AddSet(newbound,target);
+          elif target in bound and not IsBound(elementorders[pos]) then
+            order:= elementorders[target];
+            if regular[i][pos] then
+              elementorders[pos]:= order;
+            elif IsPrimeInt(i) and (order mod i = 0 or regular[i][target]
+                   or (i-1) mod order = 0) then
+              # A p-regular preimage would belong to the same cycle.
+              elementorders[pos]:= i * order;
+            else
+              continue;
+            fi;
             AddSet( newbound, pos );
           fi;
         od;
