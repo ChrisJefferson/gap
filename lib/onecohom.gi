@@ -1480,8 +1480,10 @@ end);
 ##
 InstallGlobalFunction(ComplementClassesRepresentativesEA,function(g,n)
 local oc,l;
-  if Size(g)=Size(n) then
-    return TrivialSubgroup(g);
+  if IsTrivial(n) then
+    return [g];
+  elif Size(g)=Size(n) then
+    return [TrivialSubgroup(g)];
   fi;
   oc:=OneCocycles(g,n);
   if not oc.isSplitExtension  then
