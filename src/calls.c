@@ -1290,10 +1290,9 @@ static Obj NAMS_FUNC_Oper;
 
 static Obj FuncNAMS_FUNC(Obj self, Obj func)
 {
-  Obj nams;
     if ( TNUM_OBJ(func) == T_FUNCTION ) {
-        nams = NAMS_FUNC(func);
-        return (nams != (Obj)0) ? nams : Fail;
+        Obj nams = NAMS_FUNC(func);
+        return nams ? SHALLOW_COPY_OBJ(nams) : Fail;
     }
     else {
         return DoOperation1Args( self, func );
