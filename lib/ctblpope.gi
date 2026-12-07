@@ -528,7 +528,7 @@ InstallMethod( Inequalities,
    ncha:= Length(X);
 
    dim:= Length(ineq);
-   if dim <> Length(ineq[1])-1 then
+   if dim <> ncha-1 then
       Error("nonregular problem");
    fi;
 
@@ -881,7 +881,11 @@ InstallGlobalFunction( Permut, function( tbl, arec )
                            u:= Filtered(permel.Conditor[i], x->x[i] > 0));
        od;
 
-       suche(2);
+       if ncha = 1 then
+         Add(permch, X[1]);
+       else
+         suche(2);
+       fi;
 
     fi;
 
@@ -948,8 +952,13 @@ InstallGlobalFunction( PermBounds, function( arg )
    ncha:= Length(X);
 
    dim:= Length(ineq);
-   if dim <> Length(ineq[1])-1 then
+   if dim <> ncha-1 then
       Error("nonregular problem");
+   fi;
+
+   if dim = 0 then
+     # There are no nontrivial constituents whose multiplicity can vary.
+     return rec(obj:= X, point:= [[]], rho:= [], other:= other);
    fi;
 
    # now correct inequalities ?
