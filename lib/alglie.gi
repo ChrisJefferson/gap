@@ -5744,9 +5744,15 @@ BindGlobal( "LIE_ALGEBRA_OF_P_GROUP_SERIES", function( G, series, pdeg )
             pimgs[i]:= x;
         fi;
     od;
-    SetPthPowerImages( B, pimgs );
-    SetIsRestrictedLieAlgebra( L, true );
-    FamilyObj(Representative(L))!.pMapping := pimgs;
+    # Powers in the p-central series increase degree by one. They need
+    # not give a restricted p-map on the associated graded Lie algebra.
+    if not IsIdenticalObj( series, PCentralSeries ) or
+       ForAll( [1..dim], i -> AdjointMatrix( B, vv[i] )^p =
+                              AdjointMatrix( B, pimgs[i] ) ) then
+      SetPthPowerImages( B, pimgs );
+      SetIsRestrictedLieAlgebra( L, true );
+      FamilyObj(Representative(L))!.pMapping := pimgs;
+    fi;
     SetIsLieNilpotent( L, true );
 
        hm:= function( g, i )
