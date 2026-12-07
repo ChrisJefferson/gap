@@ -199,7 +199,9 @@ InstallGlobalFunction( NicomorphismFFMatGroupOnFullSpace, function( grp )
 
     if nice<>fail then return nice[4];fi;
 
-    if not (HasIsNaturalGL(grp) and IsNaturalGL(grp)) then
+    # The group may be a full GL over a proper subfield of its base domain.
+    if not (HasIsNaturalGL(grp) and IsNaturalGL(grp)
+            and FieldOfMatrixGroup(grp) = field) then
       # enforce map on full GL
       grp:= GL( dim, field : ConstructingFilter:= filt );
     fi;
