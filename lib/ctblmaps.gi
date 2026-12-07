@@ -2699,7 +2699,18 @@ InstallGlobalFunction( ContainedDecomposables,
       min_anzahl:= Length( parachar[1] );
       min_class:= 1;
     fi;
-    matrix:= CollapsedMat( constituents, [ ] );
+    # Equal constituent columns force equal residues, but their allowed
+    # values can still be different lifts of the same residue.
+    matrix:= CollapsedMat( constituents, [ List( [ 1 .. Length( moduls ) ],
+      function( i )
+        local choices;
+        choices:= parachar[i];
+        if IsList( choices ) and
+           Length( Set( choices, x -> x mod moduls[i] ) ) <> Length( choices ) then
+          return [ 0, i ];
+        fi;
+        return [ moduls[i], choices ];
+      end ) ] );
     fusion:= matrix.fusion;
     matrix:= matrix.mat;
     newmoduls:= [];
