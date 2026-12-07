@@ -923,6 +923,16 @@ if IsHPCGAP then
     MakeReadOnlyObj( GAPKB_REW );
 fi;
 
+InstallMethod(ConfluentRws, "for a Knuth-Bendix rewriting system",
+  [IsKnuthBendixRewritingSystem and IsKnuthBendixRewritingSystemRep],
+  function(rws)
+    local copy;
+    copy := ShallowCopy(rws);
+    MakeKnuthBendixRewritingSystemConfluent(copy);
+    return copy;
+  end);
+
+
 #############################################################################
 ##
 #M  MakeConfluent (<KB RWS>)
