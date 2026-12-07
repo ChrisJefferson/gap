@@ -337,4 +337,4 @@ gap> h:=Group([(5,8,6)(10,11)(12,19,14,13)(15,17,16,18),
 > (1,3,4,2)(5,7,9,8,6)(12,14)(15,16)]);;
 gap> IsomorphismGroups(g,h)=fail;
 false
-gap>STOP_TEST("grpauto.tst");
+gap> STOP_TEST("grpauto.tst");
