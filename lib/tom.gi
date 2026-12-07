@@ -2352,7 +2352,7 @@ InstallMethod( NormalizersTom,
     [ IsTableOfMarks ],
     function( tom )
     local result, subs, order, nrsubs, ll, impr, d, der, bool,
-          NormalizerTom, sub, nn, nn1,  sub1, norm;
+          sub, nn, nn1, sub1, norm;
 
     # Get the attributes.
     subs:= SubsTom( tom );
