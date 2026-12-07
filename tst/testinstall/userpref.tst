@@ -2,7 +2,7 @@
 ##
 ##  This file tests the handling of user preferences
 ##
-#@local data, oldsize
+#@local data, oldsize, savedpager
 gap> START_TEST("userpref.tst");
 
 # the descriptions shown by ShowUserPreferences are wrapped such that they
@@ -25,6 +25,13 @@ gap> ForAll(SplitString(StringUserPreference(data, true), "\n"),
 >           l -> Length(l) <= 78);
 true
 gap> SizeScreen(oldsize);;
+
+# Inspect the report without opening a terminal pager.
+gap> savedpager := Pager;; MakeReadWriteGlobal("Pager");
+gap> Pager := function(r) Print(NormalizedWhitespace(r.lines), "\n"); end;;
+gap> ShowUserPreferences("GAPTestNoPreferences");
+User preferences defined by gaptestnopreferences:
+gap> Pager := savedpager;; MakeReadOnlyGlobal("Pager");
 
 #
 gap> STOP_TEST("userpref.tst");

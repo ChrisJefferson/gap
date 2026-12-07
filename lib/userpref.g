@@ -673,7 +673,7 @@ BindGlobal( "ShowUserPreferences", function(arg)
       Append( str, ":\n\n" );
       done:= [];
       undec := [];
-      if IsRecord( pref.( pkgname ) ) then
+      if IsBound( pref.( pkgname ) ) and IsRecord( pref.( pkgname ) ) then
         for name in Set( RecNames( pref.( pkgname ) ) ) do
           if not name in done then
             data:= DataOfUserPreference( pkgname, name );
