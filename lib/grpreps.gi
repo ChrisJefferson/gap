@@ -27,7 +27,7 @@ InstallGlobalFunction( RegularModuleByGens, function( G, gens, F )
         od;
         mats[i] := mat;
     od;
-    return GModuleByMats( mats, F );
+    return GModuleByMats( mats, d, F );
 end );
 
 InstallMethod( RegularModule,
