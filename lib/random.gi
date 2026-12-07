@@ -253,7 +253,7 @@ end );
     local func;
     func := function(installType)
         return function(args...)
-            local filterpos, i, func, info;
+            local filterpos, i, func, info, famrel;
 
             if Length(args) < 2 then
                 ErrorNoReturn("Expected at least 2 arguments, found ", Length(args));
@@ -295,6 +295,14 @@ end );
 
             # Remove 'IsRandomSource' from the filter list
             args[filterpos] := args[filterpos]{[2..Length(args[filterpos])]};
+
+            if filterpos = 4 and IsFunction(args[3]) then
+                famrel := args[3];
+                args[3] := function(families...)
+                    return CallFuncList(famrel, Concatenation(
+                        [FamilyObj(GlobalMersenneTwister)], families));
+                end;
+            fi;
 
             # Correct info string by removing 'a random source and'
             info := "for";
