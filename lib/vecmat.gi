@@ -1689,6 +1689,10 @@ local sf, rep, ind, ind2, row, i,big,l,nr;
   fi;
 
   big:=sf>256 or sf=0 or not IsFFECollColl(matrix);
+  if big and IsMatrix(matrix) and not IsEmpty(matrix) and IsEmpty(matrix[1]) then
+    # Unpacking the empty rows loses the information that this is a matrix.
+    return Immutable(matrix);
+  fi;
 
   # the representation we want the rows to be in
   if sf=2 then
