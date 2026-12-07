@@ -5,14 +5,14 @@ gap> R8 := SmallRing( 8, 52 );; SetName( R8, "R8" );
 gap> R9 := SmallRing( 9, 11 );; SetName( R9, "R9" );
 gap> R78 := DirectSum( R7, R8 );
 <ring with 4 generators>
-gap> info78 := DirectSumInfo( R78 );
-rec( embeddings := [  ], first := [ 0, 1, 4 ], projections := [  ], 
-  rings := [ R7, R8 ] )
+gap> info78 := DirectSumInfo( R78 );;
+gap> [ info78.rings, info78.first, info78.embeddings, info78.projections ];
+[ [ R7, R8 ], [ 0, 1, 4 ], [  ], [  ] ]
 gap> R789 := DirectSum( [ R7, R8, R9 ] );
 <ring with 6 generators>
-gap> info789 := DirectSumInfo( R789 );
-rec( embeddings := [  ], first := [ 0, 1, 4, 6 ], projections := [  ], 
-  rings := [ R7, R8, R9 ] )
+gap> info789 := DirectSumInfo( R789 );;
+gap> [ info789.rings, info789.first, info789.embeddings, info789.projections ];
+[ [ R7, R8, R9 ], [ 0, 1, 4, 6 ], [  ], [  ] ]
 gap> #
 gap> # embeddings and projections of small rings
 gap> Embedding( R78, 2 );
