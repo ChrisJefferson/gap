@@ -2372,8 +2372,8 @@ InstallMethod( NormalizersTom,
     od;
 
     # Try to improve the result.
-    if HasDerivedSubgroupsTomUnique( tom ) then
-      d:= true;
+    d:= HasDerivedSubgroupsTomUnique( tom );
+    if d then
       der:= DerivedSubgroupsTomUnique( tom );
     fi;
 
@@ -2381,6 +2381,7 @@ InstallMethod( NormalizersTom,
     while bool do
       bool:= false;
       for sub in impr do
+        if IsInt(result[sub]) then continue; fi;
         # the normalizer must contain the normalizer of all sub-
         # groups which contain only one conjugate of u
         # and the normalizer of all subgroups <v> whose derived subgroup
