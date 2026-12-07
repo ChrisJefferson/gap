@@ -1232,7 +1232,7 @@ InstallGlobalFunction( PartitionBacktrack,
                     if image.level2 <> false  then
                         prm := UnslicedPerm@( prm );
                         if SiftedPermutation( image.level2,
-                                   prm / UnslicedPerm@( image.perm2 ) )
+                                   StripMemory(prm) / UnslicedPerm@( image.perm2 ) )
                            = image.level2.identity  then
                             return prm;
                         fi;
