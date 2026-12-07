@@ -69,10 +69,7 @@ local D,C,cl,pl;
           size:=Size(G),
           # when do we consider a class as large, so we might do something
           # special?
-          classlimit:=10^6,
-          calculatedMats:=[],
-          yetmats:=[],
-          modulars:=[]
+          classlimit:=10^6
         );
 
   # Do not leave the computation of power maps to 'CharacterTable',
@@ -2059,7 +2056,11 @@ local D,     # Dixon record,result
   # Force computation of the size of the group.
   Size(G);
 
-  D:=DixonRecord(G);
+  # Class lookup data belong to the group. Splitting data belong to this run.
+  D:=ShallowCopy(DixonRecord(G));
+  D.calculatedMats:=[];
+  D.yetmats:=[];
+  D.modulars:=[];
   k:=D.klanz;
 
   DxCalcAllPowerMaps(D);

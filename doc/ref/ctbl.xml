@@ -440,7 +440,7 @@ see <Ref Sect="An Example of Advanced Dixon-Schneider Calculations"/>.
 <Item>
    the group <M>G</M> of which the character table is to be computed,
 </Item>
-<Mark><C>conjugacyClasses</C></Mark>
+<Mark><C>classes</C></Mark>
 <Item>
    classes of <M>G</M> (all characters stored in the Dixon record
    correspond to this arrangement of classes),

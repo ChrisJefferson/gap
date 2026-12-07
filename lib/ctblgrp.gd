@@ -57,10 +57,8 @@
 ##  in the group that helps routines that identify classes,
 ##  for example <Ref Oper="FusionConjugacyClasses" Label="for two groups"/>,
 ##  to work much faster.
-##  Note that interrupting Dixon-Schneider calculations will prevent &GAP;
-##  from cleaning up the Dixon record;
-##  when the computation by <Ref Attr="IrrDixonSchneider"/> is complete,
-##  the possibly large record is shrunk to an acceptable size.
+##  Each call to <Ref Func="DixonInit"/> has its own splitting data,
+##  which <Ref Func="DixontinI"/> releases when the calculation is complete.
 ##  <#/GAPDoc>
 ##
 
@@ -116,12 +114,8 @@ DeclareGlobalFunction("DoubleCentralizerOrbit");
 ##
 ##  <Description>
 ##  The <Ref Attr="DixonRecord"/> of a group contains information used by the
-##  routines to compute the irreducible characters and related information
-##  via the Dixon-Schneider algorithm such as class arrangement and character
-##  spaces split obtained so far.
-##  Usually this record is passed as argument to all subfunctions to avoid a
-##  long argument list.
-##  It has a component <C>conjugacyClasses</C> which contains the classes of
+##  routines to identify conjugacy classes in the Dixon-Schneider algorithm.
+##  It has a component <C>classes</C> which contains the classes of
 ##  <A>G</A> <E>ordered as the algorithm needs them</E>.
 ##  </Description>
 ##  </ManSection>
