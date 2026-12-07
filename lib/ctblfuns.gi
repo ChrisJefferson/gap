@@ -1408,7 +1408,7 @@ InstallMethod( NaturalCharacter,
     R:= Range( hom );
     tbl:= OrdinaryCharacterTable( G );
     if IsPermGroup( R ) then
-      deg:= NrMovedPoints( R );
+      deg:= NrMovedPoints( Image( hom ) );
       return Character( tbl,
                  List( ConjugacyClasses( tbl ),
                  C -> deg - NrMovedPoints( ImagesRepresentative( hom,
