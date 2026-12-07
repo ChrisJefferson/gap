@@ -430,6 +430,7 @@ InstallMethod( MatrixAutomorphisms,
     # Step 1:
     # Distribute the rows into row families.
 
+    mat:= Set(mat);
     fam:= FamiliesOfRows( mat, maps );
     mat:= Concatenation( mat, maps );
 
