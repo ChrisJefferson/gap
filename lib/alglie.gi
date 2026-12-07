@@ -1447,7 +1447,7 @@ InstallMethod( CartanSubalgebra,
 ##  If {x_1,\ldots ,x_n} is a basis of K, then this algebra is spanned
 ##  by all words
 ##                          ad x_{i_1}\cdots ad x_{i_t}
-##  where t>0.
+##  including the empty word.
 ##  The degree of such a word is t.
 ##  The algorithm first calculates a maximal linearly independent set
 ##  of words of degree 1, then of degree 2 and so on.
@@ -1484,14 +1484,12 @@ InstallMethod( AdjointAssociativeAlgebra,
 
     F:= LeftActingDomain( L );
 
-    if Dimension( K ) = 0 then
-      return Algebra( F, [ [ [ Zero(F) ] ] ] );
-    elif IsLieAbelian( L ) then
-      return Algebra( F, [ AdjointMatrix( Basis( L ),
-                                          GeneratorsOfAlgebra( K )[1] ) ] );
-    fi;
-
     n:= Dimension( L );
+    if n = 0 then
+      return AlgebraWithOne( F, [ NewIdentityMatrix( IsPlistMatrixRep, F, 0 ) ] );
+    elif Dimension( K ) = 0 or IsLieAbelian( L ) then
+      return Algebra( F, [ IdentityMat( n, F ) ], "basis" );
+    fi;
 
     # Initialisations that ensure that the first step of the loop will select
     # a maximal linearly independent set of matrices of degree 1.
