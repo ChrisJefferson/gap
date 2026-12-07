@@ -21,6 +21,13 @@ function( G )
   return IsomorphismFpGroup( G, "F" );
 end );
 
+InstallOtherMethod( IsomorphismFpGroup, "via generators for finite groups",
+  [ IsGroup, IsString ],
+function(G,name)
+  if not IsFinite(G) then TryNextMethod(); fi;
+  return IsomorphismFpGroupByGeneratorsNC(G,GeneratorsOfGroup(G),name);
+end );
+
 InstallGlobalFunction( IsomorphismFpGroupByGenerators,function(arg)
 local G,gens,nam;
   G:=arg[1];
