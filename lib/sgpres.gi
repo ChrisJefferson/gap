@@ -2077,8 +2077,21 @@ end );
 ##
 #F  RewriteWord( <aug>, <word> )
 ##
+DeclareGlobalName("NEWTC_Rewrite");
 InstallGlobalFunction(RewriteWord,function ( aug, word )
 local cft, ct, w,l,c,i,g,ind;
+
+  if IsBound(aug.isNewAugmentedTable) then
+    if aug.isAbelianizedMtcTable then
+      ErrorNoReturn("cannot recover subgroup words from an abelianized coset table");
+    fi;
+    w:=NEWTC_Rewrite(aug,1,LetterRepAssocWord(word),fail);
+    if w[2]<>1 then return fail; fi;
+    if aug.isCyclicMtcTable then
+      return ListWithIdenticalEntries(AbsInt(w[1]),SignInt(w[1]));
+    fi;
+    return w[1];
+  fi;
 
   # check the type.
   Assert(1,aug.type=2);
@@ -3347,8 +3360,9 @@ local DATA,start,w,offset,c,i,j;
     fi;
     i:=DATA.ct[j+offset][i];
   od;
-  if Length(arg)>3 and arg[4]<>i then
-    Error("Trace did not end at expected coset");
+  if Length(arg)>3 then
+    if arg[4]=fail then return [c,i]; fi;
+    if arg[4]<>i then Error("Trace did not end at expected coset"); fi;
   fi;
   return c;
 end );
