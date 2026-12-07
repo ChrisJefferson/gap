@@ -4752,7 +4752,7 @@ local ReductionModuloTable,   #
 
    e:= [ List( [1..Length( GeneratorsOfAlgebra( FL ) )], x -> x ), [ ] ];
    if MAX_WEIGHT < infinity then
-     wts:= [ genweights, [] ];
+     wts:= [ ShallowCopy(genweights), [] ];
      comp_grad:= true;
    else
      wts:= [ ];
