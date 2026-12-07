@@ -30,20 +30,22 @@
 ##  <Ref Filt="IsListDefault"/> implies <Ref Filt="IsGeneralizedRowVector"/>
 ##  and <Ref Filt="IsMultiplicativeGeneralizedRowVector"/>.
 ##  <P/>
-##  All internally represented lists are in this category,
-##  and also all lists in the representations <C>IsGF2VectorRep</C>,
+##  Plain lists, ranges, and bit lists are in this category,
+##  as are lists in the representations <C>IsGF2VectorRep</C>,
 ##  <C>Is8BitVectorRep</C>, <C>IsGF2MatrixRep</C>, and
 ##  <C>Is8BitMatrixRep</C>
 ##  (see&nbsp;<Ref Sect="Row Vectors over Finite Fields"/> and
 ##  <Ref Sect="Matrices over Finite Fields"/>).
-##  <!--  strings and blists:-->
-##  <!--  It does not really make sense to have them in <C>IsGeneralizedRowVector</C>.-->
+##  Strings in <Ref Filt="IsStringRep"/> do not have default list arithmetic.
 ##  Note that the result of an arithmetic operation with lists in
 ##  <Ref Filt="IsListDefault"/> will in general be an internally represented
 ##  list, so most <Q>wrapped list objects</Q> will not lie in
 ##  <Ref Filt="IsListDefault"/>.
 ##  <P/>
 ##  <Example><![CDATA[
+##  gap> IsListDefault( "abc" );  IsListDefault( List( "abc", IdFunc ) );
+##  false
+##  true
 ##  gap> v:= [ 1, 2 ];;  m:= [ v, 2*v ];;
 ##  gap> IsListDefault( v );  IsListDefault( m );
 ##  true
