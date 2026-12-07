@@ -305,6 +305,10 @@ InstallMethod( IsPrime,
     end );
 
 
+InstallMethod( IsIrreducibleRingElement, "for Gaussian integers",
+    IsCollsElms, [ IsGaussianIntegers, IsCyc ], IsPrime );
+
+
 #############################################################################
 ##
 #M  Factors( GaussianIntegers, <x> )
