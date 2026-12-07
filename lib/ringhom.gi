@@ -34,6 +34,9 @@ DeclareRepresentation("IsFiniteRingMappingByImagesRep",
 # enumerate the source or range.
 InstallMethod(UnderlyingRelation, [IsFiniteRingMappingByImagesRep], function(map)
   local pairs,gens,graph,rel;
+  if not IsFinite(Source(map)) or not IsFinite(Range(map)) then
+    ErrorNoReturn("cannot enumerate a ring mapping by this method unless both rings are finite");
+  fi;
   pairs:=MappingGeneratorsImages(map);
   gens:=List([1..Length(pairs[1])],i->DirectProductElement([pairs[1][i],pairs[2][i]]));
   if IsEmpty(gens) then
@@ -83,7 +86,8 @@ function( S, R, gens, imgs )
 
   if IsSubringSCRing(S) then
     filter:=filter and IsSCRingGeneralMappingByImagesDefaultRep;
-  elif HasIsFinite(S) and IsFinite(S) and HasIsFinite(R) and IsFinite(R) then
+  elif not (HasIsFinite(S) and not IsFinite(S)) and
+       not (HasIsFinite(R) and not IsFinite(R)) then
     filter:=IsFiniteRingMappingByImagesRep;
   fi;
 
