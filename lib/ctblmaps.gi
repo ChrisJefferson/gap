@@ -2534,7 +2534,7 @@ InstallGlobalFunction( IntScalarProducts, function( tbl, chars, candidate )
     order:= Size( tbl );
     weighted:= [];
     for i in [ 1 .. Length( candidate ) ] do
-      weighted[i]:= classes[i] * candidate[i];
+      weighted[i]:= classes[i] * ComplexConjugate( candidate[i] );
     od;
     for char in List( chars, ValuesOfClassFunction ) do
       if not IsInt( ( weighted * char ) / order ) then
@@ -2557,7 +2557,7 @@ InstallGlobalFunction( NonnegIntScalarProducts,
     order:= Size( tbl );
     weighted:= [];
     for i in [ 1 .. Length( candidate ) ] do
-      weighted[i]:= classes[i] * candidate[i];
+      weighted[i]:= classes[i] * ComplexConjugate( candidate[i] );
     od;
     for char in List( chars, ValuesOfClassFunction ) do
       sc:= ( weighted * char ) / order;
