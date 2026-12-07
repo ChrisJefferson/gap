@@ -1962,6 +1962,10 @@ function(p)
   return SignPerm(EvalStraightLineProgElm(p));
 end);
 
+InstallMethod( RestrictedPerm, "straight line program perms",
+  [ IsPerm and IsStraightLineProgElm, IsList ],
+  { p, l } -> RestrictedPerm(EvalStraightLineProgElm(p),l) );
+
 InstallOtherMethod( RestrictedPermNC, "straight line program perms", true,
   [ IsPerm and IsStraightLineProgElm,IsList ],1,
 function(p,l)

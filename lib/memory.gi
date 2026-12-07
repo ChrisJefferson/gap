@@ -350,6 +350,10 @@ InstallMethod( RestrictedPerm,
   [ "IsPerm and IsObjWithMemory", "IsList" ],
   { a, l } -> ObjWithMemory( a!.slp, a!.n, RestrictedPerm( a!.el, l ) ) );
 
+InstallMethod( RestrictedPermNC,
+  [ IsPerm and IsObjWithMemory, IsList ],
+  { a, l } -> CopyMemory( a, RestrictedPermNC( a!.el, l ) ) );
+
 InstallMethod( SignPerm,
   [ "IsPerm and IsObjWithMemory" ],
   a -> SignPerm( a!.el ) );
