@@ -2690,10 +2690,20 @@ InstallGlobalFunction( ContainedDecomposables,
           uniques,
           nccl, min_anzahl, min_class, erase_uniques, impossible,
           evaluate, remain, ncha, pos, fusionperm, newimages, oldrows,
-          newmatrix, step, erster, descendclass, j, row, oldimages;
+          newmatrix, step, erster, descendclass, j, row, oldimages, denom;
 
     # Step 1: Check and improve the input (identify equal columns).
 
+    # Scale the lattice and the candidates together before integer elimination.
+    if not ForAll( constituents, row -> ForAll( row, IsInt ) ) or
+       not ForAll( parachar, v -> IsInt(v) or (IsList(v) and ForAll(v,IsInt)) ) then
+      denom:= Lcm( List( Concatenation( Flat( List( constituents, ValuesOfClassFunction ) ),
+                                        Flat( parachar ) ), DenominatorRat ) );
+      possibilities:= ContainedDecomposables(
+          List( constituents, row -> denom * ValuesOfClassFunction( row ) ),
+          denom * moduls, List( parachar, v -> denom * v ), v -> func( v / denom ) );
+      return List( possibilities, v -> v / denom );
+    fi;
     if IsList( parachar[1] ) then
       # (necessary if no class is unique)
       min_anzahl:= Length( parachar[1] );
