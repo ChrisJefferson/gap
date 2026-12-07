@@ -101,7 +101,9 @@ InstallGlobalFunction( CharacterTableWithStoredGroup, function( arg )
     # are already immutable.
     for i in [ 3, 6 .. Length( SupportedCharacterTableInfo ) ] do
       if Tester( SupportedCharacterTableInfo[ i-2 ] )( tbl )
-         and SupportedCharacterTableInfo[ i-1 ] <> "Irr" then
+         and not SupportedCharacterTableInfo[ i-1 ] in
+             [ "Irr", "LinearCharacters", "UnderlyingGroup", "ConjugacyClasses",
+               "IdentificationOfConjugacyClasses" ] then
         Setter( SupportedCharacterTableInfo[ i-2 ] )( new,
             SupportedCharacterTableInfo[ i-2 ]( tbl ) );
       fi;
@@ -110,6 +112,11 @@ InstallGlobalFunction( CharacterTableWithStoredGroup, function( arg )
     # Set the irreducibles.
     SetIrr( new, List( Irr( tbl ),
         chi -> Character( new, ValuesOfClassFunction( chi ) ) ) );
+
+    if HasLinearCharacters( tbl ) then
+      SetLinearCharacters( new, List( LinearCharacters( tbl ),
+          chi -> Character( new, ValuesOfClassFunction( chi ) ) ) );
+    fi;
 
     # The identification is unique, store attribute values.
     SetUnderlyingGroup( new, G );
