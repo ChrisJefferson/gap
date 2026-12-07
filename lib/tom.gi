@@ -2201,11 +2201,7 @@ InstallMethod( DerivedSubgroupTom,
 
     # Finally, deal with the special case of the whole group.
     if sub = Length( SubsTom( tom ) ) and IsList( result ) then
-      i:= 1;
-      repeat
-        i:= i+1;
-      until IsAbelianTom( FactorGroupTom( tom, result[i] ) );
-      result:= result[i];
+      result:= First(result,i->IsAbelianTom(FactorGroupTom(tom,i)));
     fi;
 
     # Do the rest by hand if possible.
