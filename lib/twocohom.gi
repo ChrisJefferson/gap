@@ -2012,13 +2012,15 @@ local r,z,ogens,n,gens,str,dim,i,j,f,rels,new,quot,g,p,collect,m,e,fp,sim,
         List(GeneratorsOfGroup(fp),x->ImagesRepresentative(quot,x)));
 
     fi;
-    # if we used factor perm rep, be bolder
     if IsPermGroup(p) then
       new:=new*SmallerDegreePermutationRepresentation(p:cheap);
-      SetIsomorphismPermGroup(fp,new);
-    elif IsPcGroup(p) then
-      SetIsomorphismPcGroup(fp,new);
+    else
+      if IsPcGroup(p) then
+        SetIsomorphismPcGroup(fp,new);
+      fi;
+      new:=new*IsomorphismPermGroup(p);
     fi;
+    SetIsomorphismPermGroup(fp,new);
   fi;
 
   if HasIsSolvableGroup(r.group) then
