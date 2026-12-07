@@ -2972,11 +2972,6 @@ end );
 ##
 InstallGlobalFunction( ContainedCharacters,
     function( tbl, constituents, parachar )
-    local degree;
-    degree:= parachar[1];
-    if IsInt( degree ) then
-      constituents:= Filtered( constituents, chi -> chi[1] <= degree );
-    fi;
     return ContainedDecomposables(
                constituents,
                SizesCentralizers( tbl ),
