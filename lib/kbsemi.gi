@@ -408,7 +408,7 @@ local u,a,b,c,k,n,s,add_rule,fam,ptc,kbdag,abi,rem,
     a:=Length(kbrws!.tzrules);
     for n in [1..Length(b)] do
       s:=b[n];
-      if (Length(s)=2 and s[1]>a or s[2]>a)
+      if (Length(s)=2 and (s[1]>a or s[2]>a))
           or (s[1]='A' and s[2]>a) or (s[1]='B' and s[3]>a) then
         b[n]:=fail; k:=true;
       elif s[1]='A' and ForAny(s[3],x->x>a) then
