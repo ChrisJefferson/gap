@@ -2470,8 +2470,11 @@ DeclareOperation("BaseField",[IsObject]);
 ##  <Func Name="SimplexMethod" Arg='A,b,c'/>
 ##
 ##  <Description>
-##  Find a rational vector <A>x</A> that maximizes <M><A>x</A>\cdot<A>c</A></M>, subject
-##  to the constraint <M><A>A</A>\cdot<A>x</A>\le<A>b</A></M>.
+##  For rational data with nonnegative entries in <A>b</A>, find a nonnegative
+##  rational vector <A>x</A> that maximizes <M><A>x</A>\cdot<A>c</A></M>
+##  subject to <M><A>A</A>\cdot<A>x</A>\le<A>b</A></M>.
+##  The result is the pair consisting of <A>x</A> and the optimal value, or
+##  the string <C>"Feasible region unbounded!"</C> if the objective is unbounded.
 ##  <Example><![CDATA[
 ##  gap> A:=[[3,1,1,4],[1,-3,2,3],[2,1,3,-1]];;
 ##  gap> b:=[12,7,10];;c:=[2,4,3,1];;

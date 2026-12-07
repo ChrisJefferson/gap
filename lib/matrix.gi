@@ -4675,8 +4675,8 @@ end);
 #inputs a linear form c and maximizes it subject to
 #the constraints Ax <= b where all entries of b are nonnegative.
 InstallGlobalFunction(SimplexMethod,function(A,b,c)
-local M, n, p, vars, slackVars, i, id, bestMove,
-  newNonzero, len, ratios, newZero, positiveRatios, point, value,Val;
+local M, n, p, vars, slackVars, i, id, eligible,
+  newNonzero, len, ratio, newZero, point, value,Val;
 
   Val:=function(M,vars,slackVars,len,x)
       if x in vars then
@@ -4718,49 +4718,22 @@ local M, n, p, vars, slackVars, i, id, bestMove,
    #Print("vars are ",vars,"\n");
    #Display(M);
 
-   TriangulizeMatPivotColumns(M,Concatenation([1],slackVars));
-   #Display(M);
-   #bestMove is the coeff var that will become nonzero
-   bestMove:=Minimum(List(vars,i->M[1,i]));
-   newNonzero:=vars[Position(List(vars,i->M[1,i]),bestMove)];
-
-   #Print(newNonzero, " is the new nonzero guy \n");
-
-   while bestMove<0  do
-
-       #see if figure is unbounded
-       #Print("about to do some ratios \n");
-       #Print(List([1..p],x-> M[x+1,newNonzero]), " is what we're going to divide by \n");
-       ratios:=List([1..p], function(x) if M[x+1,newNonzero]=0 then return infinity; else return M[x+1,len]/M[x+1,newNonzero]; fi; end);
-       #Print("done doing some ratios");
-       positiveRatios:=Filtered(ratios,x -> x>0);
-       if Size(positiveRatios)=0 then return "Feasible region unbounded!"; fi;
-
-       #Print("Feasible region still looks bounded. \n");
-
-       #figure out who will become zero
-       newZero:=slackVars[Position(ratios,Minimum(positiveRatios))];
-
-       #Print(newZero, " is the new zero guy \n");
-
-       Remove(slackVars,Position(slackVars,newZero));
-       Remove(vars,Position(vars,newNonzero));
-       Add(vars,newZero);
-       Add(slackVars,newNonzero);
-
-       slackVars:=Set(slackVars);
-       vars:=Set(vars);
-
-       #Print("slackVars are ",slackVars,"\n");
-       #Print("vars are ",vars,"\n");
-
+   while true do
        TriangulizeMatPivotColumns(M,Concatenation([1],slackVars));
-       #Display(M);
-       bestMove:=Minimum(List(vars,i->M[1,i]));
+       # Bland's rule breaks ties by variable index, including zero-length pivots.
+       newNonzero:=First(vars,i->M[1,i]<0);
+       if newNonzero=fail then break; fi;
 
-       newNonzero:=vars[Position(List(vars,i->M[1,i]),bestMove)];
-       #Print(newNonzero," is the new nonzero guy");
+       eligible:=Filtered([1..p],i->M[i+1,newNonzero]>0);
+       if IsEmpty(eligible) then return "Feasible region unbounded!"; fi;
+       ratio:=Minimum(List(eligible,i->M[i+1,len]/M[i+1,newNonzero]));
+       i:=First(eligible,i->M[i+1,len]=ratio*M[i+1,newNonzero]);
+       newZero:=slackVars[i];
 
+       RemoveSet(slackVars,newZero);
+       RemoveSet(vars,newNonzero);
+       AddSet(vars,newZero);
+       AddSet(slackVars,newNonzero);
    od;
 
    #calculate the original point and the max value there
