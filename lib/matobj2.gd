@@ -2162,8 +2162,6 @@ DeclareOperationKernel( "SwapMatrixColumns", [ IsMatrixOrMatrixObj and IsMutable
 ##  The matrices must have the same dimensions, otherwise the result is undefined.
 ##  Specialized methods may be defined only when <A>M</A> and <A>N</A> have the same
 ##  representation.
-##  If both of the matrices are lists-of-lists, then the operation is delegated
-##  row by row to <Ref Oper="AddRowVector"/>.
 ##  <Example><![CDATA[
 ##  gap> mat1 := [ [ 1, 2 ], [ 3, 4 ] ];
 ##  [ [ 1, 2 ], [ 3, 4 ] ]

@@ -2081,7 +2081,8 @@ InstallMethod( AddMatrix, "for a mutable matrix object, a matrix object, and a s
 InstallEarlyMethod( AddMatrix,
   function( dstmat, srcmat, scalar )
     local i;
-    if IsPlistRep(dstmat) and IsPlistRep(srcmat) then
+    if IsPlistRep(dstmat) and IsPlistRep(srcmat) and IsCommutativeElement(scalar)
+       and IsCollCollsElms(FamilyObj(srcmat), FamilyObj(scalar)) then
       if DimensionsMat(dstmat) <> DimensionsMat(srcmat) then
         Error("AddMatrix: matrices must have the same dimensions");
       fi;
@@ -2097,6 +2098,11 @@ InstallMethod( AddMatrix, "for a mutable IsRowListMatrix, an IsRowListMatrix, an
   [ IsRowListMatrix and IsMutable, IsRowListMatrix, IsScalar ],
   function( dstmat, srcmat, scalar )
     local i;
+    # AddRowVector multiplies on the left.
+    if not IsCommutativeElement(scalar) or
+       not IsCollCollsElms(FamilyObj(srcmat), FamilyObj(scalar)) then
+      TryNextMethod();
+    fi;
     if DimensionsMat(dstmat) <> DimensionsMat(srcmat) then
       Error("AddMatrix: matrices must have the same dimensions");
     fi;
