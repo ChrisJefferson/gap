@@ -647,18 +647,17 @@ InstallOtherMethod( OneOp,
     [ IsOrdinaryMatrix and IsBlockMatrixRep ], 3,
     # being a block matrix is better than being a small list
     function( bm )
-    local mat;
-    if bm!.nrb = bm!.ncb and bm!.rpb = bm!.cpb then
-      if IsEmpty( bm!.blocks ) then
-        mat:= Immutable( IdentityMat( bm!.rpb, bm!.zero ) );
-      else
-        mat:= One( bm!.blocks[1][3] );
-      fi;
-      return BlockMatrix( List( [ 1 .. bm!.nrb ], i -> [ i, i, mat ] ),
-                          bm!.nrb, bm!.ncb, bm!.rpb, bm!.cpb, bm!.zero );
+    local mat, dim, count;
+    if NrRows(bm) <> NrCols(bm) then TryNextMethod(); fi;
+    dim:=Minimum(bm!.rpb,bm!.cpb);
+    if dim=0 then return bm; fi;
+    count:=NrRows(bm)/dim;
+    if bm!.rpb=bm!.cpb and not IsEmpty(bm!.blocks) then
+      mat:=One(bm!.blocks[1][3]);
     else
-      TryNextMethod();
+      mat:=Immutable(IdentityMat(dim,bm!.zero));
     fi;
+    return BlockMatrix(List([1..count],i->[i,i,mat]),count,count,dim,dim,bm!.zero);
     end );
 
 
