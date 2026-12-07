@@ -330,6 +330,10 @@ local o,b,img,G1,c,m,hardlimit,gens,t,k,intersize;
       SortBy(m,x->Size(G)/Size(x));
 
       gens:=SmallGeneratingSet(U);
+      if IsPermGroup(U) then
+        # The conjugation test can use generators from two independent words.
+        gens:=List(gens,StripMemory);
+      fi;
       for c in m do
         if Index(G,c)<50000 then
           t:=RightTransversal(G,c:noascendingchain); # conjugates
