@@ -361,9 +361,8 @@ true
 gap> 3*em=em;
 true
 gap> #T
-gap> #T Can't use the ^ or + operations as stated in the manual:
-gap> #T []+em;  gives a no method found
-gap> #T []^em;  gives a no method found
+gap> [ []+em, em+[], []^em ];
+[ [  ], [  ], [  ] ]
 gap> #T
 gap> #T Must compare as lists
 gap> #T

@@ -1506,6 +1506,27 @@ InstallMethod( \+,
     [ IsMatrix and IsEmpty, IsMatrix and IsEmpty ], 0,
     function( m1, m2 ) return m1; end );
 
+InstallOtherMethod( \+, "for an empty row vector and an empty matrix",
+    [ IsList and IsEmpty, IsMatrix and IsEmpty ],
+    function( v, m )
+    if IsMatrix(v) then TryNextMethod(); fi;
+    return [];
+    end );
+
+InstallOtherMethod( \+, "for an empty matrix and an empty row vector",
+    [ IsMatrix and IsEmpty, IsList and IsEmpty ],
+    function( m, v )
+    if IsMatrix(v) then TryNextMethod(); fi;
+    return [];
+    end );
+
+InstallOtherMethod( \^, "for an empty row vector and an empty matrix",
+    [ IsList and IsEmpty, IsMatrix and IsEmpty ],
+    function( v, m )
+    if IsMatrix(v) then TryNextMethod(); fi;
+    return v*m;
+    end );
+
 InstallOtherMethod( \*,
     "for two empty matrices",
     IsIdenticalObj,
