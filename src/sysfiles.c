@@ -291,7 +291,7 @@ Int4 SyGAPCRC( const Char * name )
     seen_nl = FALSE;
 
     while ( (ch = SyGetch(fid) )!= EOF ) {
-        if ( ch == '\377' || ch == '\n' || ch == '\r' )
+        if ( ch == 0xff || ch == '\n' || ch == '\r' )
             ch = '\n';
         if ( ch == '\n' ) {
             if ( seen_nl )
