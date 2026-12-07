@@ -7340,6 +7340,9 @@ InstallGlobalFunction( SortedCharacterTable, function( arg )
     # Sort and return.
     new:= CharacterTableWithSortedClasses( tbl, columns );
     new:= CharacterTableWithSortedCharacters( new, rows );
+    if not HasClassPermutation(new) then
+      SetClassPermutation(new, ());
+    fi;
     return new;
 end );
 
