@@ -53,8 +53,9 @@ InstallGlobalFunction( UnslicedPerm@, function( perm )
     local   prm,  i;
 
     if IsSlicedPerm( perm )  then
-        prm := ();
-        for i  in [ 1 .. perm!.length ]  do
+        if perm!.length = 0 then return (); fi;
+        prm := Inverse(perm!.word[1]);
+        for i  in [ 2 .. perm!.length ]  do
             prm := LeftQuotient( perm!.word[ i ], prm );
         od;
         return prm;
