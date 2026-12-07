@@ -2122,7 +2122,8 @@ local D,     # Dixon record,result
   fk:=D.one/(Size(G) mod prime);
   M:= ZeroMatrix(D.field,k,k);
   for i in [1..k] do
-    M[i,i]:=(D.classiz[i] mod prime)*D.one*fk;
+    # Character orthogonality pairs a class with its inverse class.
+    M[i,D.inversemap[i]]:=(D.classiz[i] mod prime)*D.one*fk;
   od;
   D.projectionMat:=M;
 
