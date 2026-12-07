@@ -199,7 +199,7 @@ InstallMethod( BlocksOp, "permgroup on integers",
     # repeat until we have a block system
     changed := 0;
     cur := orbit[2];
-    rnd := ();
+    rnd := One(acts[1]);
     repeat
 
         # compute such an $H$ by taking random  Schreier generators  of $G_1$
