@@ -3004,7 +3004,9 @@ InstallGlobalFunction( Cite, function(arg)
     # use spelling as in packages PackageInfo.g
     pkginfo := InstalledPackageVersion(name);
     pkginfo := First(PackageInfo(name), r-> r.Version = pkginfo);
-    name := pkginfo.PackageName;
+    if pkginfo <> fail then
+      name := pkginfo.PackageName;
+    fi;
   fi;
   if Length(arg)<=1 then
     bib:= BibEntry( name );
