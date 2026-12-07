@@ -3245,6 +3245,10 @@ InstallMethod( ReducedClassFunctions,
     [ IsHomogeneousList, IsHomogeneousList ],
     function( constituents, reducibles )
     if IsEmpty( constituents ) then
+      if not IsEmpty( reducibles ) and IsClassFunction( reducibles[1] ) then
+        return ReducedClassFunctions( UnderlyingCharacterTable( reducibles[1] ),
+                                      constituents, reducibles );
+      fi;
       return rec( irreducibles:= [],
                   remainders:= ShallowCopy( reducibles ) );
     elif IsClassFunction( constituents[1] ) then
@@ -3431,6 +3435,10 @@ InstallMethod( ReducedCharacters,
     [ IsHomogeneousList , IsHomogeneousList ],
     function( constituents, reducibles )
     if IsEmpty( constituents ) then
+      if not IsEmpty( reducibles ) and IsClassFunction( reducibles[1] ) then
+        return ReducedCharacters( UnderlyingCharacterTable( reducibles[1] ),
+                                  constituents, reducibles );
+      fi;
       return rec( irreducibles:= [],
                   remainders:= ShallowCopy( reducibles ) );
     elif IsClassFunction( constituents[1] ) then
