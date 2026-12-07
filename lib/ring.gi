@@ -616,43 +616,44 @@ InstallMethod( IsSubset,
 ##
 BindGlobal( "EnumeratorOfRing", function( R )
 
-    local   elms,       # elements of <R>, result
-            set,        # set corresponding to <elms>
-            gens,       # ring generators of <R>
-            elm,        # one element of <elms>
-            gen,        # one generator of <R>
-            new;        # product or sum of <elm> and <gen>
+    local elements, generators, extend, gen, i, j;
 
-    # check that we can handle this ring
     if HasIsFinite( R ) and not IsFinite( R ) then
         TryNextMethod();
-
-    # otherwise use an orbit like algorithm
-    else
-        elms := [ Zero( R ) ];
-        set  := ShallowCopy( elms );
-        gens := GeneratorsOfRing( R );
-        for elm  in elms  do
-            for gen  in gens  do
-                new := elm + gen;
-                if not new in set  then
-                    Add( elms, new );
-                    AddSet( set, new );
-                fi;
-                new := elm * gen;
-                if not new in set  then
-                    Add( elms, new );
-                    AddSet( set, new );
-                fi;
-                new := gen * elm;
-                if not new in set  then
-                    Add( elms, new );
-                    AddSet( set, new );
-                fi;
-            od;
-        od;
     fi;
-    return set;
+
+    elements := [ Zero( R ) ];
+    generators := [];
+    extend := function( x )
+        local coset, expanded;
+        if x in elements then
+            return;
+        fi;
+        Add( generators, x );
+        expanded := ShallowCopy( elements );
+        coset := x;
+        repeat
+            Append( expanded, List( elements, y -> coset + y ) );
+            coset := coset + x;
+        until coset in elements;
+        elements := Set( expanded );
+    end;
+
+    for gen in GeneratorsOfRing( R ) do
+        extend( gen );
+    od;
+    # By distributivity it suffices to close the additive generators
+    # under products, including those added while closing the ring.
+    i := 1;
+    while i <= Length( generators ) do
+        for j in [ 1 .. i-1 ] do
+            extend( generators[i] * generators[j] );
+            extend( generators[j] * generators[i] );
+        od;
+        extend( generators[i] * generators[i] );
+        i := i + 1;
+    od;
+    return elements;
 end );
 
 InstallMethod( Enumerator,
