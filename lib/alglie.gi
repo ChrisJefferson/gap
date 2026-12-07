@@ -3604,7 +3604,8 @@ DeclareHandlingByNiceBasis( "IsSpaceOfUEAElements",
 ##
 InstallHandlingByNiceBasis( "IsSpaceOfUEAElements", rec(
     detect := function( F, gens, V, zero )
-      return IsElementOfFpAlgebraCollection( V );
+      return IsElementOfFpAlgebraCollection( V )
+          and HasNiceNormalFormByExtRepFunction( ElementsFamily( FamilyObj( V ) ) );
       end,
 
     NiceFreeLeftModuleInfo := function( V )
