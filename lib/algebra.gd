@@ -536,9 +536,9 @@ DeclareAttribute( "NullAlgebra", IsRing );
 ##  If <M><A>U</A> = <A>V</A></M> is known to be an algebra
 ##  then the product space is also an algebra,
 ##  moreover it is an ideal in <A>U</A>.
-##  If <A>U</A> and <A>V</A> are known to be ideals in an algebra <M>A</M>
-##  then the product space is known to be an algebra and an ideal
-##  in <M>A</M>.
+##  If <A>U</A> and <A>V</A> are ideals in the same algebra <M>A</M>
+##  then their product space is a subalgebra of <M>A</M>.
+##  If <M>A</M> is associative or Lie, their product is also an ideal in <M>A</M>.
 ##  <Example><![CDATA[
 ##  gap> A:= QuaternionAlgebra( Rationals );;
 ##  gap> b:= BasisVectors( Basis( A ) );;

@@ -2624,19 +2624,28 @@ InstallMethod( ProductSpace,
 ##
 #M  ProductSpace( <U>, <V> )  . . . . . . . . . . . . . . .  for two algebras
 ##
-##  If $<U> = <V>$ is known to be an algebra then the product space is also
-##  an algebra, moreover it is an ideal in <U>.
-##  If <U> and <V> are known to be ideals in an algebra $A$
-##  then the product space is known to be an algebra and an ideal in $A$.
-##
+BindGlobal( "ProductSpaceInParentAlgebra", function(U, V, P)
+    local MB, C;
+    MB:= MutableBasisOfProductSpace( U, V )[1];
+    C:= SubalgebraNC( P, BasisVectors( MB ), "basis" );
+    SetBasis( C, ImmutableBasis( MB, C ) );
+    # Products of ideals are ideals in associative and Lie algebras.
+    if (IsIdenticalObj(U,P) and IsIdenticalObj(V,P))
+       or (HasIsAssociative(P) and IsAssociative(P))
+       or (HasIsLieAlgebra(P) and IsLieAlgebra(P)) then
+        SetIsTwoSidedIdealInParent(C, true);
+    else
+        IsTwoSidedIdeal(P,C);
+    fi;
+    return C;
+end );
+
 InstallMethod( ProductSpace,
     "for two algebras",
     IsIdenticalObj,
     [ IsAlgebra, IsAlgebra ],
     function( U, V )
-    local P, MB, C;
-
-    # Look for the ideal relation that allows one to construct an ideal.
+    local P;
     if IsIdenticalObj( U, V ) then
       P:= U;
     elif HasParent( V ) and IsIdenticalObj( Parent( V ), U )
@@ -2651,17 +2660,7 @@ InstallMethod( ProductSpace,
       TryNextMethod();
     fi;
 
-    # Compute basis vectors for the result.
-    MB:= MutableBasisOfProductSpace( U, V )[1];
-
-    # The result is an ideal in `U'.
-    C:= SubalgebraNC( P, BasisVectors( MB ), "basis" );
-
-    SetIsTwoSidedIdealInParent( C, true );
-    SetBasis( C, ImmutableBasis( MB, C ) );
-
-    # Return the result.
-    return C;
+    return ProductSpaceInParentAlgebra(U,V,P);
     end );
 
 
@@ -2675,21 +2674,10 @@ InstallMethod( ProductSpace,
     [ IsAlgebra and HasParent and IsTwoSidedIdealInParent,
       IsAlgebra and HasParent and IsTwoSidedIdealInParent ],
     function( U, V )
-    local MB, C;
-
     if not IsIdenticalObj( Parent( U ), Parent( V ) ) then
       TryNextMethod();
     fi;
-
-    # The result is an ideal in the parent of `U'.
-    MB:= MutableBasisOfProductSpace( U, V )[1];
-    C:= SubalgebraNC( Parent( U ), BasisVectors( MB ), "basis" );
-
-    SetIsTwoSidedIdealInParent( C, true );
-    SetBasis( C, ImmutableBasis( MB, C ) );
-
-    # Return the result.
-    return C;
+    return ProductSpaceInParentAlgebra(U,V,Parent(U));
     end );
 
 
