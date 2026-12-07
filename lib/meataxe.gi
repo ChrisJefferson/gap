@@ -2764,7 +2764,7 @@ SMTX.MinimalSubGModules:=function(module1, module2, arg...)
       Error("Number of arguments to MinimalSubGModules must be 2 or 3.");
    fi;
 
-   if Length(arg) = 0 then max:=0; else max:=arg[3]; fi;
+   if Length(arg) = 0 then max:=0; else max:=arg[1]; fi;
 
    Info(InfoMeatAxe,2,"Calculating homomorphisms from module1 to module2.");
    homs:=SMTX.Homomorphisms(module1, module2);
