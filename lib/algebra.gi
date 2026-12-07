@@ -276,7 +276,7 @@ InstallGlobalFunction( SubFLMLORWithOne, function( arg )
 
     elif IsEmpty( arg[2] ) then
 
-      return SubFLMLORWithOneNC( arg[2], arg[2] );
+      return SubFLMLORWithOneNC( arg[1], arg[2] );
 
     elif     IsIdenticalObj( FamilyObj( arg[1] ),
                           FamilyObj( arg[2] ) )
