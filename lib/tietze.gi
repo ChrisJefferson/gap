@@ -3191,13 +3191,13 @@ InstallGlobalFunction( TzPrintPairs, function ( arg )
     if not IsInt( n ) or n < 0 then
         Error( "second argument must be a positive integer" );
     fi;
-    if n = 0 then  n := "infinity";  fi;
 
     # initialize the local variables.
     tietze := T!.tietze;
     gens := tietze[TZ_GENERATORS];
 
     # determine the n most frequently occurring pairs.
+    if n = 0 then n := Maximum(1, tietze[TZ_TOTAL]); fi;
     pairs := TzMostFrequentPairs( T, n );
 
     # print them.
