@@ -1897,17 +1897,12 @@ DeclareGlobalFunction( "ContainedPossibleCharacters" );
 ##  [ 231, [ -9, 7 ], [ -9, 7 ], [ -9, 7 ], 6, 15, 15, [ -1, 15 ],
 ##    [ -1, 15 ], 1, [ 1, 6 ], [ 1, 6 ], [ 1, 6 ], [ 1, 6 ], [ -2, 0 ],
 ##    [ 1, 2 ], [ 1, 2 ], [ 1, 2 ], 0, 0, 1, 0, 0, 0, 0 ]
-##  gap> # compute all vectors in the lattice
-##  gap> ContainedDecomposables( rat, SizesCentralizers( subtbl ), rest,
-##  >        ReturnTrue );
-##  [ [ 231, 7, -9, -9, 6, 15, 15, -1, -1, 1, 6, 6, 1, 1, -2, 1, 2, 2, 0,
-##        0, 1, 0, 0, 0, 0 ],
-##    [ 231, 7, -9, -9, 6, 15, 15, 15, 15, 1, 6, 6, 1, 1, -2, 1, 2, 2, 0,
-##        0, 1, 0, 0, 0, 0 ],
-##    [ 231, 7, -9, 7, 6, 15, 15, -1, -1, 1, 6, 6, 1, 1, -2, 1, 2, 2, 0,
-##        0, 1, 0, 0, 0, 0 ],
-##    [ 231, 7, -9, 7, 6, 15, 15, 15, 15, 1, 6, 6, 1, 1, -2, 1, 2, 2, 0,
-##        0, 1, 0, 0, 0, 0 ] ]
+##  gap> candidates:= ContainedDecomposables( rat, SizesCentralizers( subtbl ),
+##  >        rest, ReturnTrue );;
+##  gap> # the candidates differ only on classes 4, 8, and 9
+##  gap> Set( candidates, v -> v{[4,8,9]} );
+##  [ [ -9, -1, -1 ], [ -9, -1, 15 ], [ -9, 15, -1 ], [ -9, 15, 15 ],
+##    [ 7, -1, -1 ], [ 7, -1, 15 ], [ 7, 15, -1 ], [ 7, 15, 15 ] ]
 ##  gap> # compute only those vectors that are characters
 ##  gap> ContainedDecomposables( rat, SizesCentralizers( subtbl ), rest,
 ##  >        x -> NonnegIntScalarProducts( subtbl, Irr( subtbl ), x ) );
