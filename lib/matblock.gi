@@ -167,7 +167,12 @@ InstallMethod( NrCols,
 InstallMethod( BaseDomain,
     "for an ordinary block matrix",
     [ IsOrdinaryMatrix and IsBlockMatrixRep ],
-    blockmat -> BaseDomain( Concatenation( List( blockmat!.blocks, x -> x[3] ) ) ) );
+    function(blockmat)
+      if IsEmpty(blockmat!.blocks) then
+        return BaseDomain([[blockmat!.zero]]);
+      fi;
+      return BaseDomain(Concatenation(List(blockmat!.blocks,x->x[3])));
+    end );
 
 
 #############################################################################
