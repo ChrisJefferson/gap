@@ -798,8 +798,7 @@ local G, epi, tup, lift, i, found, fac, j, p, iso;
         Info(InfoSQ,2,"have chief series given");
         for tup in primes{[2..Length(primes)]} do
             Info(InfoSQ,1,"trying ", tup);
-            tup[3] := true;
-            lift := TryLayerSQ( epi, tup );
+            lift := TryLayerSQ( epi, [ tup[1], tup[2], true ] );
             if IsBool( lift ) then
                 return epi;
             else
