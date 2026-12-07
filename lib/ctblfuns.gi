@@ -3117,6 +3117,10 @@ InstallMethod( InducedCyclic,
     # the next method
     1,
     function( tbl, all )
+    if IsEmpty( all ) then
+      # An empty list of class positions also satisfies IsString.
+      return [];
+    fi;
     return InducedCyclic( tbl, [ 1 .. NrConjugacyClasses( tbl ) ], all );
     end );
 
