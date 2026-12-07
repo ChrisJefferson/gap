@@ -850,20 +850,20 @@ InstallGlobalFunction(DisplayEggBoxOfDClass,
 InstallMethod(DisplayEggBoxesOfSemigroup, "for finite semigroups",
     [IsTransformationSemigroup],
 function(X)
-local dclasses, layer, class, len, i, D;
+local dclasses, layer, class, n, i, D;
 
    dclasses:=GreensDClasses(X);
-   layer:=List([1..DegreeOfTransformationSemigroup(X)], x-> []);
+   n:=DegreeOfTransformationSemigroup(X);
+   layer:=List([0..n], x-> []);
 
    for class in dclasses do
-     Add(layer[RankOfTransformation(Representative(class))], [class,
+     Add(layer[RankOfTransformation(Representative(class), n)+1], [class,
         Size(GreensHClasses(class)[1]), IsRegularDClass(class)]);
    od;
 
-   len:= Length(layer);
-   for i in [len, len-1..1] do
-        if layer[i] <> [] then
-            for D in layer[i] do
+   for i in [n, n-1..0] do
+        if layer[i+1] <> [] then
+            for D in layer[i+1] do
                 Print("Rank ", i, ", H-class size ", D[2]);
                 if D[3] then
                   Print(", regular \n");
