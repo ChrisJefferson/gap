@@ -373,6 +373,17 @@ end );
 
 #############################################################################
 ##
+#M  ReducedScalarProduct( <rws>, <scalar>, <obj> )
+##
+InstallMethod( ReducedScalarProduct, "ReducedForm",
+    {r, s, x} -> IsIdenticalObjFamiliesRwsObj(r, x),
+    [ IsRewritingSystem and IsBuiltFromAdditiveMagmaWithInverses,
+      IsScalar, IsAdditiveElement ],
+    {rws, scalar, obj} -> ReducedForm(rws, scalar * obj) );
+
+
+#############################################################################
+##
 #M  ReducedSum( <rws>, <left>, <right> )
 ##
 InstallMethod( ReducedSum,
