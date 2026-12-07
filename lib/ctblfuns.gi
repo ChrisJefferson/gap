@@ -4535,8 +4535,8 @@ end );
 ##  functions `ZevData' and `ZevDataValue'.
 ##
 InstallMethod( BrauerCharacterValue,
-    "for a matrix",
-    [ IsMatrix ],
+    "for a matrix or matrix object",
+    [ IsMatrixOrMatrixObj ],
     function( mat )
     local n,        # order of `mat'
           p,        # characteristic of `mat'
@@ -4550,7 +4550,7 @@ InstallMethod( BrauerCharacterValue,
 
     # Handle the trivial cases first.
     if n = 1 then
-      return Length( mat );
+      return NrRows( mat );
     fi;
 
     p:= Characteristic( mat );

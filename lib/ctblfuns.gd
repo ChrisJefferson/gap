@@ -2794,7 +2794,7 @@ DeclareGlobalFunction( "ReductionToFiniteField" );
 ##  </ManSection>
 ##  <#/GAPDoc>
 ##
-DeclareAttribute( "BrauerCharacterValue", IsMatrix );
+DeclareAttribute( "BrauerCharacterValue", IsMatrixOrMatrixObj );
 
 
 #############################################################################
