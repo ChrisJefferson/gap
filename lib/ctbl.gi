@@ -6850,7 +6850,7 @@ end );
 ##
 InstallGlobalFunction( PermutationToSortCharacters,
     function( tbl, chars, degree, norm, galois )
-    local galoisfams, i, j, chi, listtosort, len;
+    local galoisfams, i, j, chi, listtosort, len, distinct, perm;
 
     if IsEmpty( chars ) then
       return ();
@@ -6861,6 +6861,12 @@ InstallGlobalFunction( PermutationToSortCharacters,
     # If `galois = true' then also each family of Galois conjugate
     # characters shall be put together.
     if galois = true then
+      # GaloisMat identifies a family by the positions of its distinct rows.
+      if not IsDuplicateFree(chars) then
+        distinct:= DuplicateFreeList(chars);
+        perm:= PermutationToSortCharacters(tbl, distinct, degree, norm, true);
+        return SortingPerm(List(chars, chi -> Position(distinct, chi)^perm));
+      fi;
       galois:= GaloisMat( chars ).galoisfams;
       galoisfams:= [];
       for i in [ 1 .. Length( chars ) ] do
