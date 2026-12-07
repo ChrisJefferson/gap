@@ -378,7 +378,8 @@ DeclareGlobalFunction( "StrongGeneratorsStabChain" );
 ##  <Description>
 ##  constructs a permutation group with stabilizer chain <A>S</A>, i.e.,
 ##  a group with generators <C><A>S</A>.generators</C> whose
-##  <Ref Attr="StabChainMutable" Label="for a group"/> value is <A>S</A>.
+##  <Ref Attr="StabChainMutable" Label="for a group"/> value is <A>S</A>
+##  if it is mutable, and a mutable copy otherwise.
 ##  If the  optional argument <A>G</A> is given, the result will have the
 ##  parent <A>G</A>.
 ##  </Description>

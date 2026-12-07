@@ -460,6 +460,10 @@ local   S,  G,  P,L;
             G := Subgroup( P, L );
         fi;
     fi;
+    if not IsMutable(S) then
+        SetStabChainImmutable(G, S);
+        S := CopyStabChain(S);
+    fi;
     SetStabChainMutable( G, S );
 
     return G;
