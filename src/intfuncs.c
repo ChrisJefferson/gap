@@ -613,7 +613,7 @@ static Obj FuncBUILD_BITFIELDS(Obj self, Obj args)
         if (!IS_NONNEG_INTOBJ(z))
             ErrorMayQuit("Fields builder: values must be non-negative small integers", 0,
                          0);
-        GAP_ASSERT(INT_INTOBJ(z) < (1 << INT_INTOBJ(y)));
+        GAP_ASSERT((UInt)INT_INTOBJ(z) < ((UInt)1 << INT_INTOBJ(y)));
         x |= INT_INTOBJ(z);
     }
     return INTOBJ_INT(x);
