@@ -410,7 +410,9 @@ local i,pcomp,m,r,D,neue,tm,news,opt;
 
   if opt<>true then
     pcomp:=NullspaceMat(D.projectionMat*TransposedMatImmutable(Matrix(D.field,D.modulars)));
-    if Length(pcomp)>0 then
+    if Length(pcomp)=0 then
+      D.raeume:=[];
+    else
       for i in [1..Length(D.raeume)] do
         r:=D.raeume[i];
         if r.dim = Length(r.base[1]) then
@@ -1381,7 +1383,7 @@ local n,i,val,b,requiredCols,splitBases,wert,nu,r,rs,rc,bn,bw,split,
   os:=ForAll(D.raeume,i->i.dim<20); #only small spaces left?
 
   if Length(D.raeume)=0 then
-    Error("nothing left to split!");
+    return fail;
   fi;
 
   lim:=ValueOption("maxclasslen");
@@ -2198,6 +2200,9 @@ InstallGlobalFunction( DixonSplit, function(arg)
 local D,bsm;
 
   D:=arg[1];
+  if IsEmpty(D.raeume) then
+    return fail;
+  fi;
   if Length(arg)>1 then
     bsm:=arg[2];
   else
