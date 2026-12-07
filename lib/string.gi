@@ -1267,10 +1267,11 @@ InstallGlobalFunction(StringOfMemoryAmount, function(m)
     if not IsInt(m) or m < 0 then
         Error("StringOfMemoryAmount: amount must be a non-negative integer number of bytes");
     fi;
+    units := ["B","KB","MB","GB","TB","PB","EB","ZB","YB"];
     whole := m;
     frac := 0;
     shift := 0;
-    while whole >= 1024 do
+    while whole >= 1024 and shift+1 < Length(units) do
         frac := whole mod 1024;
         whole := Int(whole / 1024);
         shift := shift+1;
@@ -1283,7 +1284,6 @@ InstallGlobalFunction(StringOfMemoryAmount, function(m)
             Append(s, String(Int(frac*100/1024) mod 10));
         fi;
     fi;
-    units := ["B","KB","MB","GB","TB","PB","EB","YB","ZB"];
     Append(s, units[shift+1]);
     return s;
 end);
