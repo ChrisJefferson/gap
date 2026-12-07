@@ -785,7 +785,8 @@ function(o)
 
   for i in NAMEDOBJECTS do
     if i[1]=o then
-      Print(i[2]);
+      # A plain empty list is also an empty string.
+      if i[2] <> "" then Print(i[2]); fi;
       return;
     fi;
   od;
@@ -802,6 +803,7 @@ function(o)
 
   for i in NAMEDOBJECTS do
     if i[1]=o then
+      if i[2] = "" then return ""; fi;
       return String(i[2]);
     fi;
   od;
