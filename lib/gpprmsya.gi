@@ -568,7 +568,7 @@ local bound, n, i, p, l, pnt;
   repeat
     i:=i+1;
     p:=PseudoRandom(g);
-    l:=CYCLE_LENGTH_PERM_INT(p,pnt);
+    l:=CycleLengthOp(p,pnt);
   until (i>bound) or (l> n/2 and l<n-2 and IsPrime(l));
   if i>bound then
     return fail;
