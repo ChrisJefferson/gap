@@ -886,7 +886,9 @@ local G,types,ff,maxes,lmax,q,d,dorb,dorbt,i,dorbc,dorba,dn,act,comb,smax,soc,
     SetPerfectResiduum(q,soc);
     if "2" in types then
       lmax:=MaxesAlmostSimple(q);
-      lmax:=Filtered(lmax,x->not x in maxes); # radical factor already there
+      # Classes containing the socle already came from the quotient, possibly
+      # with different representatives.
+      lmax:=Filtered(lmax,x->not IsSubset(x,soc));
       Append(maxes,lmax);
     fi;
 

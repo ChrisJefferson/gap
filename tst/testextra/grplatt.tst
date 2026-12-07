@@ -184,6 +184,8 @@ gap> g:=Group(
 >     31)(19,41)(20,28)(21,24) ]);;
 gap> Length(MaximalSubgroupClassReps(g));
 6
+gap> Number(MaximalSubgroupClassReps(g),h->Index(g,h)=3);
+1
 gap> Length(ConjugacyClassesSubgroups(SymmetricGroup(7)));
 96
 gap> Length(ConjugacyClassesSubgroups(SymmetricGroup(7):NoPrecomputedData));
