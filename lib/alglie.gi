@@ -1235,6 +1235,11 @@ InstallMethod( PthPowerImages,
       Error( "<L> must be a restricted Lie algebra" );
     fi;
 
+    # Adjoint matrices determine a p-map only modulo the centre.
+    if not IsIdenticalObj( B, Basis( L ) ) then
+      return List( BasisVectors( B ), x -> PthPowerImage( Basis( L ), x ) );
+    fi;
+
     p:= Characteristic( LeftActingDomain( L ) );
 
     adL:= AdjointBasis( B );
