@@ -4721,6 +4721,23 @@ local ReductionModuloTable,   #
 
    tab_pols:= [ ]; u:= [ ];
 
+   # Impose the weight bound before allocating basis elements for generators
+   # and their brackets. A later zero table entry cannot remove a basis vector.
+   if MAX_WEIGHT < infinity and not IsEmpty(genweights)
+      and 2 * Maximum(genweights) > MAX_WEIGHT then
+     for i in [1..Length(genweights)] do
+       if genweights[i] > MAX_WEIGHT then
+         Add(tab_pols, [ [[i],one] ]);
+       else
+         for j in [1..i-1] do
+           if genweights[j] <= MAX_WEIGHT and genweights[i]+genweights[j] > MAX_WEIGHT then
+             Add(tab_pols, [ [[i,j],one] ]);
+           fi;
+         od;
+       fi;
+     od;
+   fi;
+
    for r in intrel do
      max:= 0;
      for j in [1..Length(r)] do
