@@ -1160,6 +1160,18 @@ function( name, setter, tester)
 end );
 
 
+# Kernel getters and their operations initially have names such as LENGTH.
+BIND_GLOBAL( "BIND_KERNEL_GETTER", function(name, getter)
+    local nname;
+    BIND_GLOBAL( name, getter );
+    SET_NAME_FUNC( getter, name );
+    nname := "Set"; APPEND_LIST_INTR( nname, name );
+    SET_NAME_FUNC( SETTER_FILTER(getter), nname );
+    nname := "Has"; APPEND_LIST_INTR( nname, name );
+    SET_NAME_FUNC( TESTER_FILTER(getter), nname );
+end );
+
+
 #############################################################################
 ##
 #F  DeclareAttributeKernel( <name>, <filter>, <getter> )  . . . new attribute
@@ -1176,9 +1188,7 @@ end );
 BIND_GLOBAL( "DeclareAttributeKernel", function ( name, filter, getter )
     local setter, tester;
 
-    # This will yield an error if `name' is already bound.
-    BIND_GLOBAL( name, getter );
-    SET_NAME_FUNC( getter, name );
+    BIND_KERNEL_GETTER( name, getter );
 
     # construct setter and tester
     setter := SETTER_FILTER( getter );
@@ -1493,9 +1503,7 @@ LENGTH_SETTER_METHODS_2 := 0;
 BIND_GLOBAL( "DeclarePropertyKernel", function ( name, filter, getter )
     local setter, tester;
 
-    # This will yield an error if `name' is already bound.
-    BIND_GLOBAL( name, getter );
-    SET_NAME_FUNC( getter, name );
+    BIND_KERNEL_GETTER( name, getter );
 
     # construct setter and tester
     setter := SETTER_FILTER( getter );

@@ -14,15 +14,17 @@ gap> KnownAttributesOfObject((1,2));
 gap> SortedList(KnownPropertiesOfObject((1,2)));
 [ "CanEasilyCompareElements", "CanEasilySortElements" ]
 gap> KnownAttributesOfObject([]);
-[ "LENGTH" ]
+[ "Length" ]
 gap> SortedList(KnownPropertiesOfObject([]));
-[ "IS_SSORT_LIST", "IsDuplicateFree", "IsEmpty", "IsFinite", "IsNonTrivial", 
+[ "IsDuplicateFree", "IsEmpty", "IsFinite", "IsNonTrivial", "IsSSortedList", 
   "IsSmallList", "IsSortedList", "IsTrivial" ]
 gap> SortedList(KnownTruePropertiesOfObject([]));
 [ "IsDuplicateFree", "IsEmpty", "IsFinite", "IsNonTrivial", "IsSSortedList", 
   "IsSmallList", "IsSortedList" ]
 gap> KnownAttributesOfObject([3,2]);
-[ "LENGTH" ]
+[ "Length" ]
+gap> List([HasLength, SetLength, HasIsSSortedList, SetIsSSortedList], NameFunction);
+[ "HasLength", "SetLength", "HasIsSSortedList", "SetIsSSortedList" ]
 gap> SortedList(KnownPropertiesOfObject([3,2]));
 [ "IsFinite", "IsSmallList" ]
 gap> SortedList(KnownTruePropertiesOfObject([3,2]));
