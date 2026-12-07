@@ -792,6 +792,19 @@ local c;
   return c;
 end);
 
+# In a nonassociative magma the inverse of a product need not be a
+# product of the inverses. Close the generated multiplication table under
+# inversion before returning generators for the reduct.
+BindGlobal( "AddMissingMagmaInverses", function(M, gens)
+    local elements, missing;
+    if IsEmpty(gens) or (HasIsAssociative(M) and IsAssociative(M)) then return; fi;
+    repeat
+        elements := AsSSortedList(Magma(Concatenation(gens, [One(M)])));
+        missing := Filtered(List(elements, Inverse), x -> not x in elements);
+        Append(gens, missing);
+    until IsEmpty(missing);
+end );
+
 InstallMethod( GeneratorsOfMagma,
     "for a magma-with-inverses with known generators",
     true,
@@ -801,6 +814,7 @@ local c;
   c:=Concatenation( GeneratorsOfMagmaWithInverses( M ),
               [ One( M ) ],
               List( GeneratorsOfMagmaWithInverses( M ), Inverse ) );
+  AddMissingMagmaInverses(M, c);
   if CanEasilySortElements(One(M)) then
     return Set(c);
   elif CanEasilyCompareElements(One(M)) then
@@ -869,6 +883,7 @@ function(M)
 local c;
   c:=Concatenation( GeneratorsOfMagmaWithInverses( M ),
               List( GeneratorsOfMagmaWithInverses( M ), Inverse ) );
+  AddMissingMagmaInverses(M, c);
   if CanEasilySortElements(One(M)) then
     return Set(c);
   elif CanEasilyCompareElements(One(M)) then
