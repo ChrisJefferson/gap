@@ -828,7 +828,7 @@ DeclareTagBasedOperation( "NewZeroVector",
 ##
 ##  <Description>
 ##  For a filter <A>filt</A>, a semiring <A>R</A>,
-##  a positive integer <A>ncols</A>, and a list <A>list</A>,
+##  a nonnegative integer <A>ncols</A>, and a list <A>list</A>,
 ##  <Ref Oper="NewMatrix"/> returns a matrix object which has
 ##  the <Ref Attr="ConstructingFilter" Label="for a matrix object"/>
 ##  <A>filt</A>,
@@ -840,6 +840,7 @@ DeclareTagBasedOperation( "NewZeroVector",
 ##  or a plain list of plain lists of length <A>ncols</A>
 ##  or a plain list of length a multiple of <A>ncols</A> containing the
 ##  entries in row major order.
+##  For zero columns, supply one empty row for each row of the result.
 ##  The list <A>list</A> is guaranteed not to be changed by this operation.
 ##  <P/>
 ##  The corresponding entries must be in or compatible with <A>R</A>.

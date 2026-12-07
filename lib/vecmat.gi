@@ -2649,6 +2649,12 @@ InstallTagBasedMethod( NewMatrix,
     # If applicable then replace a flat list 'l' by a nested list
     # of lists of length 'rl'.
     len:= Length( l );
+    if rl = 0 then
+      if not ForAll(l, row -> (IsList(row) or IsVectorObj(row)) and Length(row) = 0) then
+        ErrorNoReturn("NewMatrix: expected empty rows for zero columns");
+      fi;
+      return NewZeroMatrix(filter, f, len, 0);
+    fi;
     if len > 0 and not IsList( l[1] ) then
       if len mod rl <> 0 then
         Error( "NewMatrix: Length of <l> is not a multiple of <rl>" );
