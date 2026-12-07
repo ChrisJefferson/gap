@@ -2475,6 +2475,9 @@ InstallGlobalFunction( ContainedSpecialVectors,
     pos:= 1;
     for i in [ 1 .. Length( paracharacter ) ] do
       if IsList( paracharacter[i] ) then
+        if IsEmpty( paracharacter[i] ) then
+          return [];
+        fi;
         unknown[pos]:= i;
         images[pos]:= paracharacter[i];
         number[pos]:= Length( paracharacter[i]);
