@@ -595,8 +595,8 @@ InstallGlobalFunction( SplitCharacters, function(D,l)
 local ml,nu,ret,r,p,v,alo,ofs,orb,i,j,inv,b;
   b:=Filtered(l,i->(i[1]>1) and (i[1]<D.prime/2));
   l:=Difference(l,b);
-  ml:=List(b,i->List(i,D.modularMap));
-  nu:=List(D.classrange,i->Zero(D.field));
+  ml:=List(b,i->Vector(D.field,List(i,D.modularMap)));
+  nu:=ZeroVector(D.field,Length(D.classrange));
   ret:=[];
   b:=ShallowCopy(D.modulars);
   alo:=Length(b);
@@ -628,7 +628,8 @@ local ml,nu,ret,r,p,v,alo,ofs,orb,i,j,inv,b;
       alo:=Length(b);
     od;
   od;
-  inv:=Matrix(BaseDomain(b[1]),b)^(-1);
+  b:=Matrix(D.field,b);
+  inv:=b^(-1);
   for i in ml do
     v:=i*inv;
     for r in [1..Length(D.raeume)] do
