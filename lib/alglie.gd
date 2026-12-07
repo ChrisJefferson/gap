@@ -575,7 +575,7 @@ DeclareOperation( "LieCentralizer",
 ##  </Description>
 ##  </ManSection>
 ##
-DeclareAttribute( "LieCentralizerInParent", IsAlgebra and IsLieAlgebra );
+DeclareAttribute( "LieCentralizerInParent", IsVectorSpace );
 
 
 #############################################################################
@@ -617,7 +617,7 @@ DeclareOperation( "LieNormalizer",
 ##  </Description>
 ##  </ManSection>
 ##
-DeclareAttribute( "LieNormalizerInParent", IsAlgebra and IsLieAlgebra );
+DeclareAttribute( "LieNormalizerInParent", IsVectorSpace );
 
 
 #############################################################################

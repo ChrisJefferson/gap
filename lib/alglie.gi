@@ -393,6 +393,18 @@ InstallMethod( LieCentralizer,
     end );
 
 
+InstallMethod( LieCentralizerInParent,
+    [ IsVectorSpace ],
+    function( U )
+    local L;
+    L := Parent( U );
+    if IsAlgebra( L ) and IsLieAlgebra( L ) then
+      return LieCentralizer( L, U );
+    fi;
+    TryNextMethod();
+    end );
+
+
 #############################################################################
 ##
 #M  LieNormalizer( <L>, <U> ) . . . . .  for a Lie algebra and a vector space
@@ -490,6 +502,18 @@ InstallMethod( LieNormalizer,
 
     # Return the subalgebra.
     return SubalgebraNC( L, bas, "basis" );
+    end );
+
+
+InstallMethod( LieNormalizerInParent,
+    [ IsVectorSpace ],
+    function( U )
+    local L;
+    L := Parent( U );
+    if IsAlgebra( L ) and IsLieAlgebra( L ) then
+      return LieNormalizer( L, U );
+    fi;
+    TryNextMethod();
     end );
 
 
