@@ -5762,6 +5762,9 @@ BindGlobal( "LIE_ALGEBRA_OF_P_GROUP_SERIES", function( G, series, pdeg )
              if not g in J[i] then
                 Error("<g> is not an element of the i-th term of the series used to define <L>");
              fi;
+             if i = Length(J) then
+                return Zero(L);
+             fi;
 
              h:= Image( hom_pcg[i], Image(Homs[i], g ));
              e:= ExtRepOfObj(h);
