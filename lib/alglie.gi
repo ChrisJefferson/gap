@@ -5757,7 +5757,7 @@ BindGlobal( "LIE_ALGEBRA_OF_P_GROUP_SERIES", function( G, series, pdeg )
 
        hm:= function( g, i )
 
-             local h, e, x, k, pp, f, t;
+             local h, e, x, k, pp;
 
              if not g in J[i] then
                 Error("<g> is not an element of the i-th term of the series used to define <L>");
@@ -5771,9 +5771,7 @@ BindGlobal( "LIE_ALGEBRA_OF_P_GROUP_SERIES", function( G, series, pdeg )
              x:= Zero(L);
              for k in [1,3..Length(e)-1] do
                  pp:= Position( enum_gens[i], e[k] );
-                 f:= GeneratorsOfGroup( pcgps[i] )[pp];
-                 t:= Position( gens, f );
-                 x:= x + e[k+1]*Basis(L)[t];
+                 x:= x + e[k+1]*vv[offset[i]+pp];
              od;
              return x;
         end ;
