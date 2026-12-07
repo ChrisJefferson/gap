@@ -1346,6 +1346,11 @@ end );
 InstallGlobalFunction(SiftedPermutation,function( S, g )
 local   bpt,  img;
 
+    if IsObjWithMemory(g) and IsBound(S.identity) and IsObjWithMemory(S.identity) and
+       not IsIdenticalObj(g!.slp,S.identity!.slp) then
+        g := StripMemory(g);
+    fi;
+
     # The  following     condition   tests     `IsBound(S.stabilizer)',   not
     # `IsEmpty(S.genlabels)'. This is necessary because  the function may  be
     # called with an inconsistent chain from `NormalClosure'.
