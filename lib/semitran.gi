@@ -474,7 +474,11 @@ InstallMethod(IsomorphismTransformationMonoid,
 function(G)
   local S;
 
-  S := Monoid(List(GeneratorsOfGroup(G), AsTransformation));
+  if IsEmpty(GeneratorsOfGroup(G)) then
+    S := Monoid(IdentityTransformation);
+  else
+    S := Monoid(List(GeneratorsOfGroup(G), AsTransformation));
+  fi;
   UseIsomorphismRelation(G, S);
   SetIsGroupAsSemigroup(S, true);
 
@@ -487,9 +491,12 @@ InstallMethod(IsomorphismTransformationSemigroup,
 function(G)
   local S;
 
-  # The next line has to use Semigroup instead of Monoid so that S has the
-  # correct set of generators
-  S := Semigroup(List(GeneratorsOfGroup(G), AsTransformation));
+  # Preserve the semigroup generating set.
+  if IsEmpty(GeneratorsOfGroup(G)) then
+    S := Semigroup(IdentityTransformation);
+  else
+    S := Semigroup(List(GeneratorsOfGroup(G), AsTransformation));
+  fi;
   UseIsomorphismRelation(G, S);
   SetIsGroupAsSemigroup(S, true);
 
