@@ -396,7 +396,7 @@ InstallOtherMethod(AddRuleReduced,
 function(kbrws,v)
 
 local u,a,b,c,k,n,s,add_rule,fam,ptc,kbdag,abi,rem,
-  remove_rules;
+  remove_rules, wasReduced;
 
   # did anyone fiddle with the rules that there are invalid pairs?
   # This happens e.g. in the fr package.
@@ -673,6 +673,7 @@ local u,a,b,c,k,n,s,add_rule,fam,ptc,kbdag,abi,rem,
     #they have to be equivalent, that is, they have to reduce to same word
 
     #TODO
+    wasReduced := kbrws!.reduced;
     fam:=kbrws!.freefam;
     #we put the pair v in the stack
     s:=[v];
@@ -745,7 +746,7 @@ local u,a,b,c,k,n,s,add_rule,fam,ptc,kbdag,abi,rem,
       fi;
 
     od;
-    kbrws!.reduced := true;
+    kbrws!.reduced := wasReduced;
 end);
 
 
