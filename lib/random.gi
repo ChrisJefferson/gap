@@ -294,7 +294,7 @@ end );
             # Install random, wrapping random source argument
 
             # Remove 'IsRandomSource' from the filter list
-            Remove(args[filterpos], 1);
+            args[filterpos] := args[filterpos]{[2..Length(args[filterpos])]};
 
             # Correct info string by removing 'a random source and'
             info := "for";
