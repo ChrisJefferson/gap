@@ -408,9 +408,9 @@ InstallMethod( Inequalities,
 InstallMethod( Inequalities,
     [ IsOrdinaryTable, IsList, IsObject ],
     function( tbl, chars, option )
-   local i, j, h, o, dim, nccl, ncha, c, X, dir, root, ineq, tuete,
+   local i, j, o, dim, nccl, ncha, c, X, dir, root, ineq, tuete,
          Conditor, Kombinat, other, mini, con, conO, conU, pos,
-         proform, project;
+         proform, project, swap;
 
    # local functions
    proform:= function(tuete, s, dir)
@@ -551,19 +551,15 @@ InstallMethod( Inequalities,
 
          # make it the current one
          if dir <> i then
+           # The projection and its original inequalities can share rows.
+           swap:= (dir,i);
            for j in [i..ncha] do
-             for con in Conditor[j] do
-               h:= con[dir]; con[dir]:= con[i]; con[i]:= h;
-             od;
+             Conditor[j]:= List(Conditor[j], row -> Permuted(row,swap));
            od;
-           for con in tuete do
-             h:= con[dir]; con[dir]:= con[i]; con[i]:= h;
-           od;
-           for con in other do
-             h:= con[dir]; con[dir]:= con[i]; con[i]:= h;
-           od;
-
-           h:= X[dir]; X[dir]:= X[i]; X[i]:= h;
+           tuete:= List(tuete, row -> Permuted(row,swap));
+           ineq:= List(ineq, row -> Permuted(row,swap));
+           other:= List(other, row -> Permuted(row,swap));
+           X:= Permuted(X,swap);
          fi;
       fi;
 
