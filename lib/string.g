@@ -346,12 +346,20 @@ end);
 ##  <ManSection>
 ##  <Func Name="UserHomeShorten" Arg='str'/>
 ##  <Description>
-##  If the string <A>str</A> starts with the user's home directory as stored
-##  in <C>GAPInfo.UserHome</C> then this function returns a new string with
-##  that prefix replaced by a leading <C>'~'</C> character.
+##  If <A>str</A> equals the user's home directory stored in
+##  <C>GAPInfo.UserHome</C>, or starts with that directory followed by
+##  <C>'/'</C>, the function replaces the directory with <C>'~'</C>.
+##  A trailing slash on the home directory itself is dropped.
 ##  Otherwise <A>str</A> is returned unchanged.
 ##  <P/>
 ##  This function is the counterpart of <Ref Func="UserHomeExpand"/>.
+##  <Example><![CDATA[
+##  gap> UserHomeShorten( UserHomeExpand( "~/work" ) );
+##  "~/work"
+##  gap> sibling := Concatenation( UserHomeExpand( "~" ), "-other" );;
+##  gap> UserHomeShorten( sibling ) = sibling;
+##  true
+##  ]]></Example>
 ##  </Description>
 ##  </ManSection>
 ##  <#/GAPDoc>
