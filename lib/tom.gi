@@ -3021,25 +3021,22 @@ InstallMethod( RepresentativeTomByGeneratorsNC,
     [ IsTableOfMarks and HasStraightLineProgramsTom,
       IsPosInt, IsHomogeneousList ],
     function( tom, sub, gens )
-    local prog;
+    local prog, subgens, result;
     prog:= StraightLineProgramsTom( tom )[ sub ];
     if IsList( prog ) then
-      if IsEmpty( prog ) then
-        gens:= TrivialSubgroup( UnderlyingGroup( tom ) );
-      else
-        gens:= GroupByGenerators( List( prog,
-                   x -> ResultOfStraightLineProgram( x, gens ) ) );
-      fi;
+      subgens:= List(prog,x->ResultOfStraightLineProgram(x,gens));
     else
-      gens:= ResultOfStraightLineProgram( prog, gens );
-      if IsEmpty( gens ) then
-        gens:= TrivialSubgroup( UnderlyingGroup( tom ) );
-      else
-        gens:= GroupByGenerators( gens );
-      fi;
+      subgens:= ResultOfStraightLineProgram(prog,gens);
     fi;
-    SetSize( gens, OrdersTom( tom )[ sub ] );
-    return gens;
+    if not IsEmpty(subgens) then
+      result:= GroupByGenerators(subgens);
+    elif not IsEmpty(gens) then
+      result:= TrivialSubgroup(GroupByGenerators(gens));
+    else
+      result:= TrivialSubgroup(UnderlyingGroup(tom));
+    fi;
+    SetSize(result,OrdersTom(tom)[sub]);
+    return result;
     end );
 
 
