@@ -1645,6 +1645,7 @@ InstallMethod( IsomorphismFpFLMLOR,
     local Agens,           # list of algebra generators of `A'
           F,               # free (associative) algebra
           Fgens,           # list of images of `Agens'
+          redundant,       # indices of redundant free generators
           generators,      # list of left module generators of the preimage
           genimages,       # list of images of `generators'
           left,            # is it necessary to multiply also from the left?
@@ -1681,8 +1682,22 @@ InstallMethod( IsomorphismFpFLMLOR,
 
     Fgens:= GeneratorsOfAlgebraWithOne( F );
 
-    generators := ShallowCopy( Agens );
-    genimages  := ShallowCopy( Fgens );
+    generators:= [];
+    genimages:= [];
+    redundant:= [];
+    MB:= MutableBasis( LeftActingDomain( A ), [], Zero( A ) );
+    for i in [ 1 .. Length( Agens ) ] do
+      if CloseMutableBasis( MB, Agens[i] ) then
+        Add( generators, Agens[i] );
+        Add( genimages, Fgens[i] );
+      else
+        Add( redundant, i );
+      fi;
+    od;
+    if CloseMutableBasis( MB, One( A ) ) then
+      Add( generators, One( A ) );
+      Add( genimages, One( F ) );
+    fi;
 
     if HasDimension( A ) then
       maxdim:= Dimension( A );
@@ -1691,8 +1706,6 @@ InstallMethod( IsomorphismFpFLMLOR,
     fi;
 
     # $A_1$
-    MB:= MutableBasis( LeftActingDomain( A ), generators,
-                                   Zero( A ) );
     dim:= 0;
     len:= Length( Agens );
 
@@ -1736,6 +1749,14 @@ InstallMethod( IsomorphismFpFLMLOR,
 
     # Construct the relators given by the multiplication table.
     rels:= [];
+    for i in redundant do
+      Add( rels, Fgens[i] - LinearCombination( genimages,
+                                      Coefficients( B, Agens[i] ) ) );
+    od;
+    rel:= One( F ) - LinearCombination( genimages, Coefficients( B, One( A ) ) );
+    if not IsZero( rel ) then
+      Add( rels, rel );
+    fi;
     for i in [ 1 .. dim ] do
       for j in [ 1 .. dim ] do
         coeff:= Coefficients( B, generators[i] * generators[j] );
