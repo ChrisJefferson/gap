@@ -2782,6 +2782,7 @@ InstallGlobalFunction( TzMostFrequentPairs, function ( T, nmax )
     tietze := T!.tietze;
     gens := tietze[TZ_GENERATORS];
     numgens := tietze[TZ_NUMGENS];
+    if numgens < 2 then return []; fi;
     occlist := [ ]; occlist[4*numgens] := 0;
     pairs := [ ];
     n := 0;
