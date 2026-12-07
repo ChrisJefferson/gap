@@ -197,13 +197,8 @@ end );
 ##
 InstallGlobalFunction( TrivialModule, function( n, F )
 local r;
-    r:=rec( field := F,
-      dimension := 1,
-      generators := ListWithIdenticalEntries( n,
-                        Immutable( IdentityMat( 1, F ) ) ),
-      isMTXModule := true,
-      basis := [[One(F)]] );
-  if IsFinite(F) then r.IsOverFiniteField:=true;fi;
+  r:=GModuleByMats(ListWithIdenticalEntries(n, Immutable(IdentityMat(1,F))), 1, F);
+  r.basis:=[[One(F)]];
   return r;
 end );
 
