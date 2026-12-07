@@ -2065,7 +2065,7 @@ InstallMethod( IrreducibleRepresentations,
     md:=md[2];
     hs := [];
     for M in md do
-        mats := M.generators;
+        mats := MTX.Generators(M);
         H    := Group( mats, IdentityMat( M.dimension, f ) );
         hom  := GroupHomomorphismByImagesNC( G, H, gens, mats );
         Add( hs, hom );

@@ -224,9 +224,7 @@ local n,mats,mo,moduln,i,j,k,t,cnt,p,ext,emo,hom,words;
   n:=LargestMovedPoint(G);
   if n<=1 then
     # trivial group
-    return [GeneratorsOfGroup(G),
-            [GModuleByMats(List(GeneratorsOfGroup(G),x->IdentityMat(1,field)),
-              field)]];
+    return [GeneratorsOfGroup(G), [TrivialGModule(G,field)]];
   fi;
   mats:=List(GeneratorsOfGroup(G),x->PermutationMat(x,n,field));
   n:=Length(mats);
