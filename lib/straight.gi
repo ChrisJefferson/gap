@@ -1473,42 +1473,17 @@ local a,b,      # lines of slp
     lba:=AbsInt(lb);
 
 
-    if la=Length(l)+seen-1 then
-      # last a is in the but last position
-      if lb=Length(l)+seen then
-#  Print("case1\n");
-        # last b is in the last position: combine last two
-        e:=l[Length(l)-1];
-        j:=l[Length(l)];
-
-        # does b refer to a?
-        if ForAny([1,3..Length(j)-1],k->j[k]=la) then
-          Add(l,[la,1,lb,1]);
-        else
-          l[Length(l)-1]:=ERepAssWorProd(e,j);
-          Remove(l);
-        fi;
-      else
-        Error("spurious last entry");
-      fi;
+    k:=Length(l)+seen;
+    if la=k-1 and lb=k and la>seen and
+       not ForAny([1,3..Length(Last(l))-1],i->Last(l)[i]=la) then
+      j:=Remove(l);
+      l[Length(l)]:=ERepAssWorProd(Last(l),j);
+    elif lb=k and laa<k then
+      l[Length(l)]:=ERepAssWorProd([laa,SignInt(la)],Last(l));
+    elif la=k and lba<k then
+      l[Length(l)]:=ERepAssWorProd(Last(l),[lba,SignInt(lb)]);
     else
-      # last a is not in the but last position
-      if lb=Length(l)+seen then
-#  Print("case2\n");
-        # last b is in the last position: Change it
-        l[Length(l)]:=ERepAssWorProd([la,1],l[Length(l)]);
-      else
-        # last b is not in the last position:
-        if la=Length(l)+seen then
-#  Print("case3\n");
-          # but a is: change a in last position
-          l[Length(l)]:=ERepAssWorProd(l[Length(l)],[lb,1]);
-        else
-#  Print("case4\n");
-          # last b is not in the last position or inverses used: Add another
-          Add(l,[laa,SignInt(la),lba,SignInt(lb)]);
-        fi;
-      fi;
+      Add(l,ERepAssWorProd([laa,SignInt(la)],[lba,SignInt(lb)]));
     fi;
 
   fi;
