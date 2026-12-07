@@ -869,12 +869,22 @@ end );
 InstallMethod( ChangedBaseDomain,
     "for a vector object and a semiring",
     [ IsVectorObj, IsSemiring ],
-    { v, R } -> Vector( R, v ) );
+    function( v, R )
+    local result;
+    result := Vector( R, v );
+    if not IsMutable(v) then MakeImmutable(result); fi;
+    return result;
+    end );
 
 InstallMethod( ChangedBaseDomain,
     "for a matrix or matrix object and a semiring",
     [ IsMatrixOrMatrixObj, IsSemiring ],
-    { M, R } -> Matrix( R, M ) );
+    function( M, R )
+    local result;
+    result := Matrix( R, M );
+    if not IsMutable(M) then MakeImmutable(result); fi;
+    return result;
+    end );
 
 
 #############################################################################
