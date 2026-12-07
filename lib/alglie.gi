@@ -1480,7 +1480,7 @@ InstallMethod( AdjointAssociativeAlgebra,
                      # will have a zero at that position (so the basis
                      # constructed will be in `upper triangular form')
           l1,l2,     # loop variables
-          found;     # a boolean
+          first, found;
 
     F:= LeftActingDomain( L );
 
@@ -1500,6 +1500,7 @@ InstallMethod( AdjointAssociativeAlgebra,
     highdeg := [ IdentityMat( n, F ) ];
     asbas   := [ Immutable( highdeg[1] ) ];
     lowinds := [ Dimension( K ) ];
+    first := true;
 
     # If after some steps all words of degree t (say) can be reduced modulo
     # lower degree, then all words of degree >t can be reduced to linear
@@ -1564,13 +1565,14 @@ InstallMethod( AdjointAssociativeAlgebra,
 
       od;
 
-      if lowinds = [Dimension(K)] then
+      if first then
 
         # We are in the first step and hence `degree1' must be made
         # equal to the linearly independent set that we have just calculated.
 
         degree1:= ShallowCopy( hdeg );
         linds:= [1..Length(degree1)];
+        first:= false;
 
       fi;
 
