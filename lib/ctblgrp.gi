@@ -2606,11 +2606,13 @@ local i,H,r;
 end);
 
 InstallGlobalFunction(IrreducibleRepresentationsDixon,function(arg)
-local G,chi,reps,r,i,gensp,cl;
+local G,chi,reps,r,i,gensp,cl,single;
   G:=arg[1];
+  single:=false;
   if Length(arg)=1 then
     chi:=Irr(G);
   elif IsClassFunction(arg[2]) and IsCharacter(arg[2]) then
+    single:=true;
     chi:=[arg[2]];
   elif IsList(arg[2]) and ForAll(arg[2],IsCharacter) then
     chi:=arg[2];
@@ -2622,6 +2624,7 @@ local G,chi,reps,r,i,gensp,cl;
   if Size(G)=1 then
     r:=Group([[1]]);
     r:=GroupHomomorphismByImagesNC(G,r,[One(G)],[One(r)]);
+    if single then return r; fi;
     return List(chi,x->r);
   fi;
 
@@ -2647,8 +2650,7 @@ local G,chi,reps,r,i,gensp,cl;
     fi;
     Add(reps,r);
   od;
-  if Length(reps)=1 and Length(arg)>1 and (not IsList(arg[2][1]))
-    and IsCharacter(arg[2]) then
+  if single then
     return r;
   fi;
   return reps;
