@@ -283,7 +283,7 @@ BindGlobal( "DeclareUserPreference", function( record )
 
     # Set the default value, if not yet set.
     if IsFunction( record.default ) then
-      default:= record.default();
+      default:= Immutable( record.default() );
       if not IsString( record.name ) and
          ( not IsList( default ) or
            Length( default ) <> Length( record.name ) ) then
