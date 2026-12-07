@@ -990,7 +990,14 @@ end );
 InstallOtherMethod( Order,
     "matrix objects",
     [ IsMatrixObj ],
-    mat -> Order( Unpack( mat ) ) );
+    function( mat )
+    if NrRows( mat ) <> NrCols( mat ) then
+      Error( "Order: <mat> must be a square matrix" );
+    elif NrRows( mat ) = 0 then
+      return 1;
+    fi;
+    return Order( Unpack( mat ) );
+    end );
 
 
 #############################################################################
