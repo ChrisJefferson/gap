@@ -1427,6 +1427,8 @@ InstallMethod( CartanSubalgebra,
 
       return K;
 
+    elif IsLieNilpotent( L ) then
+      return L;
     else
 
       # the field over which <L> is defined is too small
