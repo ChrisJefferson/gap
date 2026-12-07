@@ -25,6 +25,34 @@
 ##  1. methods for general mappings that respect multiplication
 ##
 
+# For an explicit relation the kernel and cokernel are fibres even when the
+# relation does not preserve the operations. Give the algebraic methods first
+# choice when the relevant properties have not yet been computed.
+(function()
+    local install, filter;
+    filter := IsNonSPGeneralMapping and IsConstantTimeAccessGeneralMapping;
+    install := function(op, respectsNeutral, respectsOperation, fibre)
+        InstallMethod(op, "for a general mapping given by its elements",
+            [filter], -RankFilter(filter), function(map)
+            if not (Tester(respectsNeutral)(map) and Tester(respectsOperation)(map))
+               and respectsNeutral(map) and respectsOperation(map)
+               and Tester(respectsNeutral)(map) and Tester(respectsOperation)(map) then
+                return op(map);
+            fi;
+            return fibre(map);
+        end);
+    end;
+
+    install(KernelOfMultiplicativeGeneralMapping, RespectsOne, RespectsMultiplication,
+            map -> PreImagesElm(map, One(Range(map))));
+    install(CoKernelOfMultiplicativeGeneralMapping, RespectsOne, RespectsMultiplication,
+            map -> ImagesElm(map, One(Source(map))));
+    install(KernelOfAdditiveGeneralMapping, RespectsZero, RespectsAddition,
+            map -> PreImagesElm(map, Zero(Range(map))));
+    install(CoKernelOfAdditiveGeneralMapping, RespectsZero, RespectsAddition,
+            map -> ImagesElm(map, Zero(Source(map))));
+end)();
+
 #############################################################################
 ##
 #M  RespectsMultiplication( <mapp> )  . . . . .  for a finite general mapping
