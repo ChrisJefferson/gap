@@ -5,3 +5,5 @@ gap> M2 := MagmaWithInversesByGenerators(FamilyObj([1]), []);
 <trivial group>
 gap> One(M2);
 1
+gap> GeneratorsOfMagmaWithInverses(MagmaWithInversesByGenerators([-1]));
+[ -1 ]

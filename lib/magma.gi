@@ -716,12 +716,14 @@ InstallOtherMethod( MagmaWithOneByGenerators,
 BindGlobal( "MakeMagmaWithInversesByFiniteGenerators", function(family,gens)
 local M, elmfam;
 
-  # Group constructors install representation-specific data such as the family pcgs.
-  if not IsEmpty(gens) and IsAssociativeElementCollection(gens) then
+  # Pc group constructors install the family pcgs.
+  if not IsEmpty(gens) and
+     IsMultiplicativeElementWithInverseByPolycyclicCollectorCollection(gens) then
     return GroupWithGenerators(gens);
   elif IsEmpty(gens) then
     elmfam:=ElementsFamily(family);
-    if HasOne(elmfam) and IsAssociativeElement(One(elmfam)) then
+    if HasOne(elmfam) and
+       IsMultiplicativeElementWithInverseByPolycyclicCollector(One(elmfam)) then
       return GroupWithGenerators([],One(elmfam));
     fi;
   fi;
