@@ -4459,7 +4459,7 @@ InstallGlobalFunction( SizeOfFieldOfDefinition, function( val, p )
     closed:= false;
 
     # The first argument may be a cyclotomic or a list of cyclotomics.
-    if   IsInt( val ) then
+    if   IsInt( val ) or ( IsList( val ) and IsEmpty( val ) ) then
       return p;
     elif IsCyc( val ) then
       val:= [ val ];
