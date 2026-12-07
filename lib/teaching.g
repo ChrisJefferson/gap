@@ -524,6 +524,7 @@ local qrs, qr, oa, g, c, d, nd;
     b:=qr[2];
   od;
   Print("The Gcd is ",a,"\n");
+  if IsEmpty(qrs) then return a; fi;
   g:=a;
 
   qrs:=Reversed(qrs{[1..Length(qrs)-1]});
