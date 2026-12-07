@@ -677,7 +677,10 @@ InstallOtherMethod( InverseOp,
     "for an ordinary block matrix",
     [ IsOrdinaryMatrix and IsBlockMatrixRep ],
 function( bm )
-  return AsBlockMatrix(InverseOp(MatrixByBlockMatrix(bm)),bm!.nrb,bm!.ncb);
+  local inv;
+  inv:=InverseOp(MatrixByBlockMatrix(bm));
+  if inv=fail then return fail; fi;
+  return AsBlockMatrix(inv,bm!.nrb,bm!.ncb);
 end );
 
 #############################################################################
