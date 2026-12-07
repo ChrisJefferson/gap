@@ -1101,7 +1101,7 @@ InstallMethod( FaithfulModule,
         Add( bb, TransposedMat( M ) );
     od;
 
-    B:= Algebra( Rationals, bb, "basis" );
+    B:= Algebra( F, bb, "basis" );
 
     return LeftModuleByHomomorphismToMatAlg( A,
                    AlgebraHomomorphismByImages( A, B, bv, bb ) );
