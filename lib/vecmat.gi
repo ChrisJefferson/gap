@@ -1660,8 +1660,8 @@ end);
 ##
 BindGlobal("DoImmutableMatrix", function(field,matrix,change)
 local sf, rep, ind, ind2, row, i,big,l,nr;
-  if IsMatrixObj(matrix) then
-    # result is a matrix object iff 'matrix' is
+  if IsMatrixObj(matrix) and not IsList(matrix) then
+    # Packed matrices are lists and must stay compatible with list matrices.
     if field=BaseDomain(matrix) then
       if change then
         return MakeImmutable(matrix);
@@ -1728,7 +1728,7 @@ local sf, rep, ind, ind2, row, i,big,l,nr;
   if (IsMutable(matrix) and not change) # matrix was mutable
     or (Length(ind2)>0 and   # we want to change rows
       not IsMutable(matrix)) #but cannot change entries
-    or (Is8BitMatrixRep(matrix) # matrix is be compact rep
+    or ((Is8BitMatrixRep(matrix) or IsGF2MatrixRep(matrix))
        and (Length(ind)>0 or Length(ind2)>0) ) # and we change rows
        then
     l:=matrix;
