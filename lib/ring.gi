@@ -322,6 +322,11 @@ InstallOtherMethod( InterpolatedPolynomial, true,
     function( R, x, y )
     local   a,  t,  k,  i,  p;
 
+    if Length(x) <> Length(y) then
+        ErrorNoReturn("the lists of interpolation points and values must have equal length");
+    elif IsEmpty(x) then
+        return Zero(Indeterminate(R));
+    fi;
     a := [];
     t := ShallowCopy(y);
     for i  in [ 1 .. Length(x) ]  do
