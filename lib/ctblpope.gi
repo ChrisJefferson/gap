@@ -2685,6 +2685,7 @@ InstallGlobalFunction( PermCharInfoRelative, function( tbl, tbl2, permchars )
     chars := [];
 
     centralizers2:= SizesCentralizers( tbl2 );
+    nccl2:= Length( centralizers2 );
 
     if not IsEmpty( permchars ) and not IsList( permchars[1] ) then
       permchars:= [ permchars ];
@@ -2710,7 +2711,6 @@ InstallGlobalFunction( PermCharInfoRelative, function( tbl, tbl2, permchars )
 
       irr  := Irr( tbl );
       irr2 := Irr( tbl2 );
-      nccl2:= Length( irr2 );
 
       alp:= [ "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k",
               "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v",
