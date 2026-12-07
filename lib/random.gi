@@ -315,7 +315,9 @@ end );
             elif Length(args[filterpos]) = 2 then
                 Add(args, {x,y} -> func(GlobalMersenneTwister,x,y));
             else
-                Error("Only 2 or 3 argument methods supported");
+                Add(args, function(rest...)
+                    return CallFuncList(func, Concatenation([GlobalMersenneTwister], rest));
+                end);
             fi;
 
             CallFuncList(installType, args);
