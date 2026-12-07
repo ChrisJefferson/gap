@@ -1094,14 +1094,18 @@ end);
 InstallMethod(\*,"straight line program element with x",true,
   [IsStraightLineProgElm,IsMultiplicativeElement],0,
 function(slp,x)
-  if IsOne(x) then return slp;fi;
+  if IsIdenticalObj(FamilyObj(x),FamilyObj(slp)) and IsOne(x) and x = One(slp) then
+    return slp;
+  fi;
   return EvalStraightLineProgElm(slp)*x;
 end);
 
 InstallMethod(\*,"x with straight line program element",true,
   [IsMultiplicativeElement,IsStraightLineProgElm],0,
 function(x,slp)
-  if IsOne(x) then return slp;fi;
+  if IsIdenticalObj(FamilyObj(x),FamilyObj(slp)) and IsOne(x) and x = One(slp) then
+    return slp;
+  fi;
   return x*EvalStraightLineProgElm(slp);
 end);
 
