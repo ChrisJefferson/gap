@@ -3543,7 +3543,7 @@ InstallGlobalFunction( IrreducibleDifferences, function( arg )
     tbl:= arg[1];
     reducibles:= arg[2];
     irreducibledifferences:= [];
-    if IsString( arg[3] ) then           # "triangle"
+    if arg[3] = "triangle" then
       if Length( arg ) = 3 then
         scprmatrix:= MatScalarProducts( tbl, reducibles );
       else
