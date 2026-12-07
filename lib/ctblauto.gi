@@ -758,6 +758,7 @@ InstallMethod( TransformingPermutations,
     [ IsMatrix, IsMatrix ],
     function( mat1, mat2 )
     local i, j, k,        # loop variables
+          counted1, counted2, counts, parts, act, result,
           fam1,
           fam2,
           bijection,
@@ -783,6 +784,28 @@ InstallMethod( TransformingPermutations,
       return rec( columns := (),
                   rows    := (),
                   group   := GroupByGenerators( [], () ) );
+    fi;
+
+    # A row permutation must preserve multiplicities. The returned column
+    # group, however, stabilizes the set of rows of mat2.
+    if not IsDuplicateFree(mat1) or not IsDuplicateFree(mat2) then
+      counted1:= Collected(mat1);
+      counted2:= Collected(mat2);
+      counts:= SortedList(List(counted1, x -> x[2]));
+      if counts <> SortedList(List(counted2, x -> x[2])) then return fail; fi;
+      result:= TransformingPermutations(List(counted1, x -> x[1]),
+                                        List(counted2, x -> x[1]));
+      if result = fail then return fail; fi;
+      counts:= Set(counts);
+      parts:= c -> List(counts, n -> List(Filtered(c, x -> x[2] = n), x -> x[1]));
+      act:= {blocks,p} -> List(blocks, b -> Set(b, row -> Permuted(row,p)));
+      trans:= RepresentativeAction(result.group, act(parts(counted1), result.columns),
+                                   parts(counted2), act);
+      if trans = fail then return fail; fi;
+      result.columns:= result.columns * trans;
+      result.rows:= SortingPerm(List(mat1, x -> Permuted(x, result.columns)))
+                    / SortingPerm(mat2);
+      return result;
     fi;
 
     # Step 1:

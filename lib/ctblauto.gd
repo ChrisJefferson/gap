@@ -165,8 +165,8 @@ DeclareOperation( "TableAutomorphisms",
 ##  <Description>
 ##  Let <A>mat1</A> and <A>mat2</A> be matrices.
 ##  <Ref Oper="TransformingPermutations"/> tries to construct
-##  a permutation <M>\pi</M> that transforms the set of rows of the matrix
-##  <A>mat1</A> to the set of rows of the matrix <A>mat2</A>
+##  a permutation <M>\pi</M> that transforms the multiset of rows of the matrix
+##  <A>mat1</A> to the multiset of rows of the matrix <A>mat2</A>
 ##  by permuting the columns.
 ##  <P/>
 ##  If such a permutation exists,
