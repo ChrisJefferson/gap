@@ -1158,7 +1158,10 @@ InstallMethod( SortedTom,
     od;
     if HasNormalizersTom( tom ) then
       components.NormalizersTom:=
-          Permuted( OnTuples( NormalizersTom( tom ), perm ), perm );
+          Permuted( List( NormalizersTom( tom ), function(n)
+            if IsList(n) then return OnSets(n,perm); fi;
+            return n^perm;
+          end ), perm );
     fi;
     if HasDerivedSubgroupsTomUnique( tom ) then
        components.DerivedSubgroupsTomUnique:=
