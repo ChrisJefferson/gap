@@ -3375,6 +3375,8 @@ SMTX.InvariantQuadraticForm:=function(module)
    iso:=SMTX.InvariantBilinearForm(module);
    if iso = fail then return fail; fi;
    if Characteristic(module.field) <> 2 then return iso/2; fi;
+   # On a line the polynomial b(v,v) is already a nonzero quadratic form.
+   if module.dimension = 1 then return iso; fi;
 
    # In characteristic two, we change to a basis in orbit.
    # This makes the search for an invariant quadratic form quicker.
