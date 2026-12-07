@@ -1579,7 +1579,7 @@ end);
 InstallMethod( EpimorphismPGroup,"finite groups",true,
         [IsFinite and IsGroup, IsPosInt ],0,
 function( U, p )
-  return EpimorphismPGroup( U, p, LogInt(Size(U),p) );
+  return EpimorphismPGroup( U, p, Maximum(1,LogInt(Size(U),p)) );
 end );
 
 InstallMethod( EpimorphismPGroup,"finite group, class bound",true,
