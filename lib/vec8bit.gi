@@ -1161,27 +1161,6 @@ InstallTagBasedMethod( NewZeroMatrix,
     return m;
   end );
 
-InstallMethod( ChangedBaseDomain, "for an 8bit vector and a finite field",
-  [ Is8BitVectorRep, IsField and IsFinite ],
-  function( v, f )
-    local w;
-    w := Unpack(v);
-    ConvertToVectorRep(w,Size(f));
-    return w;
-  end );
-
-InstallMethod( ChangedBaseDomain, "for an 8bit matrix and a finite field",
-  [ Is8BitMatrixRep, IsField and IsFinite ],
-  function( v, f )
-    local w,i;
-    w := [];
-    for i in [1..Length(v)] do
-        Add(w,ChangedBaseDomain(v[i],f));
-    od;
-    ConvertToMatrixRep(w,Size(f));
-    return w;
-  end );
-
 InstallMethod( CompatibleVectorFilter,
     "for an 8bit matrix",
     [ Is8BitMatrixRep ],

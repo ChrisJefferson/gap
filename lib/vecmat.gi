@@ -2680,27 +2680,6 @@ InstallTagBasedMethod( NewZeroMatrix,
     return m;
   end );
 
-InstallMethod( ChangedBaseDomain, "for a gf2 vector and a finite field",
-  [ IsGF2VectorRep, IsField and IsFinite ],
-  function( v, f )
-    local w;
-    w := Unpack(v);
-    ConvertToVectorRep(w,Size(f));
-    return w;
-  end );
-
-InstallMethod( ChangedBaseDomain, "for a gf2 matrix and a finite field",
-  [ IsGF2MatrixRep, IsField and IsFinite ],
-  function( v, f )
-    local w,i;
-    w := [];
-    for i in [1..Length(v)] do
-        Add(w,ChangedBaseDomain(v[i],f));
-    od;
-    ConvertToMatrixRep(w,Size(f));
-    return w;
-  end );
-
 InstallMethod( CompatibleVectorFilter,
   "for a gf2 matrix",
   [ IsGF2MatrixRep ],

@@ -894,10 +894,11 @@ DeclareTagBasedOperation( "NewIdentityMatrix",
 ##  and a semiring <A>R</A>,
 ##  <Ref Oper="ChangedBaseDomain" Label="for a vector object"/> returns
 ##  a new vector object (matrix object)
-##  with <Ref Attr="BaseDomain" Label="for a vector object"/> value <A>R</A>,
-##  <Ref Attr="ConstructingFilter" Label="for a vector object"/> value
-##  equal to that of <A>v</A> (<A>M</A>),
+##  with <Ref Attr="BaseDomain" Label="for a vector object"/> value <A>R</A>
 ##  and the same entries as <A>v</A> (<A>M</A>).
+##  The <Ref Attr="ConstructingFilter" Label="for a vector object"/> is
+##  preserved when possible. For compressed finite field vectors and
+##  matrices the representation depends on the size of the new field.
 ##  <P/>
 ##  The result is mutable if and only if <A>v</A> (<A>M</A>) is mutable.
 ##  <P/>
