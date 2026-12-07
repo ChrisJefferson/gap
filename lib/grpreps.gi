@@ -311,7 +311,7 @@ function( G, F, dim )
     modu:=modu[2];
     modus := List( MTX.CollectedFactors( modu ), x -> x[1] );
     if dim > 0 then
-        modus := Filtered( modus, x -> MTX.Dimension(x) <= dim and MTX.IsAbsolutelyIrreducible (x));
+        modus := Filtered( modus, x -> MTX.Dimension(x) <= dim );
     fi;
-    return [gens,modus];
+    return [gens,Filtered(modus, MTX.IsAbsolutelyIrreducible)];
 end);

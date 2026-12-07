@@ -28,6 +28,7 @@
 ##  <A>G</A> that can be realized over the finite field <A>F</A>
 ##  and have dimension at most <A>dim</A>, given as MeatAxe modules
 ##  (see&nbsp;<Ref Func="GModuleByMats" Label="for generators and a field"/>).
+##  Pass <C>0</C> for <A>dim</A> to impose no dimension bound.
 ##  <P/>
 ##  The other two names are just synonyms.
 ##  </Description>
