@@ -3577,9 +3577,9 @@ InstallGlobalFunction( IrreducibleDifferences, function( arg )
       fi;
       norms := List( reducibles , x -> ScalarProduct(tbl,x,x) );
       norms2:= List( reducibles2, x -> ScalarProduct(tbl,x,x) );
-      for i in [ 1 .. Length( norms ) ] do
-        for j in [ 1 .. Length( norms2 ) ] do
-          if norms[i] + norms2[j] - 2 * scprmatrix[i][j] = 1 then
+      for i in [ 1 .. Length( norms2 ) ] do
+        for j in [ 1 .. Length( norms ) ] do
+          if norms[j] + norms2[i] - 2 * scprmatrix[i][j] = 1 then
             if reducibles[j][1] > reducibles2[i][1] then
               diff:= reducibles[j] - reducibles2[i];
               Info( InfoCharacterTable, 2,
