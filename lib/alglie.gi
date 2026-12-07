@@ -1227,6 +1227,7 @@ InstallMethod( PthPowerImages,
     local L,          # the underlying algebra
           p,          # the characteristic of `L'
           adL,        # a basis of the matrix space spanned by ad L
+          parent, images,
           basL;       # the list of basis vectors `b' of `B' such that
                       # `ad b' is a basis vector of `adL'
 
@@ -1238,6 +1239,18 @@ InstallMethod( PthPowerImages,
     # Adjoint matrices determine a p-map only modulo the centre.
     if not IsIdenticalObj( B, Basis( L ) ) then
       return List( BasisVectors( B ), x -> PthPowerImage( Basis( L ), x ) );
+    fi;
+
+    # Use the inherited p-map if it closes on this subalgebra.
+    parent := Parent( L );
+    if not IsIdenticalObj( parent, L ) and IsAlgebra( parent )
+       and IsLieAlgebra( parent ) and IsRestrictedLieAlgebra( parent ) then
+      images := List( BasisVectors( B ), x -> PthPowerImage( Basis( parent ), x ) );
+    elif IsRestrictedLieObjectCollection( L ) then
+      images := List( BasisVectors( B ), PthPowerImage );
+    fi;
+    if IsBound( images ) and ForAll( images, x -> x in L ) then
+      return images;
     fi;
 
     p:= Characteristic( LeftActingDomain( L ) );
