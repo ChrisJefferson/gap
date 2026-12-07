@@ -69,6 +69,10 @@ InstallMethod( CompatibleVectorFilter, "zmodnz",
 # Vectors
 #############################################################################
 
+InstallOtherMethod( ImmutableVector, "for a field and a residue class vector",
+    [ IsField, IsZmodnZVectorRep ],
+    { f, v } -> MakeImmutable(Vector(f, v)) );
+
 InstallTagBasedMethod( NewVector,
   IsZmodnZVectorRep,
   function( filter, basedomain, l )

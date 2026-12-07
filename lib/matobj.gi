@@ -871,7 +871,11 @@ InstallMethod( ChangedBaseDomain,
     [ IsVectorObj, IsSemiring ],
     function( v, R )
     local result;
-    result := Vector( R, v );
+    if IsIdenticalObj(BaseDomain(v), R) then
+        result := ShallowCopy(v);
+    else
+        result := Vector( R, v );
+    fi;
     if not IsMutable(v) then MakeImmutable(result); fi;
     return result;
     end );
@@ -881,7 +885,11 @@ InstallMethod( ChangedBaseDomain,
     [ IsMatrixOrMatrixObj, IsSemiring ],
     function( M, R )
     local result;
-    result := Matrix( R, M );
+    if IsMatrixObj(M) and IsIdenticalObj(BaseDomain(M), R) then
+        result := MutableCopyMatrix(M);
+    else
+        result := Matrix( R, M );
+    fi;
     if not IsMutable(M) then MakeImmutable(result); fi;
     return result;
     end );
