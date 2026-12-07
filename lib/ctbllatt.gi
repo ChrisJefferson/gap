@@ -1143,7 +1143,7 @@ InstallGlobalFunction( DnLattice, function( tbl, g1, y1 )
     # dimensions
       n,
     # help fields
-      found, foundpos,
+      found, foundpos, previousCount,
       z, nullcount, nullgenerate,
       maxentry, max, ind, irred, irredcount, red,
       blockcount, blocks, perm, addtest, preirred,
@@ -1591,6 +1591,7 @@ InstallGlobalFunction( DnLattice, function( tbl, g1, y1 )
        fi;
 
     # test of the found irreducibles
+       previousCount := irredcount;
        if solution = 1 then
           # treatment of D4-lattice
           found := 0;
@@ -1644,9 +1645,10 @@ InstallGlobalFunction( DnLattice, function( tbl, g1, y1 )
              if test(z[1]) then
                 callreduced();
              fi;
-          else
-            Append( y2, y{ [ blocks.begin[i] .. blocks.ende[i] ] } );
           fi;
+       fi;
+       if irredcount = previousCount then
+          Append( y2, y{ [ blocks.begin[i] .. blocks.ende[i] ] } );
        fi;
     od;
 
