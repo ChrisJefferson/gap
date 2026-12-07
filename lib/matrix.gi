@@ -1506,8 +1506,9 @@ InstallMethod( NumberColumns,
     end );
 
 InstallOtherMethod( ConstructingFilter,
-    "generic method for a matrix that is a plain list",
-    [ IsMatrix and IsPlistRep ],
+    "fallback to plain lists for a list matrix",
+    [ IsMatrix ],
+    -SUM_FLAGS,
     M -> IsPlistRep );
 
 
