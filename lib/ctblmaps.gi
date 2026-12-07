@@ -2699,6 +2699,9 @@ InstallGlobalFunction( ContainedDecomposables,
       min_anzahl:= Length( parachar[1] );
       min_class:= 1;
     fi;
+    if IsEmpty( constituents ) then
+      constituents:= [ ListWithIdenticalEntries( Length( moduls ), 0 ) ];
+    fi;
     # Equal constituent columns force equal residues, but their allowed
     # values can still be different lifts of the same residue.
     matrix:= CollapsedMat( constituents, [ List( [ 1 .. Length( moduls ) ],
