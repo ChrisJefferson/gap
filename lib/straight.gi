@@ -972,13 +972,31 @@ end);
 #F  StraightLineProgElm(<seed>,<prog>)
 ##
 InstallGlobalFunction(StraightLineProgElm,function(seeds,prog)
-local sr;
+local sr,lines,targets,slots,expanded,i,word,j;
 
   if IsRecord(seeds) then
     sr:=seeds;
     seeds:=sr.seeds;
   else
     sr:=rec(seeds:=Immutable(seeds));
+  fi;
+  lines:=LinesOfStraightLineProgram(prog);
+  if ForAny(lines,l->Length(l)=2 and IsList(l[1]) and IsInt(l[2])) then
+    targets:=SLPChangesSlots(lines,Length(seeds));
+    if targets[Length(lines)]<>0 then
+      # Element arithmetic addresses each intermediate word by its line number.
+      slots:=[1..Length(seeds)];
+      expanded:=[];
+      for i in [1..Length(lines)] do
+        word:=lines[i];
+        if IsList(word[1]) then word:=word[1]; fi;
+        word:=ShallowCopy(word);
+        for j in [1,3..Length(word)-1] do word[j]:=slots[word[j]]; od;
+        Add(expanded,word);
+        slots[targets[i]]:=Length(seeds)+i;
+      od;
+      prog:=StraightLineProgramNC(expanded,Length(seeds));
+    fi;
   fi;
   return Objectify(StraightLineProgElmType(FamilyObj(seeds[1])),[sr,prog]);
 end);
