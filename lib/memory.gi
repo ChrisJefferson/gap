@@ -307,6 +307,21 @@ InstallMethod( IsOne,
 
 # permutation methods
 
+# A nonidentity ordinary factor has no word in the recorded generators.
+InstallMethod( \*,
+  [ IsObjWithMemory and IsPerm, IsPerm and IsInternalRep ],
+  function(a,b)
+    if IsOne(b) then return a; fi;
+    return a!.el*b;
+  end );
+
+InstallMethod( \*,
+  [ IsPerm and IsInternalRep, IsObjWithMemory and IsPerm ],
+  function(a,b)
+    if IsOne(a) then return b; fi;
+    return a*b!.el;
+  end );
+
 InstallMethod( LargestMovedPoint,
   [ "IsObjWithMemory and IsPerm" ],
   a -> LargestMovedPoint( a!.el ) );
