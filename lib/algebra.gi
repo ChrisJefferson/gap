@@ -1046,28 +1046,29 @@ InstallMethod( IsJacobianRing,
     "for a (finite dimensional) FLMLOR",
     [ IsFLMLOR ],
     function( A )
-    local n,   # dimension of `A'
-          T,   # table of structure constants for `A'
-          i;   # loop over the diagonal of `T'
+    local B, vectors, x, y, z;
 
     if not IsFiniteDimensional( A ) then
       TryNextMethod();
     fi;
 
-    # In characteristic 2 we have to make sure that $a \* a = 0$.
-#T really?
-    T:= StructureConstantsTable( Basis( A ) );
-    if Characteristic( A ) = 2 then
-      n:= Dimension( A );
-      for i in [ 1 .. n ] do
-        if not IsEmpty( T[i][i][1] ) then
-          return false;
-        fi;
-      od;
+    B:= Basis( A );
+    if HasIsZeroSquaredRing( A ) and IsZeroSquaredRing( A ) then
+      return TestJacobi( StructureConstantsTable( B ) ) = true;
     fi;
 
-    # Check the Jacobi identity $[a,[b,c]] + [b,[c,a]] + [c,[a,b]] = 0$.
-    return TestJacobi( T ) = true;
+    # Without alternation, repeated indices and both cyclic orders matter.
+    vectors:= BasisVectors( B );
+    for x in vectors do
+      for y in vectors do
+        for z in vectors do
+          if not IsZero( x*(y*z) + y*(z*x) + z*(x*y) ) then
+            return false;
+          fi;
+        od;
+      od;
+    od;
+    return true;
     end );
 
 
