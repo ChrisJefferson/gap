@@ -19,6 +19,7 @@
 InstallGlobalFunction(ArithmeticElementCreator,
 function(spec)
   local
+    name,
     makeelt,        # the function returned
     inst_str,
     inst_str_bin,   # method installation strings
@@ -28,9 +29,13 @@ function(spec)
     allfilters,     # category and representation
     eFam, eType;    # the element family and element type
 
-  # first check to see this hasn't already been done
-  if not REREADING and IsBoundGlobal(Concatenation("Is",spec.ElementName)) then
-    Error(Concatenation(spec.ElementName," already defined"));
+  if IsBound(spec.ElementName) then
+    name := spec.ElementName;
+    if not REREADING and IsBoundGlobal(Concatenation("Is",name)) then
+      Error(Concatenation(name," already defined"));
+    fi;
+  else
+    name := "AnonymousArithmeticElement";
   fi;
 
   # What mathematical filters can we deduce?
@@ -66,9 +71,13 @@ function(spec)
   fi;
 
   # declare the elements category and collections category
-  cat := NewCategory(Concatenation("Is",spec.ElementName), mathfilters);
-  BindGlobal(Concatenation("Is",spec.ElementName), cat);
-  DeclareCategoryCollections(Concatenation("Is",spec.ElementName));
+  cat := NewCategory(Concatenation("Is",name), mathfilters);
+  if IsBound(spec.ElementName) then
+    BindGlobal(Concatenation("Is",name), cat);
+    DeclareCategoryCollections(Concatenation("Is",name));
+  else
+    CategoryCollections(cat);
+  fi;
 
   # See what representation specific filters we have.
   repfilters := IsComponentObjectRep;
@@ -77,14 +86,16 @@ function(spec)
   fi;
 
   # declare the representation with the single "data" component
-  rep := NewRepresentation(Concatenation(spec.ElementName,"Rep"),
+  rep := NewRepresentation(Concatenation(name,"Rep"),
     repfilters);
-  BindGlobal(Concatenation(spec.ElementName,"Rep"), rep);
+  if IsBound(spec.ElementName) then
+    BindGlobal(Concatenation(name,"Rep"), rep);
+  fi;
 
   allfilters := cat and rep;
 
   # create the family
-  eFam := NewFamily(Concatenation("Element family of ", spec.ElementName),
+  eFam := NewFamily(Concatenation("Element family of ", name),
     cat);
 
   # create the type
@@ -95,9 +106,9 @@ function(spec)
   ##
   ## Install the methods
   ##
-  inst_str := Concatenation("for ", spec.ElementName);
-  inst_str_bin := Concatenation("for ",spec.ElementName,
-    " and ",spec.ElementName);
+  inst_str := Concatenation("for ", name);
+  inst_str_bin := Concatenation("for ",name,
+    " and ",name);
 
   if IsBound(spec.Multiplication) then
     InstallOtherMethod(\*, inst_str_bin, IsIdenticalObj,
