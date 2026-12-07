@@ -767,7 +767,7 @@ InstallGlobalFunction( PresentationViaCosetTable, function ( arg )
         fi;
 
         # get the subgroup H
-        words := arg[3];
+        words := Filtered( arg[3], w -> not IsOne(w) );
         hgens := List( words, w -> MappedWord( w, fgens, ggens ) );
         H := Subgroup( G, hgens );
 
@@ -947,7 +947,7 @@ InstallGlobalFunction( RelsViaCosetTable, function ( arg )
 
     fgens := GeneratorsOfGroup( F );
     gens2 := [];
-    idword := One( fgens[1] );
+    idword := One( F );
 
     # get the permutations induced by the generators of G on the given
     # cosets
