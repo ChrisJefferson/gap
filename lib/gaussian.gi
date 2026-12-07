@@ -286,7 +286,7 @@ InstallMethod( IsPrime,
     IsCollsElms,
     [ IsGaussianIntegers, IsInt ],
     function ( GaussianIntegers, x )
-    return x mod 4 = 3  and IsPrimeInt( x );
+    return AbsInt(x) mod 4 = 3 and IsPrimeInt(x);
     end );
 
 InstallMethod( IsPrime,
@@ -295,6 +295,9 @@ InstallMethod( IsPrime,
     [ IsGaussianIntegers, IsCyc ],
     function ( GaussianIntegers, x )
     if IsGaussInt( x ) then
+      if IsInt(x * E(4)) then
+        return IsPrime(GaussianIntegers, x * E(4));
+      fi;
       return IsPrimeInt( x * GaloisCyc( x, -1 ) );
     else
       Error( "<x> must lie in <GaussianIntegers>" );
