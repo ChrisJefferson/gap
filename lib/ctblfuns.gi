@@ -3300,6 +3300,10 @@ InstallMethod( ReducedClassFunctions,
 
       j:=1;
       while j<=upper[i] do
+        if normsquare[j] = 0 then
+          j:= j+1;
+          continue;
+        fi;
         scpr:= ScalarProduct( ordtbl, single, constituents[j] );
         if IsInt( scpr ) then
           scpr:= Int( scpr / normsquare[j] );
@@ -3380,6 +3384,9 @@ InstallMethod( ReducedClassFunctions,
     for i in [ 1 .. Length( reducibles ) ] do
       single:= reducibles[i];
       for j in [ 1 .. upper[i] ] do
+        if normsquare[j] = 0 then
+          continue;
+        fi;
         scpr:= ScalarProduct( ordtbl, single, reducibles[j] );
         if IsInt( scpr ) then
           scpr:= Int( scpr / normsquare[j] );
@@ -3471,7 +3478,7 @@ InstallMethod( ReducedCharacters,
 
       single:= reducibles[i];
       for j in [ 1 .. nchars ] do
-        if constituents[j][1] <= single[1] then
+        if normsquare[j] <> 0 and constituents[j][1] <= single[1] then
           scpr:= ScalarProduct( ordtbl, single, constituents[j] );
           if IsInt( scpr ) then
             scpr:= Int( scpr / normsquare[j] );
