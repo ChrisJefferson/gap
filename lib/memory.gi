@@ -140,6 +140,9 @@ InstallGlobalFunction( GroupWithMemory,
         gens := GroupWithGenerators(gens);
     fi;
     memgens := GeneratorsWithMemory(GeneratorsOfGroup(gens));
+    if IsEmpty(memgens) then
+        return GroupWithGenerators([], One(GeneratorsWithMemory([One(gens)])[1]));
+    fi;
     g := GroupWithGenerators(memgens);
     return g;
   end);

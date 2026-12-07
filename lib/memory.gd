@@ -153,6 +153,8 @@ DeclareGlobalFunction( "GeneratorsWithMemory" );
 ##  <Ref Func="GeneratorsWithMemory"/> value of
 ##  <C>GeneratorsOfGroup( </C><A>G</A><C> )</C> or of <A>gens</A>,
 ##  respectively.
+##  If <A>G</A> has an empty generator list, the list stays empty and
+##  the identity of <A>G</A> serves as the input for its straight line program.
 ##  <P/>
 ##  <Example><![CDATA[
 ##  gap> G:= GroupWithMemory( SymmetricGroup( 3 ) );
